@@ -1,634 +1,986 @@
+
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>প্রিমিয়াম ভাড়ার রশিদ</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <style>
-        :root {
-            --navy: #0e275c;
-            --navy-dark: #071638;
-            --gold: #d4af37;
-            --gold-bright: #f5dc86;
-            --gold-deep: #9c7410;
-            --cream: #fbf6e9;
-            --ink: #161d2b;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GX Sync Pro</title>
 
-        * { box-sizing: border-box; }
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 
-        body {
-            font-family: 'Segoe UI', 'SolaimanLipi', Arial, sans-serif;
-            background: #dfe5ee;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 18px 10px;
-            margin: 0;
-        }
+<style>
+:root{
+--accent:#a78bfa;
+--bg:#10151e;
+--card:#1b2633;
+--border:rgba(255,255,255,.09);
+}
 
-        /* লম্বা প্রিমিয়াম রশিদ ফ্রেম */
-        .receipt-container {
-            width: 100%;
-            max-width: 460px;
-            min-height: 760px;
-            background: linear-gradient(180deg, #fdfaf2 0%, var(--cream) 55%, #f5edd8 100%);
-            border-radius: 16px;
-            box-shadow: 0 24px 60px rgba(7, 22, 56, 0.28);
-            position: relative;
-            overflow: hidden;
-            border: 3px solid var(--gold);
-            padding-bottom: 34px;
-            display: flex;
-            flex-direction: column;
-        }
+*{box-sizing:border-box}
 
-        .receipt-container::before {
-            content: "";
-            position: absolute;
-            inset: 8px;
-            border: 1.5px solid rgba(156, 116, 16, 0.45);
-            border-radius: 11px;
-            pointer-events: none;
-            z-index: 4;
-        }
+body{
+margin:0;
+min-height:100vh;
+background:
+radial-gradient(circle at 50% -15%,#38445d,transparent 48%),
+var(--bg);
+color:#f8fafc;
+font-family:'Plus Jakarta Sans',sans-serif;
+}
 
-        /* নিচের কোণায় সূক্ষ্ম SVG অলংকরণ */
-        .corner-filigree {
-            position: absolute;
-            bottom: 10px;
-            width: 84px;
-            height: 84px;
-            pointer-events: none;
-            z-index: 3;
-            opacity: 0.72;
-        }
-        .corner-filigree.left { left: 10px; }
-        .corner-filigree.right { right: 10px; transform: scaleX(-1); }
+.glass{
+background:rgba(27,38,51,.88);
+backdrop-filter:blur(18px);
+border:1px solid var(--border);
+box-shadow:0 15px 40px rgba(0,0,0,.22);
+}
 
-        /* ডিপ ব্লু ও সোনালি কার্ভ হেডার */
-        .header-wrap {
-            position: relative;
-            z-index: 2;
-        }
+.field{
+width:100%;
+background:#101923;
+border:1px solid var(--border);
+padding:14px;
+border-radius:14px;
+color:white;
+outline:none;
+transition:.25s;
+}
 
-        .header-banner {
-            background:
-                radial-gradient(circle at 85% 15%, rgba(255,255,255,0.12), transparent 45%),
-                linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #193b82 100%);
-            padding: 26px 18px 46px 18px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 6px solid var(--gold);
-            border-bottom-left-radius: 56% 32px;
-            border-bottom-right-radius: 56% 32px;
-            box-shadow: 0 10px 24px rgba(7, 22, 56, 0.35);
-            position: relative;
-        }
+.field:focus,.code:focus{
+border-color:var(--accent);
+box-shadow:0 0 15px #a78bfa30;
+}
 
-        .header-banner::after {
-            content: "";
-            position: absolute;
-            left: 0; right: 0; bottom: -11px;
-            height: 7px;
-            background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold-deep), var(--gold-bright), transparent);
-            opacity: 0.75;
-            pointer-events: none;
-        }
+.btn,.small-btn,.tab{
+transition:transform .2s,background .2s,box-shadow .2s;
+cursor:pointer;
+}
 
-        /* বামদিকের গোল্ড মেডেল ও রিবন */
-        .medal-wrap {
-            position: relative;
-            width: 68px;
-            height: 80px;
-            flex-shrink: 0;
-            display: flex;
-            justify-content: center;
-        }
+.btn:active,.small-btn:active,.tab:active{
+transform:scale(.94);
+}
 
-        .medal-ribbons {
-            position: absolute;
-            bottom: 2px;
-            display: flex;
-            gap: 6px;
-        }
-        .medal-ribbons span {
-            width: 18px;
-            height: 24px;
-            background: linear-gradient(180deg, var(--navy), var(--navy-dark));
-            border: 1px solid var(--gold-bright);
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
-        }
+.tab{
+padding:14px;
+border-radius:15px;
+font-size:12px;
+font-weight:800;
+letter-spacing:1px;
+background:#202c3a;
+color:#9ca3af;
+}
 
-        .medal-circle {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #fff2be, var(--gold) 62%, var(--gold-deep) 100%);
-            border: 3px solid var(--navy-dark);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 0 0 2px #fff4c4;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            position: relative;
-            z-index: 2;
-        }
+.tab.active{
+background:linear-gradient(135deg,#a78bfa,#6366f1);
+color:white;
+box-shadow:0 5px 22px #8b5cf650;
+}
 
-        .header-title {
-            flex: 1;
-            text-align: center;
-            padding-right: 12px;
-        }
+.item{
+background:rgba(255,255,255,.035);
+border:1px solid var(--border);
+border-left:4px solid var(--accent);
+border-radius:18px;
+padding:17px;
+transition:.25s;
+}
 
-        .header-title h1 {
-            margin: 0;
-            font-size: 34px;
-            line-height: 1.15;
-            background: linear-gradient(180deg, #fff3c2 0%, var(--gold) 58%, #9d7212 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
-            font-weight: 900;
-        }
+.item:hover{
+transform:translateY(-2px);
+background:rgba(255,255,255,.07);
+}
 
-        .flourish-line {
-            width: 78%;
-            height: 14px;
-            margin: 6px auto 0;
-            opacity: 0.9;
-        }
+.code{
+width:100%;
+height:230px;
+resize:vertical;
+background:#0b111a;
+border:1px solid var(--border);
+border-radius:15px;
+padding:15px;
+color:#c4b5fd;
+font-family:'Fira Code',monospace;
+font-size:11px;
+line-height:1.7;
+outline:none;
+}
 
-        /* মূল বডি */
-        .receipt-body {
-            padding: 24px 22px 12px 22px;
-            position: relative;
-            z-index: 3;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
+.code::selection{
+background:#8b5cf6;
+color:white;
+}
 
-        /* ডাবল-লাইন গোল্ড কার্ড (তথ্য বক্স) */
-        .info-box {
-            background: #fffdf8;
-            border-radius: 14px;
-            padding: 12px 16px;
-            border: 2px solid var(--gold);
-            outline: 3px solid rgba(212, 175, 55, 0.22);
-            box-shadow: 0 10px 22px rgba(14, 39, 92, 0.12);
-            margin-bottom: 18px;
-        }
+.small-btn{
+padding:9px 12px;
+border-radius:10px;
+background:#ffffff0b;
+border:1px solid var(--border);
+font-size:10px;
+font-weight:800;
+}
 
-        .info-box > div {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 0;
-            border-bottom: 1px solid #e6dcc3;
-        }
+.action-btn{
+padding:10px;
+border-radius:10px;
+font-size:10px;
+font-weight:800;
+background:#ffffff0a;
+border:1px solid var(--border);
+}
 
-        .info-box > div:last-child {
-            border-bottom: none;
-        }
+.hidden-panel{display:none}
 
-        .info-box label {
-            font-weight: 800;
-            width: 118px;
-            color: var(--navy-dark);
-            font-size: 15.5px;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-shrink: 0;
-        }
+.status{
+font-size:10px;
+color:#a78bfa;
+min-height:15px;
+}
 
-        .field-icon {
-            width: 22px;
-            height: 22px;
-            border-radius: 6px;
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
-            color: var(--navy-dark);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 900;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-        }
-
-        input {
-            border: none;
-            outline: none;
-            width: 100%;
-            font-family: inherit;
-            font-size: 15.5px;
-            background: transparent;
-            color: var(--ink);
-            font-weight: 600;
-        }
-
-        .add-btn {
-            background: linear-gradient(180deg, #fffdf6, #f4ead0);
-            color: var(--navy-dark);
-            border: 1.5px dashed var(--gold-deep);
-            padding: 9px;
-            width: 100%;
-            margin-bottom: 16px;
-            cursor: pointer;
-            font-weight: 800;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-        }
-
-        /* টেবিল কার্ড */
-        .table-wrapper {
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 10px 24px rgba(14, 39, 92, 0.14);
-            border: 2px solid var(--gold);
-            outline: 3px solid rgba(212, 175, 55, 0.2);
-            background: #ffffff;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th {
-            background: linear-gradient(90deg, var(--navy-dark), var(--navy));
-            color: #fff6d1;
-            padding: 12px 14px;
-            text-align: left;
-            font-size: 15.5px;
-            border-bottom: 2.5px solid var(--gold);
-        }
-
-        td {
-            padding: 11px 14px;
-            border-bottom: 1px solid #ece3cd;
-            position: relative;
-            font-size: 15px;
-            color: var(--ink);
-        }
-
-        .amt-col {
-            text-align: right;
-            font-weight: 800;
-            width: 122px;
-        }
-
-        .reading-text {
-            font-size: 10.5px;
-            color: #1d4ed8;
-            font-weight: 700;
-            position: absolute;
-            left: 14px;
-            bottom: 1px;
-            pointer-events: none;
-        }
-
-        #calc-link {
-            color: #1d4ed8;
-            cursor: pointer;
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            margin-top: 2px;
-        }
-
-        .custom-cell {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .del-btn {
-            color: #b91c1c;
-            border: none;
-            background: #fee2e2;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-weight: 900;
-            font-size: 13px;
-            line-height: 1;
-            flex-shrink: 0;
-        }
-
-        .editable-label {
-            width: 100%;
-            border: none;
-            outline: none;
-            background: transparent;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .joma-row {
-            background: #fff2f2;
-        }
-
-        /* মোট পাওনা বক্স */
-        .total-box {
-            margin-top: 22px;
-            padding: 16px 18px;
-            background: linear-gradient(180deg, #fffdf8 0%, #f1e7cf 100%);
-            border-radius: 14px;
-            border: 2px solid var(--gold);
-            outline: 3px solid rgba(212, 175, 55, 0.2);
-            border-left: 10px solid var(--navy);
-            box-shadow: 0 10px 22px rgba(14, 39, 92, 0.14);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .total-box span {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--navy-dark);
-        }
-
-        .total-box h2 {
-            margin: 0;
-            font-size: 26px;
-            color: var(--navy-dark);
-            font-weight: 900;
-        }
-
-        .in-word-box {
-            margin-top: auto;
-            padding-top: 26px;
-            font-size: 17px;
-            color: var(--navy-dark);
-            font-weight: 900;
-            text-align: left;
-            line-height: 1.45;
-        }
-
-        /* পপআপ */
-        .modal { display: none; position: fixed; inset: 0; background: rgba(7, 22, 56, 0.72); justify-content: center; align-items: center; z-index: 1000; }
-        .modal-card { background: #fff; padding: 24px; border-radius: 14px; width: 310px; border-top: 8px solid var(--navy); box-shadow: 0 24px 50px rgba(0,0,0,0.35); }
-        .modal-card h3 { margin-top: 0; text-align: center; color: var(--navy); border-bottom: 1px solid #eee; padding-bottom: 10px; }
-        .modal-card label { display: block; margin-top: 10px; font-weight: 700; font-size: 13px; color: #475569; }
-        .modal-card input, .modal-card select { border: 1px solid #cbd5e1; padding: 10px; border-radius: 7px; margin-top: 5px; width: 100%; background: #f8fafc; font-size: 15px; }
-        .modal-result { background: #eff6ff; margin-top: 14px; padding: 10px; border-radius: 7px; text-align: center; border: 1px dashed var(--navy); font-weight: 800; color: var(--navy-dark); }
-        .btn-save { background: var(--navy); color: #fff; border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 14px; }
-
-        .btn-group { width: 100%; max-width: 460px; margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
-        .btn { flex: 1; min-width: 100px; padding: 12px; border: none; border-radius: 9px; font-weight: 800; color: #fff; cursor: pointer; font-size: 14px; box-shadow: 0 6px 14px rgba(0,0,0,0.16); }
-        .hide-for-capture { display: none !important; }
-    </style>
+@media(max-width:400px){
+.small-btn{padding:8px;font-size:9px}
+.item{padding:12px}
+}
+</style>
 </head>
-<body>
 
-<div class="receipt-container" id="receipt">
-    <div class="header-wrap">
-        <div class="header-banner">
-            <div class="medal-wrap">
-                <div class="medal-ribbons"><span></span><span></span></div>
-                <div class="medal-circle">🏠</div>
-            </div>
-            <div class="header-title">
-                <h1>ভাড়ার রশিদ</h1>
-                <svg class="flourish-line" viewBox="0 0 240 24" fill="none">
-                    <path d="M8 12 H78 M162 12 H232" stroke="#f5dc86" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M90 12 C102 2, 114 2, 120 12 C126 22, 138 22, 150 12" stroke="#f5dc86" stroke-width="2" fill="none"/>
-                    <circle cx="120" cy="12" r="3" fill="#f5dc86"/>
-                </svg>
-            </div>
-        </div>
-    </div>
+<body class="p-4 md:p-9">
 
-    <div class="receipt-body">
-        <div class="info-box">
-            <div><label><span class="field-icon">📅</span> তারিখঃ</label> <input type="text" id="date-input" placeholder="১৫/০২/২০২৬" ondblclick="setToday()"></div>
-            <div><label><span class="field-icon">🏡</span> বাড়িয়ালাঃ</label> <input type="text" id="owner-input" placeholder="নাম লিখুন"></div>
-            <div><label><span class="field-icon">🔑</span> রুম নংঃ</label> <input type="text" id="room-input" placeholder="১০২"></div>
-            <div><label><span class="field-icon">👤</span> ভাড়াটিয়াঃ</label> <input type="text" id="tenant-input" placeholder="নাম লিখুন"></div>
-        </div>
+<div class="max-w-6xl mx-auto">
 
-        <button class="add-btn capture-hide" onclick="addNewRow()">+ নতুন আইটেম যোগ করুন</button>
-
-        <div class="table-wrapper">
-            <table>
-                <thead><tr><th>বিবরণ</th><th style="text-align: right;">টাকা (৳)</th></tr></thead>
-                <tbody id="items-table">
-                    <tr class="item-row"><td>মাসিক ভাড়া</td><td class="amt-col"><input type="number" class="fee" onfocus="clearZero(this)" onblur="resetZero(this)" oninput="calc()" value="0" style="text-align: right;"></td></tr>
-                    <tr class="item-row">
-                        <td>বিদ্যুৎ বিল <small id="calc-link" class="capture-hide" onclick="openElecModal()">(ক্যালকুলেটর)</small></td>
-                        <td class="amt-col">
-                            <input type="number" id="elec-val" class="fee" onfocus="clearZero(this)" onblur="resetZero(this)" oninput="checkType()" value="0" style="text-align: right; width: 100%;">
-                            <div id="ebill-info" class="reading-text"></div>
-                        </td>
-                    </tr>
-                    <tr class="item-row"><td>Wifi বিল</td><td class="amt-col"><input type="number" class="fee" onfocus="clearZero(this)" onblur="resetZero(this)" oninput="calc()" value="0" style="text-align: right;"></td></tr>
-                    <tr class="item-row"><td>ময়লার বিল</td><td class="amt-col"><input type="number" class="fee" onfocus="clearZero(this)" onblur="resetZero(this)" oninput="calc()" value="0" style="text-align: right;"></td></tr>
-                    <tr class="item-row"><td>আগের বকেয়া</td><td class="amt-col"><input type="number" class="fee" onfocus="clearZero(this)" onblur="resetZero(this)" oninput="calc()" value="0" style="text-align: right;"></td></tr>
-                    <tr class="item-row"><td>হাওলাত</td><td class="amt-col"><input type="number" class="fee" onfocus="clearZero(this)" onblur="resetZero(this)" oninput="calc()" value="0" style="text-align: right;"></td></tr>
-                </tbody>
-                <tfoot>
-                    <tr class="item-row joma-row">
-                        <td style="color: #c62828; font-weight: 800; border-bottom: none;">(-) জমা</td>
-                        <td class="amt-col" style="border-bottom: none;"><input type="number" id="joma" class="minus" onfocus="clearZero(this)" onblur="resetZero(this)" oninput="calc()" value="0" style="text-align: right; color: #c62828;"></td>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-
-        <div class="total-box">
-            <span>মোট পাওনাঃ</span>
-            <h2 id="total-text">0 ৳</h2>
-        </div>
-
-        <div class="in-word-box" id="in-word-text">কথায়: শূন্য টাকা মাত্র</div>
-    </div>
-
-    <svg class="corner-filigree left" viewBox="0 0 100 100" fill="none">
-        <path d="M8 92 C8 48, 34 22, 82 14" stroke="#b38822" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M18 92 C22 60, 42 38, 70 30" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="14" cy="86" r="4" fill="#d4af37"/>
-    </svg>
-    <svg class="corner-filigree right" viewBox="0 0 100 100" fill="none">
-        <path d="M8 92 C8 48, 34 22, 82 14" stroke="#b38822" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M18 92 C22 60, 42 38, 70 30" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="14" cy="86" r="4" fill="#d4af37"/>
-    </svg>
+<header class="flex justify-between items-center gap-3 mb-8">
+<div>
+<h1 class="text-3xl font-black tracking-tighter">
+GX<span class="text-purple-400">.</span>SYNC
+</h1>
+<p class="text-gray-500 text-[10px] font-bold tracking-[3px]">
+PRO DATABASE MANAGER
+</p>
 </div>
 
-<div class="modal" id="modal-elec">
-    <div class="modal-card">
-        <h3>ইউনিট হিসাব</h3>
-        <label>বর্তমান (V)</label><input type="number" id="curr" placeholder="0" oninput="liveCalc()">
-        <label>পূর্বের (P)</label><input type="number" id="prev" placeholder="0" oninput="liveCalc()">
-        <label>রেট (৳)</label><input type="number" id="rate" value="10" oninput="liveCalc()">
-        <div class="modal-result">
-            U: <span id="u-res">0</span> | বিল: <span id="b-res">0</span> ৳
-        </div>
-        <button class="btn-save" onclick="saveElec()">সেভ করুন</button>
-        <p onclick="closeModal('modal-elec')" style="text-align:center; color:#dc2626; cursor:pointer; margin-top:10px; font-weight:700;">বন্ধ করুন</p>
-    </div>
+<div class="glass rounded-xl px-4 py-3 text-center">
+<p class="text-[9px] text-gray-400">TOTAL ITEMS</p>
+<p id="total" class="text-xl font-black text-purple-300">0</p>
+</div>
+</header>
+
+<div class="grid grid-cols-2 gap-3 mb-7">
+<button id="appTab" class="tab active" onclick="switchTab('app')">
+🚀 APP SYSTEM
+</button>
+<button id="urlTab" class="tab" onclick="switchTab('url')">
+🔗 URL SYSTEM
+</button>
 </div>
 
-<div class="modal" id="modal-names">
-    <div class="modal-card">
-        <h3>বিবরণ সিলেক্ট করুন</h3>
-        <select id="name-selector">
-            <option value="গ্যাস বিল">গ্যাস বিল</option>
-            <option value="ফ্রিজ বিল">ফ্রিজ বিল</option>
-            <option value="পানি বিল">পানি বিল</option>
-            <option value="গ্যারেজ বিল">গ্যারেজ বিল</option>
-            <option value="সার্ভিস চার্জ">সার্ভিস চার্জ</option>
-            <option value="অন্যান্য">অন্যান্য</option>
-        </select>
-        <button class="btn-save" onclick="applyName()">ওকে</button>
-        <p onclick="closeModal('modal-names')" style="text-align:center; color:#dc2626; cursor:pointer; margin-top:10px; font-weight:700;">বন্ধ করুন</p>
-    </div>
+<section id="appPanel">
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+<div class="lg:col-span-5 space-y-5">
+
+<div class="glass p-6 rounded-[25px]">
+
+<h2 class="font-black text-sm tracking-widest mb-6">
+CREATE APP
+</h2>
+
+<div class="space-y-4">
+
+<div>
+<label class="text-[10px] text-gray-400 font-bold">APP NAME</label>
+<input id="appTitle" class="field mt-2" placeholder="Enter app name">
 </div>
 
-<div class="btn-group">
-    <button class="btn" style="background:#1e293b;" onclick="process('download')">ছবি</button>
-    <button class="btn" style="background:#dc2626;" onclick="process('pdf')">পিডিএফ</button>
-    <button class="btn" style="background:#16a34a;" onclick="process('share')">শেয়ার</button>
+<div>
+<label class="text-[10px] text-gray-400 font-bold">APP LINK</label>
+<input id="appLink" class="field mt-2" placeholder="https://example.com">
+</div>
+
+<div class="grid grid-cols-2 gap-3">
+
+<div>
+<label class="text-[10px] text-gray-400 font-bold">CATEGORY</label>
+<select id="appCat" class="field mt-2">
+<option value="app">🚀 App</option>
+<option value="file">📁 File</option>
+</select>
+</div>
+
+<div>
+<label class="text-[10px] text-gray-400 font-bold">COLOR</label>
+<input id="appColor" type="color" value="#a78bfa"
+class="field mt-2 h-[49px] p-2">
+</div>
+
+</div>
+
+<button id="appSave" onclick="saveApp()"
+class="btn w-full bg-purple-500 hover:bg-purple-600 py-4 rounded-xl font-black">
+SAVE APP
+</button>
+
+<button onclick="cancelEdit('app')"
+class="btn w-full text-xs text-gray-400 py-2">
+CANCEL / RESET FORM
+</button>
+
+</div>
+</div>
+
+<div class="glass p-5 rounded-[25px]">
+
+<div class="flex justify-between items-center gap-2 mb-4">
+<span class="text-[10px] font-black tracking-widest text-gray-400">
+APP JSON EDITOR
+</span>
+<span id="appStatus" class="status"></span>
+</div>
+
+<textarea id="appJSON" class="code"
+spellcheck="false"
+placeholder="App JSON code will appear here..."></textarea>
+
+<div class="grid grid-cols-3 gap-2 mt-3">
+<button class="small-btn text-purple-300" onclick="copyJSON('app')">COPY</button>
+<button class="small-btn text-blue-300" onclick="selectJSON('app')">SELECT ALL</button>
+<button class="small-btn text-red-400" onclick="clearJSON('app')">✕ CLEAR</button>
+</div>
+
+<div class="grid grid-cols-2 gap-2 mt-3">
+<button class="btn bg-purple-500 py-3 rounded-xl text-xs font-black" onclick="importJSON('app')">
+IMPORT JSON
+</button>
+<button class="btn bg-white/10 py-3 rounded-xl text-xs font-black" onclick="exportJSON('app')">
+REFRESH JSON
+</button>
+</div>
+
+<button class="btn w-full bg-white/5 py-3 rounded-xl text-xs font-bold mt-2" onclick="downloadJSON('app')">
+↓ DOWNLOAD APP BACKUP
+</button>
+
+</div>
+</div>
+
+<div class="lg:col-span-7">
+
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-black text-sm tracking-widest">APP COLLECTION</h2>
+<span id="appCount" class="text-xs text-purple-300">0 ITEMS</span>
+</div>
+
+<input id="appSearch" class="field mb-4" placeholder="🔍 Search apps..."
+oninput="renderApps()">
+
+<div id="appList" class="space-y-3 max-h-[850px] overflow-y-auto pr-1"></div>
+
+</div>
+</div>
+</section>
+
+<section id="urlPanel" class="hidden-panel">
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+<div class="lg:col-span-5 space-y-5">
+
+<div class="glass p-6 rounded-[25px]">
+
+<h2 class="font-black text-sm tracking-widest mb-6">
+CREATE URL
+</h2>
+
+<div class="space-y-4">
+
+<div>
+<label class="text-[10px] text-gray-400 font-bold">TITLE</label>
+<input id="urlTitle" class="field mt-2" placeholder="Enter title">
+</div>
+
+<div>
+<label class="text-[10px] text-gray-400 font-bold">URL</label>
+<input id="urlLink" class="field mt-2" placeholder="https://example.com">
+</div>
+
+<button id="urlSave" onclick="saveURL()"
+class="btn w-full bg-indigo-500 hover:bg-indigo-600 py-4 rounded-xl font-black">
+SAVE URL
+</button>
+
+<button onclick="cancelEdit('url')"
+class="btn w-full text-xs text-gray-400 py-2">
+CANCEL / RESET FORM
+</button>
+
+</div>
+</div>
+
+<div class="glass p-5 rounded-[25px]">
+
+<div class="flex justify-between items-center gap-2 mb-4">
+<span class="text-[10px] font-black tracking-widest text-gray-400">
+URL JSON EDITOR
+</span>
+<span id="urlStatus" class="status"></span>
+</div>
+
+<textarea id="urlJSON" class="code"
+spellcheck="false"
+placeholder="URL JSON code will appear here..."></textarea>
+
+<div class="grid grid-cols-3 gap-2 mt-3">
+<button class="small-btn text-indigo-300" onclick="copyJSON('url')">COPY</button>
+<button class="small-btn text-blue-300" onclick="selectJSON('url')">SELECT ALL</button>
+<button class="small-btn text-red-400" onclick="clearJSON('url')">✕ CLEAR</button>
+</div>
+
+<div class="grid grid-cols-2 gap-2 mt-3">
+<button class="btn bg-indigo-500 py-3 rounded-xl text-xs font-black" onclick="importJSON('url')">
+IMPORT JSON
+</button>
+<button class="btn bg-white/10 py-3 rounded-xl text-xs font-black" onclick="exportJSON('url')">
+REFRESH JSON
+</button>
+</div>
+
+<button class="btn w-full bg-white/5 py-3 rounded-xl text-xs font-bold mt-2" onclick="downloadJSON('url')">
+↓ DOWNLOAD URL BACKUP
+</button>
+
+</div>
+</div>
+
+<div class="lg:col-span-7">
+
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-black text-sm tracking-widest">URL COLLECTION</h2>
+<span id="urlCount" class="text-xs text-indigo-300">0 ITEMS</span>
+</div>
+
+<input id="urlSearch" class="field mb-4" placeholder="🔍 Search URLs..."
+oninput="renderURLs()">
+
+<div id="urlList" class="space-y-3 max-h-[850px] overflow-y-auto pr-1"></div>
+
+</div>
+</div>
+</section>
+
+<div class="glass rounded-[22px] p-5 mt-8">
+
+<h3 class="font-black text-xs tracking-widest text-gray-400 mb-4">
+DATABASE TOOLS
+</h3>
+
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+
+<button class="action-btn text-purple-300" onclick="exportAll()">
+EXPORT ALL
+</button>
+
+<button class="action-btn text-blue-300" onclick="downloadAll()">
+DOWNLOAD ALL
+</button>
+
+<button class="action-btn text-red-400" onclick="clearAll()">
+DELETE ALL DATA
+</button>
+
+</div>
+
+<p class="text-[10px] text-gray-500 mt-4">
+Your data is saved separately in this browser's local storage.
+</p>
+
+</div>
+
+<footer class="text-center text-gray-600 text-[10px] tracking-widest mt-10 pb-5">
+GX SYNC PRO • DUAL DATABASE SYSTEM
+</footer>
+
 </div>
 
 <script>
-    let activeInput = null;
 
-    function clearZero(el) { if (el.value == "0") el.value = ""; }
-    function resetZero(el) { if (el.value == "") el.value = "0"; }
+const KEYS = {
+app:'GX_PRO_DB',
+url:'GX_URL_DB'
+};
 
-    function setToday() {
-        const t = new Date();
-        document.getElementById('date-input').value = `${String(t.getDate()).padStart(2,'0')}/${String(t.getMonth()+1).padStart(2,'0')}/${t.getFullYear()}`;
-    }
+let apps = load(KEYS.app);
+let urls = load(KEYS.url);
 
-    function addNewRow() {
-        const table = document.getElementById('items-table');
-        const row = document.createElement('tr');
-        row.className = 'item-row';
-        row.innerHTML = `
-            <td>
-                <div class="custom-cell">
-                    <button type="button" class="del-btn capture-hide" onclick="this.closest('tr').remove(); calc();">×</button>
-                    <input type="text" class="editable-label" value="নতুন আইটেম" ondblclick="openNameModal(this)">
-                </div>
-            </td>
-            <td class="amt-col"><input type="number" class="fee" onfocus="clearZero(this)" onblur="resetZero(this)" oninput="calc()" value="0" style="text-align: right;"></td>
-        `;
-        table.appendChild(row);
-        const label = row.querySelector('.editable-label');
-        label.focus();
-        label.select();
-    }
+let appEdit = -1;
+let urlEdit = -1;
 
-    function openNameModal(input) { activeInput = input; document.getElementById('modal-names').style.display = 'flex'; }
-    function applyName() { if (activeInput) activeInput.value = document.getElementById('name-selector').value; closeModal('modal-names'); }
-    function openElecModal() { document.getElementById('modal-elec').style.display = 'flex'; }
-    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+function load(key){
+try{
+const d = JSON.parse(localStorage.getItem(key)||'[]');
+return Array.isArray(d)?d:[];
+}catch(e){
+return [];
+}
+}
 
-    function liveCalc() {
-        const c = parseFloat(document.getElementById('curr').value) || 0;
-        const p = parseFloat(document.getElementById('prev').value) || 0;
-        const r = parseFloat(document.getElementById('rate').value) || 0;
-        const u = Math.max(0, c - p);
-        document.getElementById('u-res').innerText = u;
-        document.getElementById('b-res').innerText = u * r;
-    }
+function persist(){
+localStorage.setItem(KEYS.app,JSON.stringify(apps));
+localStorage.setItem(KEYS.url,JSON.stringify(urls));
+updateTotal();
+}
 
-    function saveElec() {
-        document.getElementById('elec-val').value = document.getElementById('b-res').innerText;
-        document.getElementById('ebill-info').innerText = `V=${document.getElementById('curr').value || 0} P=${document.getElementById('prev').value || 0} U=${document.getElementById('u-res').innerText}`;
-        closeModal('modal-elec');
-        calc();
-    }
+function updateTotal(){
+document.getElementById('total').textContent =
+apps.length+urls.length;
+}
 
-    function checkType() { document.getElementById('ebill-info').innerText = ""; calc(); }
+function safe(v){
+return String(v??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
 
-    function calc() {
-        let total = 0;
-        document.querySelectorAll('.fee').forEach(f => total += parseFloat(f.value) || 0);
-        const grand = total - (parseFloat(document.getElementById('joma').value) || 0);
-        document.getElementById('total-text').innerText = grand + " ৳";
-        document.getElementById('in-word-text').innerText = "কথায়: " + bnAmount(grand) + " টাকা মাত্র";
-    }
+function validURL(value){
+try{
+const u=new URL(value);
+return u.protocol==='https:'||u.protocol==='http:';
+}catch(e){
+return false;
+}
+}
 
-    function bnAmount(n) {
-        const numVal = Math.round(Number(n) || 0);
-        if (numVal === 0) return "শূন্য";
-        const prefix = numVal < 0 ? "ঋণাত্মক " : "";
-        const num = Math.abs(numVal);
-        const units = ['', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়'];
-        const teens = ['দশ', 'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোলো', 'সতেরো', 'আঠারো', 'উনিশ'];
-        const tens = ['', '', 'বিশ', 'ত্রিশ', 'চল্লিশ', 'পঞ্চাশ', 'ষাট', 'সত্তর', 'আশি', 'নব্বই'];
-        function conv(x) {
-            if (x < 10) return units[x];
-            if (x < 20) return teens[x - 10];
-            if (x < 100) return tens[Math.floor(x / 10)] + (x % 10 !== 0 ? " " + units[x % 10] : "");
-            if (x < 1000) return units[Math.floor(x / 100)] + " শত " + (x % 100 !== 0 ? conv(x % 100) : "");
-            if (x < 100000) return conv(Math.floor(x / 1000)) + " হাজার " + (x % 1000 !== 0 ? conv(x % 1000) : "");
-            return conv(Math.floor(x / 100000)) + " লক্ষ " + (x % 100000 !== 0 ? conv(x % 100000) : "");
-        }
-        return prefix + conv(num);
-    }
+function safeColor(value){
+return /^#[0-9a-fA-F]{6}$/.test(value||'')
+?value:'#a78bfa';
+}
 
-    async function process(mode) {
-        const tenant = document.getElementById('tenant-input').value.trim() || "ভাড়াটিয়া";
-        const room = document.getElementById('room-input').value.trim() || "রুম";
-        const fileName = `${tenant}_${room}`;
+function switchTab(type){
 
-        const hiddenEls = [];
-        document.querySelectorAll('.capture-hide, .del-btn, .add-btn').forEach(el => {
-            el.classList.add('hide-for-capture');
-            hiddenEls.push(el);
-        });
-        document.querySelectorAll('.item-row').forEach(row => {
-            const val = parseFloat(row.querySelector('input[type="number"]')?.value) || 0;
-            if (val === 0 && !row.classList.contains('joma-row')) {
-                row.classList.add('hide-for-capture');
-                hiddenEls.push(row);
-            }
-        });
+document.getElementById('appPanel').style.display =
+type==='app'?'block':'none';
 
-        const canvas = await html2canvas(document.getElementById('receipt'), { scale: 3, backgroundColor: "#fbf6e9" });
-        hiddenEls.forEach(el => el.classList.remove('hide-for-capture'));
+document.getElementById('urlPanel').style.display =
+type==='url'?'block':'none';
 
-        if (mode === 'pdf') {
-            const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF('p', 'mm', 'a4');
-            const imgData = canvas.toDataURL('image/png');
-            const imgWidth = 190;
-            const imgHeight = (canvas.height * imgWidth) / canvas.width;
-            pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
-            pdf.save(fileName + ".pdf");
-        } else if (mode === 'download') {
-            const link = document.createElement('a');
-            link.download = fileName + ".png";
-            link.href = canvas.toDataURL();
-            link.click();
-        } else if (mode === 'share') {
-            canvas.toBlob(async blob => {
-                const file = new File([blob], fileName + ".png", { type: "image/png" });
-                try {
-                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                        await navigator.share({ files: [file] });
-                        return;
-                    }
-                } catch (_) {}
-                const link = document.createElement('a');
-                link.download = fileName + ".png";
-                link.href = URL.createObjectURL(blob);
-                link.click();
-            });
-        }
-    }
+document.getElementById('appTab').classList.toggle('active',type==='app');
+document.getElementById('urlTab').classList.toggle('active',type==='url');
+
+}
+
+function duplicate(type,title,url,index){
+
+const list=type==='app'?apps:urls;
+
+return list.some((item,i)=>
+i!==index &&
+String(item.title||'').toLowerCase()===title.toLowerCase() &&
+String(type==='app'?item.link:item.url||'').toLowerCase()===url.toLowerCase()
+);
+}
+
+function saveApp(){
+
+const title=document.getElementById('appTitle').value.trim();
+const link=document.getElementById('appLink').value.trim();
+const cat=document.getElementById('appCat').value;
+const color=document.getElementById('appColor').value;
+
+if(!title||!link){
+alert('Enter app name and link!');
+return;
+}
+
+if(!validURL(link)){
+alert('Invalid URL!');
+return;
+}
+
+if(duplicate('app',title,link,appEdit)){
+alert('This app already exists!');
+return;
+}
+
+const item={title,link,cat,color:safeColor(color)};
+
+if(appEdit===-1)apps.push(item);
+else apps[appEdit]=item;
+
+cancelEdit('app');
+persist();
+renderApps();
+exportJSON('app');
+}
+
+function saveURL(){
+
+const title=document.getElementById('urlTitle').value.trim();
+const url=document.getElementById('urlLink').value.trim();
+
+if(!title||!url){
+alert('Enter title and URL!');
+return;
+}
+
+if(!validURL(url)){
+alert('Invalid URL!');
+return;
+}
+
+if(duplicate('url',title,url,urlEdit)){
+alert('This URL already exists!');
+return;
+}
+
+const item={title,url};
+
+if(urlEdit===-1)urls.push(item);
+else urls[urlEdit]=item;
+
+cancelEdit('url');
+persist();
+renderURLs();
+exportJSON('url');
+}
+
+function renderApps(){
+
+const list=document.getElementById('appList');
+const search=document.getElementById('appSearch').value.toLowerCase();
+
+const filtered=apps.map((item,index)=>({...item,index}))
+.filter(item=>
+(String(item.title||'')+' '+String(item.link||'')+' '+String(item.cat||'')).toLowerCase().includes(search)
+);
+
+document.getElementById('appCount').textContent=apps.length+' ITEMS';
+list.innerHTML='';
+
+if(!filtered.length){
+list.innerHTML='<div class="glass p-10 rounded-2xl text-center text-gray-500">No apps found.</div>';
+}
+
+filtered.forEach(item=>{
+
+list.innerHTML+=`
+<div class="item flex items-center gap-3"
+style="border-left-color:${safe(safeColor(item.color))}">
+
+<div class="flex-1 min-w-0">
+
+<span class="text-[9px] uppercase font-black text-purple-300">
+${safe(item.cat||'app')}
+</span>
+
+<h3 class="font-bold mt-1 truncate">${safe(item.title)}</h3>
+
+<p class="text-[10px] text-gray-500 truncate mt-1">${safe(item.link)}</p>
+
+<a href="${safe(item.link)}" target="_blank" rel="noopener noreferrer"
+class="inline-block text-[10px] text-purple-300 mt-2">OPEN ↗</a>
+
+</div>
+
+<div class="flex flex-col gap-2">
+<button class="small-btn text-yellow-400" onclick="editApp(${item.index})">EDIT</button>
+<button class="small-btn text-red-400" onclick="deleteApp(${item.index})">DELETE</button>
+</div>
+
+</div>`;
+});
+
+}
+
+function renderURLs(){
+
+const list=document.getElementById('urlList');
+const search=document.getElementById('urlSearch').value.toLowerCase();
+
+const filtered=urls.map((item,index)=>({...item,index}))
+.filter(item=>(String(item.title||'')+' '+String(item.url||'')).toLowerCase().includes(search));
+
+document.getElementById('urlCount').textContent=urls.length+' ITEMS';
+list.innerHTML='';
+
+if(!filtered.length){
+list.innerHTML='<div class="glass p-10 rounded-2xl text-center text-gray-500">No URLs found.</div>';
+}
+
+filtered.forEach(item=>{
+
+list.innerHTML+=`
+<div class="item flex items-center gap-3"
+style="border-left-color:#818cf8">
+
+<div class="flex-1 min-w-0">
+
+<span class="text-[9px] uppercase font-black text-indigo-300">URL ENTRY</span>
+
+<h3 class="font-bold mt-1 truncate">${safe(item.title)}</h3>
+
+<p class="text-[10px] text-gray-500 truncate mt-1">${safe(item.url)}</p>
+
+<a href="${safe(item.url)}" target="_blank" rel="noopener noreferrer"
+class="inline-block text-[10px] text-indigo-300 mt-2">OPEN ↗</a>
+
+</div>
+
+<div class="flex flex-col gap-2">
+<button class="small-btn text-yellow-400" onclick="editURL(${item.index})">EDIT</button>
+<button class="small-btn text-red-400" onclick="deleteURL(${item.index})">DELETE</button>
+</div>
+
+</div>`;
+});
+
+}
+
+function editApp(i){
+
+const item=apps[i];
+if(!item)return;
+
+appEdit=i;
+
+document.getElementById('appTitle').value=item.title;
+document.getElementById('appLink').value=item.link;
+document.getElementById('appCat').value=item.cat||'app';
+document.getElementById('appColor').value=safeColor(item.color);
+
+document.getElementById('appSave').textContent='UPDATE APP';
+
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function editURL(i){
+
+const item=urls[i];
+if(!item)return;
+
+urlEdit=i;
+
+document.getElementById('urlTitle').value=item.title;
+document.getElementById('urlLink').value=item.url;
+
+document.getElementById('urlSave').textContent='UPDATE URL';
+
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function cancelEdit(type){
+
+if(type==='app'){
+
+appEdit=-1;
+document.getElementById('appTitle').value='';
+document.getElementById('appLink').value='';
+document.getElementById('appCat').value='app';
+document.getElementById('appColor').value='#a78bfa';
+document.getElementById('appSave').textContent='SAVE APP';
+
+}else{
+
+urlEdit=-1;
+document.getElementById('urlTitle').value='';
+document.getElementById('urlLink').value='';
+document.getElementById('urlSave').textContent='SAVE URL';
+
+}
+
+}
+
+function deleteApp(i){
+
+if(!confirm('Delete this app?'))return;
+
+apps.splice(i,1);
+cancelEdit('app');
+persist();
+renderApps();
+exportJSON('app');
+}
+
+function deleteURL(i){
+
+if(!confirm('Delete this URL?'))return;
+
+urls.splice(i,1);
+cancelEdit('url');
+persist();
+renderURLs();
+exportJSON('url');
+}
+
+// JSON EDITOR
+
+function getData(type){
+return type==='app'?apps:urls;
+}
+
+// Auto-select after JSON is populated.
+// A short delay improves selection reliability on mobile browsers.
+function autoSelectJSON(type){
+const box=document.getElementById(type+'JSON');
+if(!box)return;
+
+box.focus({preventScroll:true});
+box.select();
+
+try{
+box.setSelectionRange(0,box.value.length);
+}catch(e){}
+
+setStatus(type,'ALL CODE SELECTED ✓');
+}
+
+function exportJSON(type,autoSelect=true){
+
+const box=document.getElementById(type+'JSON');
+box.value=JSON.stringify(getData(type),null,2);
+
+if(autoSelect){
+requestAnimationFrame(()=>autoSelectJSON(type));
+}else{
+setStatus(type,'JSON UPDATED');
+}
+
+}
+
+function clearJSON(type){
+
+const box=document.getElementById(type+'JSON');
+
+box.value='';
+box.focus();
+
+setStatus(type,'EDITOR CLEARED');
+}
+
+function selectJSON(type){
+
+const box=document.getElementById(type+'JSON');
+
+if(!box.value){
+exportJSON(type,false);
+}
+
+autoSelectJSON(type);
+}
+
+async function copyJSON(type){
+
+const box=document.getElementById(type+'JSON');
+
+if(!box.value)exportJSON(type,false);
+
+try{
+await navigator.clipboard.writeText(box.value);
+setStatus(type,'COPIED ✓');
+}catch(e){
+
+autoSelectJSON(type);
+
+try{
+if(document.execCommand('copy')){
+setStatus(type,'COPIED ✓');
+}else{
+setStatus(type,'COPY MANUALLY');
+}
+}catch(err){
+setStatus(type,'COPY MANUALLY');
+}
+
+}
+
+}
+
+function importJSON(type){
+
+const box=document.getElementById(type+'JSON');
+
+let parsed;
+
+try{
+parsed=JSON.parse(box.value);
+}catch(e){
+alert('Invalid JSON format!');
+return;
+}
+
+if(!Array.isArray(parsed)){
+alert('JSON must be an array!');
+return;
+}
+
+const cleaned=[];
+
+for(const item of parsed){
+
+if(!item||typeof item!=='object'||Array.isArray(item)){
+alert('Invalid item!');
+return;
+}
+
+const title=typeof item.title==='string'?item.title.trim():'';
+
+if(!title){
+alert('Every item needs a title!');
+return;
+}
+
+if(type==='app'){
+
+const link=typeof item.link==='string'?item.link.trim():
+typeof item.url==='string'?item.url.trim():'';
+
+if(!validURL(link)){
+alert('Invalid app URL!');
+return;
+}
+
+cleaned.push({
+title,
+link,
+cat:item.cat==='file'?'file':'app',
+color:safeColor(item.color)
+});
+
+}else{
+
+const url=typeof item.url==='string'?item.url.trim():
+typeof item.link==='string'?item.link.trim():'';
+
+if(!validURL(url)){
+alert('Invalid URL!');
+return;
+}
+
+cleaned.push({title,url});
+
+}
+
+}
+
+if(!confirm('Replace all existing '+type.toUpperCase()+' data?'))return;
+
+if(type==='app'){
+apps=cleaned;
+cancelEdit('app');
+renderApps();
+}else{
+urls=cleaned;
+cancelEdit('url');
+renderURLs();
+}
+
+persist();
+exportJSON(type,true);
+
+alert('Import successful!');
+
+}
+
+function downloadFile(filename,content){
+
+const blob=new Blob([content],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement('a');
+a.href=url;
+a.download=filename;
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+}
+
+function downloadJSON(type){
+
+exportJSON(type,false);
+
+downloadFile(
+type==='app'?'GX-Apps.json':'GX-URLs.json',
+document.getElementById(type+'JSON').value
+);
+
+}
+
+function exportAll(){
+
+const backup={
+apps:apps,
+urls:urls
+};
+
+const box=document.createElement('textarea');
+box.value=JSON.stringify(backup,null,2);
+document.body.appendChild(box);
+box.select();
+
+try{
+document.execCommand('copy');
+alert('Complete database copied!');
+}catch(e){
+alert('Copy failed!');
+}
+
+box.remove();
+
+}
+
+function downloadAll(){
+
+downloadFile('GX-Full-Backup.json',
+JSON.stringify({apps,urls},null,2));
+
+}
+
+function clearAll(){
+
+if(!confirm('WARNING! Delete ALL apps and URLs permanently?'))return;
+
+apps=[];
+urls=[];
+
+cancelEdit('app');
+cancelEdit('url');
+
+persist();
+
+renderApps();
+renderURLs();
+
+exportJSON('app',false);
+exportJSON('url',false);
+
+alert('All database items deleted!');
+
+}
+
+function setStatus(type,message){
+
+const el=document.getElementById(type+'Status');
+el.textContent=message;
+
+}
+
+// INITIALIZATION
+
+renderApps();
+renderURLs();
+
+updateTotal();
+
+exportJSON('app',false);
+exportJSON('url',false);
+
+// Automatically select APP JSON when page opens
+requestAnimationFrame(()=>autoSelectJSON('app'));
+
 </script>
+
 </body>
 </html>
