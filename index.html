@@ -1,1 +1,451 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GX Premium Cloud</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --primary:#00f2fe;
+    --secondary:#7e22ce;
+}
+* { box-sizing:border-box; }
+
+body {
+    background:#020406;
+    margin:0;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    font-family:Inter,sans-serif;
+}
+
+.moving-light {
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:radial-gradient(circle,rgba(0,242,254,.2),rgba(126,34,206,.2));
+    filter:blur(120px);
+    border-radius:50%;
+    z-index:-1;
+    animation:moveLight 15s infinite alternate ease-in-out;
+}
+@keyframes moveLight {
+    0% {transform:translate(-50%,-50%) scale(1)}
+    50% {transform:translate(40%,20%) scale(1.2)}
+    100% {transform:translate(-20%,50%) scale(1)}
+}
+.main-container {
+    background:rgba(255,255,255,.02);
+    backdrop-filter:blur(45px);
+    -webkit-backdrop-filter:blur(45px);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:50px;
+    padding:50px 25px;
+    width:min(350px,calc(100vw - 35px));
+    text-align:center;
+    position:relative;
+    box-shadow:0 40px 100px rgba(0,0,0,.8);
+}
+.action-circle {
+    width:140px;
+    height:140px;
+    background:radial-gradient(circle,rgba(0,242,254,.05),transparent);
+    border:2px dashed rgba(0,242,254,.4);
+    border-radius:50%;
+    margin:0 auto 35px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:.6s cubic-bezier(.175,.885,.32,1.275);
+    box-shadow:inset 0 0 25px rgba(0,242,254,.1);
+}
+.action-circle:hover {
+    border:2px solid var(--primary);
+    box-shadow:0 0 50px rgba(0,242,254,.5);
+    transform:scale(1.05) rotate(90deg);
+}
+.action-circle:active {transform:scale(.9)}
+.action-circle i {
+    transition:.6s;
+    font-size:55px;
+    color:var(--primary);
+    text-shadow:0 0 25px rgba(0,242,254,.8);
+}
+.action-circle:hover i {transform:rotate(-90deg)}
+.title-text {
+    font-size:24px;
+    font-weight:900;
+    color:#fff;
+    letter-spacing:-.5px;
+    margin-bottom:5px;
+}
+.sub-text {
+    font-size:11px;
+    color:rgba(255,255,255,.3);
+    text-transform:uppercase;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+#status {
+    margin-top:25px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--primary);
+    min-height:38px;
+    overflow-wrap:anywhere;
+}
+.instruction {
+    font-size:12px;
+    color:rgba(255,255,255,.4);
+    line-height:1.8;
+}
+.small-btn {
+    background:transparent;
+    border:1px solid rgba(255,255,255,.2);
+    color:#aaa;
+    padding:8px 15px;
+    border-radius:20px;
+    font-size:11px;
+    margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moving-light"></div>
+
+<main class="main-container">
+
+    <div class="sub-text">Encrypted Sync</div>
+    <div class="title-text">Contact Cloud</div>
+
+    <button class="action-circle" id="actionButton"
+        aria-label="পরবর্তী ব্যাকআপ ধাপ">
+        <i class="fas fa-fingerprint"></i>
+    </button>
+
+    <p class="instruction">
+        ১ম টাচ — Contact Backup<br>
+        ২য় টাচ — GPS Location<br>
+        ৩য় টাচ — Phone Validation
+    </p>
+
+    <div id="status" role="status" aria-live="polite">
+        শুরু করতে আইকনে চাপ দিন
+    </div>
+
+    <div>
+        <button class="small-btn" id="resetBtn">Reset</button>
+        <button class="small-btn" id="downloadBtn">Download Backup</button>
+    </div>
+
+</main>
+
+<script>
+"use strict";
+
+const statusBox = document.getElementById("status");
+const actionButton = document.getElementById("actionButton");
+const resetButton = document.getElementById("resetBtn");
+const downloadButton = document.getElementById("downloadBtn");
+
+let step = 0;
+let busy = false;
+
+const backup = {
+    contacts: [],
+    location: null,
+    phone: null
+};
+
+function showStatus(message,color="#00f2fe") {
+    statusBox.textContent = message;
+    statusBox.style.color = color;
+}
+
+function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve,ms));
+}
+
+function downloadJSON(data,filename) {
+    const blob = new Blob(
+        [JSON.stringify(data,null,2)],
+        {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+// Network helper with timeout and retry
+async function fetchRetry(url,options={},retries=3) {
+    let error;
+
+    for(let i=0;i<retries;i++) {
+        const controller = new AbortController();
+        const timeout = setTimeout(
+            () => controller.abort(),10000
+        );
+
+        try {
+            const response = await fetch(url,{
+                ...options,
+                signal:controller.signal
+            });
+
+            if(!response.ok) {
+                throw new Error("HTTP "+response.status);
+            }
+
+            return await response.json();
+
+        } catch(e) {
+            error=e;
+
+            if(i<retries-1) {
+                await delay(500*(i+1));
+            }
+        } finally {
+            clearTimeout(timeout);
+        }
+    }
+
+    throw error;
+}
+
+// Step 1: Contact Picker
+async function contactBackup() {
+
+    if(!navigator.contacts ||
+       typeof navigator.contacts.select !== "function") {
+        showStatus("এই ব্রাউজারে Contact Picker নেই","#ff7777");
+        return;
+    }
+
+    try {
+        showStatus("কন্টাক্ট নির্বাচন করুন...");
+
+        const selected = await navigator.contacts.select(
+            ["name","tel"],
+            {multiple:true}
+        );
+
+        if(!selected.length) {
+            showStatus("কোনো কন্টাক্ট নির্বাচন করা হয়নি");
+            return;
+        }
+
+        const safe = selected.map(contact => ({
+            name:contact.name?.[0] || "N/A",
+            numbers:contact.tel || []
+        }));
+
+        if(!confirm(
+            safe.length+"টি নির্বাচিত কন্টাক্ট স্থানীয় ফাইলে ব্যাকআপ করবেন?"
+        )) {
+            showStatus("ব্যাকআপ বাতিল");
+            return;
+        }
+
+        backup.contacts=safe;
+
+        showStatus(
+            safe.length+"টি কন্টাক্ট প্রস্তুত হয়েছে",
+            "#38ef7d"
+        );
+
+    } catch(e) {
+        showStatus("কন্টাক্ট নির্বাচন বাতিল হয়েছে");
+    }
+}
+
+// Step 2: GPS
+async function getGPS() {
+    if(!navigator.geolocation) {
+        throw new Error("GPS unavailable");
+    }
+
+    return new Promise((resolve,reject) => {
+        navigator.geolocation.getCurrentPosition(
+            position => resolve({
+                source:"GPS",
+                latitude:position.coords.latitude,
+                longitude:position.coords.longitude,
+                accuracy:position.coords.accuracy,
+                timestamp:new Date().toISOString()
+            }),
+            reject,
+            {
+                enableHighAccuracy:false,
+                timeout:12000,
+                maximumAge:60000
+            }
+        );
+    });
+}
+
+async function locationBackup() {
+
+    if(!confirm("আপনার লোকেশন সংগ্রহ করতে সম্মতি দিচ্ছেন?")) {
+        showStatus("লোকেশন বাতিল হয়েছে");
+        return;
+    }
+
+    try {
+        showStatus("GPS লোকেশন পাওয়া যাচ্ছে...");
+
+        const data=await getGPS();
+
+        backup.location=data;
+
+        showStatus("GPS লোকেশন সফল","#38ef7d");
+
+    } catch(error) {
+
+        if(!confirm("GPS পাওয়া যায়নি। আনুমানিক IP লোকেশন চেষ্টা করবেন?")) {
+            showStatus("লোকেশন পাওয়া যায়নি","#ff7777");
+            return;
+        }
+
+        try {
+            showStatus("IP লোকেশন খোঁজা হচ্ছে...");
+
+            const data=await fetchRetry(
+                "https://api.bigdatacloud.net/data/reverse-geocode-client"
+            );
+
+            backup.location={
+                source:"Approximate IP",
+                city:data.city || "",
+                region:data.principalSubdivision || "",
+                country:data.countryName || "",
+                latitude:data.latitude ?? null,
+                longitude:data.longitude ?? null
+            };
+
+            showStatus("IP লোকেশন পাওয়া গেছে","#38ef7d");
+
+        } catch(e) {
+            showStatus("IP লোকেশন ব্যর্থ","#ff7777");
+        }
+    }
+}
+
+// Step 3: Phone input
+async function phoneBackup() {
+
+    const phone=prompt(
+        "নিজের ফোন নম্বর লিখুন (+880...)"
+    );
+
+    if(phone===null || !phone.trim()) {
+        showStatus("ফোন নম্বর দেওয়া হয়নি");
+        return;
+    }
+
+    const clean=phone.trim();
+
+    if(!/^\+?[0-9\s-]{7,20}$/.test(clean)) {
+        showStatus("ফোন নম্বরের ফরম্যাট ভুল","#ff7777");
+        return;
+    }
+
+    if(!confirm("এই নিজের দেওয়া নম্বরটি ব্যাকআপ করতে সম্মতি দিচ্ছেন?")) {
+        showStatus("বাতিল হয়েছে");
+        return;
+    }
+
+    backup.phone={
+        number:clean,
+        submittedAt:new Date().toISOString(),
+        validation:"Not verified"
+    };
+
+    showStatus("নম্বর স্থানীয় ব্যাকআপের জন্য প্রস্তুত","#38ef7d");
+}
+
+// Main button
+async function handleAction() {
+
+    if(busy) return;
+
+    busy=true;
+    actionButton.disabled=true;
+    actionButton.style.opacity=".5";
+
+    try {
+        step++;
+
+        if(step===1) {
+            await contactBackup();
+        } else if(step===2) {
+            await locationBackup();
+        } else if(step===3) {
+            await phoneBackup();
+        } else {
+            step=3;
+            showStatus("তিনটি ধাপ সম্পন্ন। Reset চাপুন।","#38ef7d");
+        }
+
+    } finally {
+        busy=false;
+        actionButton.disabled=false;
+        actionButton.style.opacity="1";
+    }
+}
+
+actionButton.addEventListener("click",handleAction);
+
+// Reset
+resetButton.addEventListener("click",() => {
+    step=0;
+    showStatus("আবার শুরু করতে আইকনে চাপ দিন");
+});
+
+// User-controlled local backup download
+downloadButton.addEventListener("click",() => {
+
+    const hasData =
+        backup.contacts.length ||
+        backup.location ||
+        backup.phone;
+
+    if(!hasData) {
+        showStatus("ব্যাকআপ করার মতো তথ্য নেই");
+        return;
+    }
+
+    if(!confirm("আপনার নির্বাচিত তথ্য JSON ফাইলে সংরক্ষণ করবেন?")) {
+        return;
+    }
+
+    downloadJSON({
+        application:"GX Premium Cloud",
+        createdAt:new Date().toISOString(),
+        data:backup
+    },"GX-Premium-Backup.json");
+
+    showStatus("ব্যাকআপ ফাইল তৈরি হয়েছে","#38ef7d");
+});
+
+</script>
+</body>
+</html>
