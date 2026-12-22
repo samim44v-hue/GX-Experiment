@@ -1,1 +1,487 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রিমিয়াম লাইভ ওয়েদার অ্যাপ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
 
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 1s ease;
+            padding: 20px;
+        }
+
+        /* ডাইনামিক ব্যাকগ্রাউন্ড থিম */
+        body.sunny { background: linear-gradient(135deg, #f12711 0%, #f5af19 100%); }
+        body.cloudy { background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%); }
+        body.rainy { background: linear-gradient(135deg, #203a43 0%, #2c5364 100%); }
+        body.night { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+
+        /* অ্যানিমেশন ক্যানভাস */
+        #weather-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* গ্লাস মরফিজম মেইন কার্ড */
+        .app-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* সার্চ বার */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 18px;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box button {
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* মূল আবহাওয়া তথ্য */
+        .weather-main {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .location-name {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .date-time {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .weather-icon {
+            font-size: 80px;
+            margin: 10px 0;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+        }
+
+        .temperature {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .weather-desc {
+            font-size: 20px;
+            font-weight: 500;
+            background: rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 50px;
+        }
+
+        /* বিস্তারিত তথ্য গ্রিড */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .detail-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .detail-card .label {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .detail-card .value {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* আগামী দিনের পূর্বাভাস */
+        .forecast-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .forecast-list {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .forecast-item {
+            min-width: 85px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .forecast-item .icon {
+            font-size: 24px;
+            margin: 5px 0;
+        }
+
+        /* স্ট্যাটাস বার */
+        .api-status {
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.6;
+            margin-top: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body class="cloudy">
+
+    <canvas id="weather-canvas"></canvas>
+
+    <div class="app-container">
+        <div class="search-box">
+            <input type="text" id="city-input" placeholder="শহরের নাম লিখুন (যেমন: Dhaka)">
+            <button id="search-btn" title="খুঁজুন">🔍</button>
+            <button id="gps-btn" title="আমার লোকেশন">📍</button>
+        </div>
+
+        <div id="weather-content">
+            <div class="loading">লোকেশন ও আবহাওয়া লোড হচ্ছে...</div>
+        </div>
+
+        <div class="api-status" id="api-status">সিস্টেম প্রস্তুত</div>
+    </div>
+
+    <script>
+        const weatherContent = document.getElementById('weather-content');
+        const cityInput = document.getElementById('city-input');
+        const searchBtn = document.getElementById('search-btn');
+        const gpsBtn = document.getElementById('gps-btn');
+        const apiStatus = document.getElementById('api-status');
+        const canvas = document.getElementById('weather-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+        let currentAnimation = 'none';
+
+        // ক্যানভাস সাইজ সেট করা
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // WMO কোড থেকে বাংলা বর্ণনা ও আইকন
+        function getWeatherInfo(code, isDay = 1) {
+            if (code === 0) return { desc: isDay ? "পরিষ্কার আকাশ" : "পরিষ্কার রাত", icon: isDay ? "☀️" : "🌙", type: isDay ? "sunny" : "night", anim: "none" };
+            if (code >= 1 && code <= 3) return { desc: "আংশিক মেঘলা", icon: isDay ? "⛅" : "☁️", type: isDay ? "cloudy" : "night", anim: "clouds" };
+            if (code === 45 || code === 48) return { desc: "কুয়াশাচ্ছন্ন", icon: "🌫️", type: "cloudy", anim: "clouds" };
+            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { desc: "বৃষ্টি হচ্ছে", icon: "🌧️", type: "rainy", anim: "rain" };
+            if (code >= 95) return { desc: "বজ্রসহ বৃষ্টি", icon: "⛈️", type: "rainy", anim: "rain" };
+            return { desc: "স্বাভাবিক আবহাওয়া", icon: "🌤️", type: "cloudy", anim: "none" };
+        }
+
+        // অ্যানিমেশন তৈরি করা (বৃষ্টি বা মেঘ)
+        function initAnimation(type) {
+            currentAnimation = type;
+            particles = [];
+            if (type === 'rain') {
+                for (let i = 0; i < 120; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        length: Math.random() * 20 + 10,
+                        speed: Math.random() * 10 + 10
+                    });
+                }
+            } else if (type === 'clouds') {
+                for (let i = 0; i < 20; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * (canvas.height / 2),
+                        radius: Math.random() * 60 + 40,
+                        speed: Math.random() * 0.5 + 0.2
+                    });
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (currentAnimation === 'rain') {
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                for (let p of particles) {
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(p.x - 2, p.y + p.length);
+                    p.y += p.speed;
+                    p.x -= 1;
+                    if (p.y > canvas.height) {
+                        p.y = -20;
+                        p.x = Math.random() * canvas.width;
+                    }
+                }
+                ctx.stroke();
+            } else if (currentAnimation === 'clouds') {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                for (let p of particles) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    p.x += p.speed;
+                    if (p.x - p.radius > canvas.width) p.x = -p.radius;
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // প্রাইমারি API: Open-Meteo (ফ্রি, নির্ভুল, কোনো Key লাগে না)
+        async function fetchWeatherByCoords(lat, lon, cityName = "আপনার বর্তমান অবস্থান") {
+            weatherContent.innerHTML = `<div class="loading">তথ্য সংগ্রহ করা হচ্ছে...</div>`;
+            try {
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Primary API Failed");
+                const data = await res.json();
+                renderPrimaryWeather(data, cityName);
+                apiStatus.textContent = "সোর্স: Open-Meteo (প্রাইমারি API)";
+            } catch (err) {
+                console.warn("Primary API ব্যর্থ, ব্যাকআপ API চালু হচ্ছে...", err);
+                fetchBackupWeather(cityName === "আপনার বর্তমান অবস্থান" ? `${lat},${lon}` : cityName);
+            }
+        }
+
+        // ব্যাকআপ API: wttr.in
+        async function fetchBackupWeather(query) {
+            try {
+                const res = await fetch(`https://wttr.in/${encodeURIComponent(query)}?format=j1`);
+                if (!res.ok) throw new Error("Backup API Failed");
+                const data = await res.json();
+                renderBackupWeather(data, query);
+                apiStatus.textContent = "সোর্স: wttr.in (ব্যাকআপ API সচল)";
+            } catch (err) {
+                weatherContent.innerHTML = `<div class="loading">দুঃখিত, ইন্টারনেট সংযোগ বা API তে সমস্যা হয়েছে।</div>`;
+                apiStatus.textContent = "সবগুলো API সংযোগ বিচ্ছিন্ন";
+            }
+        }
+
+        // প্রাইমারি ডেটা ডিসপ্লে করা
+        function renderPrimaryWeather(data, cityName) {
+            const current = data.current;
+            const info = getWeatherInfo(current.weather_code, current.is_day);
+            
+            document.body.className = info.type;
+            initAnimation(info.anim);
+
+            const days = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+            let forecastHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                const dateObj = new Date(data.daily.time[i]);
+                const dayName = days[dateObj.getDay()];
+                const dInfo = getWeatherInfo(data.daily.weather_code[i], 1);
+                forecastHTML += `
+                    <div class="forecast-item">
+                        <div>${dayName}</div>
+                        <div class="icon">${dInfo.icon}</div>
+                        <div>${Math.round(data.daily.temperature_2m_max[i])}° / ${Math.round(data.daily.temperature_2m_min[i])}°</div>
+                    </div>
+                `;
+            }
+
+            weatherContent.innerHTML = `
+                <div class="weather-main">
+                    <div class="location-name">${cityName}</div>
+                    <div class="date-time">${new Date().toLocaleDateString('bn-BD', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
+                    <div class="weather-icon">${info.icon}</div>
+                    <div class="temperature">${Math.round(current.temperature_2m)}°C</div>
+                    <div class="weather-desc">${info.desc}</div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <div class="label">অনুভূত তাপমাত্রা</div>
+                        <div class="value">${Math.round(current.apparent_temperature)}°C</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="label">আর্দ্রতা (Humidity)</div>
+                        <div class="value">${current.relative_humidity_2m}%</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="label">বাতাসের গতি</div>
+                        <div class="value">${current.wind_speed_10m} কিমি/ঘ.</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="label">বৃষ্টিপাত</div>
+                        <div class="value">${current.precipitation} মি.মি.</div>
+                    </div>
+                </div>
+
+                <div class="forecast-title">আগামী ৫ দিনের পূর্বাভাস</div>
+                <div class="forecast-list">${forecastHTML}</div>
+            `;
+        }
+
+        // ব্যাকআপ ডেটা ডিসপ্লে করা
+        function renderBackupWeather(data, cityName) {
+            const current = data.current_condition[0];
+            document.body.className = "cloudy";
+            initAnimation("clouds");
+
+            weatherContent.innerHTML = `
+                <div class="weather-main">
+                    <div class="location-name">${cityName}</div>
+                    <div class="weather-icon">⛅</div>
+                    <div class="temperature">${current.temp_C}°C</div>
+                    <div class="weather-desc">${current.weatherDesc[0].value}</div>
+                </div>
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <div class="label">অনুভূত তাপমাত্রা</div>
+                        <div class="value">${current.FeelsLikeC}°C</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="label">আর্দ্রতা</div>
+                        <div class="value">${current.humidity}%</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="label">বাতাসের গতি</div>
+                        <div class="value">${current.windspeedKmph} কিমি/ঘ.</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="label">বৃষ্টিপাত</div>
+                        <div class="value">${current.precipMM} মি.মি.</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // শহরের নাম দিয়ে খোঁজা
+        async function searchCity(city) {
+            if (!city) return;
+            weatherContent.innerHTML = `<div class="loading">'${city}' খোঁজা হচ্ছে...</div>`;
+            try {
+                const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`);
+                const geoData = await geoRes.json();
+                if (geoData.results && geoData.results.length > 0) {
+                    const place = geoData.results[0];
+                    fetchWeatherByCoords(place.latitude, place.longitude, `${place.name}, ${place.country || ''}`);
+                } else {
+                    fetchBackupWeather(city);
+                }
+            } catch {
+                fetchBackupWeather(city);
+            }
+        }
+
+        // মোবাইলের GPS লোকেশন নেওয়া
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude, "আপনার বর্তমান অবস্থান");
+                    },
+                    () => {
+                        // লোকেশন পারমিশন না দিলে ডিফল্ট ঢাকা দেখাবে
+                        searchCity("Dhaka");
+                    }
+                );
+            } else {
+                searchCity("Dhaka");
+            }
+        }
+
+        // বাটন ইভেন্ট
+        searchBtn.addEventListener('click', () => searchCity(cityInput.value.trim()));
+        cityInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchCity(cityInput.value.trim());
+        });
+        gpsBtn.addEventListener('click', getLocation);
+
+        // পেজ লোড হলেই অটোমেটিক লোকেশন নেবে
+        getLocation();
+    </script>
+</body>
+</html>
