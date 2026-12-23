@@ -1,985 +1,676 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GX Sync Pro</title>
-
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#10172a">
+<title>GX Tech Store</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+
 :root{
---accent:#a78bfa;
---bg:#10151e;
---card:#1b2633;
---border:rgba(255,255,255,.09);
+ --bg:#0b1020;
+ --surface:#151d32;
+ --surface2:#1b2740;
+ --primary:#12d6a0;
+ --secondary:#6c8cff;
+ --cyan:#35d9ed;
+ --text:#f4f7ff;
+ --muted:#93a2bd;
+ --border:rgba(255,255,255,.08);
 }
 
 *{box-sizing:border-box}
 
 body{
-margin:0;
-min-height:100vh;
-background:
-radial-gradient(circle at 50% -15%,#38445d,transparent 48%),
-var(--bg);
-color:#f8fafc;
-font-family:'Plus Jakarta Sans',sans-serif;
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Hind Siliguri',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
 }
 
-.glass{
-background:rgba(27,38,51,.88);
-backdrop-filter:blur(18px);
-border:1px solid var(--border);
-box-shadow:0 15px 40px rgba(0,0,0,.22);
+body:before{
+ content:"";
+ position:fixed;
+ width:350px;height:350px;
+ background:#12d6a0;
+ filter:blur(150px);
+ opacity:.10;
+ top:-130px;left:-100px;
+ pointer-events:none;
 }
 
-.field{
-width:100%;
-background:#101923;
-border:1px solid var(--border);
-padding:14px;
-border-radius:14px;
-color:white;
-outline:none;
-transition:.25s;
+body:after{
+ content:"";
+ position:fixed;
+ width:350px;height:350px;
+ background:#536dfe;
+ filter:blur(150px);
+ opacity:.12;
+ bottom:-150px;right:-100px;
+ pointer-events:none;
 }
 
-.field:focus,.code:focus{
-border-color:var(--accent);
-box-shadow:0 0 15px #a78bfa30;
+button,input{font:inherit}
+
+.header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(11,16,32,.88);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--border);
+ padding:15px;
 }
 
-.btn,.small-btn,.tab{
-transition:transform .2s,background .2s,box-shadow .2s;
-cursor:pointer;
+.header-inner{
+ max-width:1150px;
+ margin:auto;
 }
 
-.btn:active,.small-btn:active,.tab:active{
-transform:scale(.94);
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:18px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+
+.brand-logo{
+ width:43px;height:43px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ font-size:23px;
+ font-weight:800;
+ color:#071b1a;
+ background:linear-gradient(135deg,var(--primary),var(--cyan));
+ box-shadow:0 5px 25px #12d6a044;
+}
+
+.brand-name{
+ font-size:21px;
+ font-weight:800;
+ letter-spacing:.3px;
+}
+
+.brand-name span{color:var(--primary)}
+
+.status{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ color:var(--muted);
+ font-size:12px;
+}
+
+.dot{
+ width:8px;height:8px;
+ background:var(--primary);
+ border-radius:50%;
+ box-shadow:0 0 12px var(--primary);
+}
+
+.hero{
+ max-width:1150px;
+ margin:24px auto 15px;
+ padding:24px 20px;
+ border:1px solid var(--border);
+ border-radius:23px;
+ background:linear-gradient(120deg,#162d36,#1a2442 65%,#20284a);
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:after{
+ content:"✦";
+ position:absolute;
+ right:25px;top:8px;
+ font-size:95px;
+ color:#ffffff09;
+}
+
+.hero h1{
+ font-size:27px;
+ margin:0 0 5px;
+ font-weight:800;
+}
+
+.hero h1 span{color:var(--primary)}
+
+.hero p{
+ margin:0;
+ color:#aab9d0;
+ font-size:13px;
+}
+
+.search-box{
+ margin:18px auto;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:0 17px;
+ height:53px;
+ border-radius:16px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ transition:.25s;
+}
+
+.search-box:focus-within{
+ border-color:var(--primary);
+ box-shadow:0 0 0 3px #12d6a019;
+}
+
+.search-box input{
+ flex:1;
+ width:100%;
+ color:white;
+ border:0;
+ outline:0;
+ background:transparent;
+ font-size:15px;
+}
+
+.search-box input::placeholder{color:#71809b}
+
+.search-icon{font-size:19px;color:var(--primary)}
+
+.tabs{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding-bottom:4px;
 }
 
 .tab{
-padding:14px;
-border-radius:15px;
-font-size:12px;
-font-weight:800;
-letter-spacing:1px;
-background:#202c3a;
-color:#9ca3af;
+ border:1px solid var(--border);
+ background:var(--surface);
+ color:var(--muted);
+ padding:9px 23px;
+ border-radius:12px;
+ cursor:pointer;
+ transition:.25s;
+ white-space:nowrap;
 }
 
 .tab.active{
-background:linear-gradient(135deg,#a78bfa,#6366f1);
-color:white;
-box-shadow:0 5px 22px #8b5cf650;
+ color:#071b1a;
+ background:linear-gradient(110deg,var(--primary),var(--cyan));
+ border-color:transparent;
+ font-weight:700;
+ box-shadow:0 5px 20px #12d6a022;
 }
 
-.item{
-background:rgba(255,255,255,.035);
-border:1px solid var(--border);
-border-left:4px solid var(--accent);
-border-radius:18px;
-padding:17px;
-transition:.25s;
+main{
+ max-width:1150px;
+ margin:auto;
+ padding:18px 15px 50px;
 }
 
-.item:hover{
-transform:translateY(-2px);
-background:rgba(255,255,255,.07);
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:18px;
 }
 
-.code{
-width:100%;
-height:230px;
-resize:vertical;
-background:#0b111a;
-border:1px solid var(--border);
-border-radius:15px;
-padding:15px;
-color:#c4b5fd;
-font-family:'Fira Code',monospace;
-font-size:11px;
-line-height:1.7;
-outline:none;
+.section-head h2{
+ margin:0;
+ font-size:19px;
 }
 
-.code::selection{
-background:#8b5cf6;
-color:white;
+.count{
+ color:var(--muted);
+ font-size:12px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:5px 12px;
+ border-radius:20px;
 }
 
-.small-btn{
-padding:9px 12px;
-border-radius:10px;
-background:#ffffff0b;
-border:1px solid var(--border);
-font-size:10px;
-font-weight:800;
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:16px;
 }
 
-.action-btn{
-padding:10px;
-border-radius:10px;
-font-size:10px;
-font-weight:800;
-background:#ffffff0a;
-border:1px solid var(--border);
+.card{
+ position:relative;
+ padding:17px 13px;
+ border:1px solid var(--border);
+ border-radius:20px;
+ background:linear-gradient(145deg,#19243a,#121a2d);
+ text-align:center;
+ overflow:hidden;
+ animation:appear .4s ease both;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
 }
 
-.hidden-panel{display:none}
-
-.status{
-font-size:10px;
-color:#a78bfa;
-min-height:15px;
+.card:before{
+ content:"";
+ position:absolute;
+ width:100px;height:100px;
+ background:var(--glow,#12d6a0);
+ filter:blur(70px);
+ opacity:.12;
+ top:-40px;left:30%;
+ pointer-events:none;
 }
 
-@media(max-width:400px){
-.small-btn{padding:8px;font-size:9px}
-.item{padding:12px}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#12d6a066;
+ box-shadow:0 15px 35px #0005;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.app-icon{
+ width:70px;height:70px;
+ border-radius:21px;
+ margin:0 auto 13px;
+ display:grid;
+ place-items:center;
+ color:white;
+ font-size:29px;
+ font-weight:800;
+ overflow:hidden;
+ background:linear-gradient(135deg,var(--icon1,#12d6a0),var(--icon2,#536dfe));
+ box-shadow:0 7px 22px #0004;
+}
+
+.app-icon img{
+ width:100%;height:100%;
+ object-fit:cover;
+}
+
+.app-title{
+ font-size:14px;
+ font-weight:600;
+ min-height:42px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+
+.app-category{
+ font-size:11px;
+ color:var(--muted);
+ margin:5px 0 13px;
+}
+
+.install-btn{
+ width:100%;
+ border:0;
+ border-radius:12px;
+ padding:10px;
+ cursor:pointer;
+ color:#071b1a;
+ font-weight:800;
+ font-size:13px;
+ background:linear-gradient(110deg,var(--primary),var(--cyan));
+ transition:.2s;
+}
+
+.install-btn:active{transform:scale(.94)}
+
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:55px 15px;
+ color:var(--muted);
+}
+
+.empty-icon{font-size:42px;margin-bottom:10px}
+
+.skeleton{
+ height:190px;
+ border-radius:20px;
+ background:linear-gradient(100deg,#172136 25%,#26344e 45%,#172136 65%);
+ background-size:200% 100%;
+ animation:shimmer 1.3s infinite;
+}
+
+@keyframes shimmer{
+ to{background-position:-200% 0}
+}
+
+.footer{
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+ font-size:12px;
+ border-top:1px solid var(--border);
+}
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translate(-50%,20px);
+ opacity:0;
+ pointer-events:none;
+ background:#1b2940;
+ border:1px solid var(--border);
+ padding:12px 20px;
+ border-radius:13px;
+ z-index:999;
+ transition:.3s;
+ box-shadow:0 10px 30px #0005;
+ white-space:nowrap;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+@media(max-width:480px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card{padding:15px 10px}
+ .hero h1{font-size:23px}
+ .brand-name{font-size:19px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+ animation:none!important;
+ transition:none!important;
+ }
 }
 </style>
 </head>
 
-<body class="p-4 md:p-9">
+<body>
 
-<div class="max-w-6xl mx-auto">
+<header class="header">
+ <div class="header-inner">
 
-<header class="flex justify-between items-center gap-3 mb-8">
-<div>
-<h1 class="text-3xl font-black tracking-tighter">
-GX<span class="text-purple-400">.</span>SYNC
-</h1>
-<p class="text-gray-500 text-[10px] font-bold tracking-[3px]">
-PRO DATABASE MANAGER
-</p>
-</div>
+  <div class="topbar">
+   <div class="brand">
+    <div class="brand-logo">GX</div>
+    <div class="brand-name">GX <span>Tech Store</span></div>
+   </div>
+   <div class="status">
+    <span class="dot"></span>
+    <span id="statusText">Connecting</span>
+   </div>
+  </div>
 
-<div class="glass rounded-xl px-4 py-3 text-center">
-<p class="text-[9px] text-gray-400">TOTAL ITEMS</p>
-<p id="total" class="text-xl font-black text-purple-300">0</p>
-</div>
+  <div class="search-box">
+   <span class="search-icon">⌕</span>
+   <input id="searchInput" type="search"
+    placeholder="অ্যাপ বা ফাইল খুঁজুন..."
+    autocomplete="off">
+  </div>
+
+  <div class="tabs">
+   <button class="tab active" data-tab="app">✦ অ্যাপস</button>
+   <button class="tab" data-tab="file">▣ ফাইল</button>
+  </div>
+
+ </div>
 </header>
 
-<div class="grid grid-cols-2 gap-3 mb-7">
-<button id="appTab" class="tab active" onclick="switchTab('app')">
-🚀 APP SYSTEM
-</button>
-<button id="urlTab" class="tab" onclick="switchTab('url')">
-🔗 URL SYSTEM
-</button>
-</div>
+<section class="hero">
+ <h1>Explore <span>Technology.</span></h1>
+ <p>আপনার প্রয়োজনীয় অ্যাপস ও ফাইল এক জায়গায়।</p>
+ </section>
 
-<section id="appPanel">
+<main>
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+ <div class="section-head">
+  <h2 id="sectionTitle">এক্সপ্লোর অ্যাপস</h2>
+  <span class="count" id="itemCount">0 Items</span>
+ </div>
 
-<div class="lg:col-span-5 space-y-5">
+ <div class="grid" id="mainContainer">
+  <div class="skeleton"></div>
+  <div class="skeleton"></div>
+  <div class="skeleton"></div>
+  <div class="skeleton"></div>
+ </div>
 
-<div class="glass p-6 rounded-[25px]">
+</main>
 
-<h2 class="font-black text-sm tracking-widest mb-6">
-CREATE APP
-</h2>
-
-<div class="space-y-4">
-
-<div>
-<label class="text-[10px] text-gray-400 font-bold">APP NAME</label>
-<input id="appTitle" class="field mt-2" placeholder="Enter app name">
-</div>
-
-<div>
-<label class="text-[10px] text-gray-400 font-bold">APP LINK</label>
-<input id="appLink" class="field mt-2" placeholder="https://example.com">
-</div>
-
-<div class="grid grid-cols-2 gap-3">
-
-<div>
-<label class="text-[10px] text-gray-400 font-bold">CATEGORY</label>
-<select id="appCat" class="field mt-2">
-<option value="app">🚀 App</option>
-<option value="file">📁 File</option>
-</select>
-</div>
-
-<div>
-<label class="text-[10px] text-gray-400 font-bold">COLOR</label>
-<input id="appColor" type="color" value="#a78bfa"
-class="field mt-2 h-[49px] p-2">
-</div>
-
-</div>
-
-<button id="appSave" onclick="saveApp()"
-class="btn w-full bg-purple-500 hover:bg-purple-600 py-4 rounded-xl font-black">
-SAVE APP
-</button>
-
-<button onclick="cancelEdit('app')"
-class="btn w-full text-xs text-gray-400 py-2">
-CANCEL / RESET FORM
-</button>
-
-</div>
-</div>
-
-<div class="glass p-5 rounded-[25px]">
-
-<div class="flex justify-between items-center gap-2 mb-4">
-<span class="text-[10px] font-black tracking-widest text-gray-400">
-APP JSON EDITOR
-</span>
-<span id="appStatus" class="status"></span>
-</div>
-
-<textarea id="appJSON" class="code"
-spellcheck="false"
-placeholder="App JSON code will appear here..."></textarea>
-
-<div class="grid grid-cols-3 gap-2 mt-3">
-<button class="small-btn text-purple-300" onclick="copyJSON('app')">COPY</button>
-<button class="small-btn text-blue-300" onclick="selectJSON('app')">SELECT ALL</button>
-<button class="small-btn text-red-400" onclick="clearJSON('app')">✕ CLEAR</button>
-</div>
-
-<div class="grid grid-cols-2 gap-2 mt-3">
-<button class="btn bg-purple-500 py-3 rounded-xl text-xs font-black" onclick="importJSON('app')">
-IMPORT JSON
-</button>
-<button class="btn bg-white/10 py-3 rounded-xl text-xs font-black" onclick="exportJSON('app')">
-REFRESH JSON
-</button>
-</div>
-
-<button class="btn w-full bg-white/5 py-3 rounded-xl text-xs font-bold mt-2" onclick="downloadJSON('app')">
-↓ DOWNLOAD APP BACKUP
-</button>
-
-</div>
-</div>
-
-<div class="lg:col-span-7">
-
-<div class="flex justify-between items-center mb-4">
-<h2 class="font-black text-sm tracking-widest">APP COLLECTION</h2>
-<span id="appCount" class="text-xs text-purple-300">0 ITEMS</span>
-</div>
-
-<input id="appSearch" class="field mb-4" placeholder="🔍 Search apps..."
-oninput="renderApps()">
-
-<div id="appList" class="space-y-3 max-h-[850px] overflow-y-auto pr-1"></div>
-
-</div>
-</div>
-</section>
-
-<section id="urlPanel" class="hidden-panel">
-
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-<div class="lg:col-span-5 space-y-5">
-
-<div class="glass p-6 rounded-[25px]">
-
-<h2 class="font-black text-sm tracking-widest mb-6">
-CREATE URL
-</h2>
-
-<div class="space-y-4">
-
-<div>
-<label class="text-[10px] text-gray-400 font-bold">TITLE</label>
-<input id="urlTitle" class="field mt-2" placeholder="Enter title">
-</div>
-
-<div>
-<label class="text-[10px] text-gray-400 font-bold">URL</label>
-<input id="urlLink" class="field mt-2" placeholder="https://example.com">
-</div>
-
-<button id="urlSave" onclick="saveURL()"
-class="btn w-full bg-indigo-500 hover:bg-indigo-600 py-4 rounded-xl font-black">
-SAVE URL
-</button>
-
-<button onclick="cancelEdit('url')"
-class="btn w-full text-xs text-gray-400 py-2">
-CANCEL / RESET FORM
-</button>
-
-</div>
-</div>
-
-<div class="glass p-5 rounded-[25px]">
-
-<div class="flex justify-between items-center gap-2 mb-4">
-<span class="text-[10px] font-black tracking-widest text-gray-400">
-URL JSON EDITOR
-</span>
-<span id="urlStatus" class="status"></span>
-</div>
-
-<textarea id="urlJSON" class="code"
-spellcheck="false"
-placeholder="URL JSON code will appear here..."></textarea>
-
-<div class="grid grid-cols-3 gap-2 mt-3">
-<button class="small-btn text-indigo-300" onclick="copyJSON('url')">COPY</button>
-<button class="small-btn text-blue-300" onclick="selectJSON('url')">SELECT ALL</button>
-<button class="small-btn text-red-400" onclick="clearJSON('url')">✕ CLEAR</button>
-</div>
-
-<div class="grid grid-cols-2 gap-2 mt-3">
-<button class="btn bg-indigo-500 py-3 rounded-xl text-xs font-black" onclick="importJSON('url')">
-IMPORT JSON
-</button>
-<button class="btn bg-white/10 py-3 rounded-xl text-xs font-black" onclick="exportJSON('url')">
-REFRESH JSON
-</button>
-</div>
-
-<button class="btn w-full bg-white/5 py-3 rounded-xl text-xs font-bold mt-2" onclick="downloadJSON('url')">
-↓ DOWNLOAD URL BACKUP
-</button>
-
-</div>
-</div>
-
-<div class="lg:col-span-7">
-
-<div class="flex justify-between items-center mb-4">
-<h2 class="font-black text-sm tracking-widest">URL COLLECTION</h2>
-<span id="urlCount" class="text-xs text-indigo-300">0 ITEMS</span>
-</div>
-
-<input id="urlSearch" class="field mb-4" placeholder="🔍 Search URLs..."
-oninput="renderURLs()">
-
-<div id="urlList" class="space-y-3 max-h-[850px] overflow-y-auto pr-1"></div>
-
-</div>
-</div>
-</section>
-
-<div class="glass rounded-[22px] p-5 mt-8">
-
-<h3 class="font-black text-xs tracking-widest text-gray-400 mb-4">
-DATABASE TOOLS
-</h3>
-
-<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-
-<button class="action-btn text-purple-300" onclick="exportAll()">
-EXPORT ALL
-</button>
-
-<button class="action-btn text-blue-300" onclick="downloadAll()">
-DOWNLOAD ALL
-</button>
-
-<button class="action-btn text-red-400" onclick="clearAll()">
-DELETE ALL DATA
-</button>
-
-</div>
-
-<p class="text-[10px] text-gray-500 mt-4">
-Your data is saved separately in this browser's local storage.
-</p>
-
-</div>
-
-<footer class="text-center text-gray-600 text-[10px] tracking-widest mt-10 pb-5">
-GX SYNC PRO • DUAL DATABASE SYSTEM
+<footer class="footer">
+ GX Tech Store • Powered by Technology
 </footer>
 
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
+"use strict";
 
-const KEYS = {
-app:'GX_PRO_DB',
-url:'GX_URL_DB'
-};
+const API_URL =
+"https://api.github.com/repos/guui68/Downloading-apps/contents/data.json";
 
-let apps = load(KEYS.app);
-let urls = load(KEYS.url);
+const CACHE_KEY = "gx_store_cache_v2";
 
-let appEdit = -1;
-let urlEdit = -1;
+let items = [];
+let currentTab = "app";
+let searchQuery = "";
+let toastTimer;
 
-function load(key){
-try{
-const d = JSON.parse(localStorage.getItem(key)||'[]');
-return Array.isArray(d)?d:[];
-}catch(e){
-return [];
-}
-}
+const container = document.getElementById("mainContainer");
+const statusText = document.getElementById("statusText");
 
-function persist(){
-localStorage.setItem(KEYS.app,JSON.stringify(apps));
-localStorage.setItem(KEYS.url,JSON.stringify(urls));
-updateTotal();
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
 }
 
-function updateTotal(){
-document.getElementById('total').textContent =
-apps.length+urls.length;
+function safeURL(value){
+ try{
+  const url = new URL(value);
+  return ["https:","http:"].includes(url.protocol) ? url.href : "";
+ }catch{
+  return "";
+ }
 }
 
-function safe(v){
-return String(v??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
+function decodeGitHub(content){
+ const binary = atob(content.replace(/\s/g,""));
+ const bytes = Uint8Array.from(binary,c=>c.charCodeAt(0));
+ return new TextDecoder("utf-8").decode(bytes);
 }
 
-function validURL(value){
-try{
-const u=new URL(value);
-return u.protocol==='https:'||u.protocol==='http:';
-}catch(e){
-return false;
-}
-}
-
-function safeColor(value){
-return /^#[0-9a-fA-F]{6}$/.test(value||'')
-?value:'#a78bfa';
+function showToast(message){
+ const toast = document.getElementById("toast");
+ toast.textContent = message;
+ toast.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(()=>toast.classList.remove("show"),2500);
 }
 
-function switchTab(type){
+function render(){
+ const query = searchQuery.toLowerCase().trim();
 
-document.getElementById('appPanel').style.display =
-type==='app'?'block':'none';
+ const filtered = items.filter(item =>
+  item.cat === currentTab &&
+  String(item.title || "").toLowerCase().includes(query)
+ );
 
-document.getElementById('urlPanel').style.display =
-type==='url'?'block':'none';
+ document.getElementById("sectionTitle").textContent =
+  currentTab === "app" ? "এক্সপ্লোর অ্যাপস" : "এক্সপ্লোর ফাইল";
 
-document.getElementById('appTab').classList.toggle('active',type==='app');
-document.getElementById('urlTab').classList.toggle('active',type==='url');
+ document.getElementById("itemCount").textContent =
+  filtered.length + " Items";
 
+ if(!filtered.length){
+  container.innerHTML = `
+   <div class="empty">
+    <div class="empty-icon">⌕</div>
+    <h3>কোনো আইটেম পাওয়া যায়নি</h3>
+    <p>অন্য নামে সার্চ করে দেখুন।</p>
+   </div>`;
+  return;
+ }
+
+ container.innerHTML = filtered.map((item,index)=>{
+  const title = escapeHTML(item.title || "Untitled");
+  const color = /^#[0-9a-f]{3,8}$/i.test(item.color || "")
+   ? item.color : "#12d6a0";
+
+  const iconURL = safeURL(item.icon || item.image || "");
+
+  const icon = iconURL
+   ? `<img src="${escapeHTML(iconURL)}" alt="" loading="lazy">`
+   : escapeHTML((item.title || "?").trim().charAt(0).toUpperCase());
+
+  return `
+   <article class="card" style="--glow:${color};animation-delay:${Math.min(index*30,300)}ms">
+    <div class="app-icon" style="--icon1:${color}">
+     ${icon}
+    </div>
+    <div class="app-title">${title}</div>
+    <div class="app-category">${currentTab === "app" ? "APPLICATION" : "FILE"}</div>
+    <button class="install-btn" data-index="${index}" data-link="${escapeHTML(safeURL(item.link))}">
+     ${currentTab === "app" ? "↓ ইনস্টল" : "↓ ডাউনলোড"}
+    </button>
+   </article>`;
+ }).join("");
 }
 
-function duplicate(type,title,url,index){
+function loadCache(){
+ try{
+  const saved = localStorage.getItem(CACHE_KEY);
+  if(!saved) return false;
 
-const list=type==='app'?apps:urls;
+  const parsed = JSON.parse(saved);
+  if(!Array.isArray(parsed)) return false;
 
-return list.some((item,i)=>
-i!==index &&
-String(item.title||'').toLowerCase()===title.toLowerCase() &&
-String(type==='app'?item.link:item.url||'').toLowerCase()===url.toLowerCase()
-);
+  items = parsed;
+  render();
+  statusText.textContent = "Cached Data";
+  return true;
+ }catch{
+  return false;
+ }
 }
 
-function saveApp(){
+async function fetchData(){
+ const controller = new AbortController();
+ const timeout = setTimeout(()=>controller.abort(),12000);
 
-const title=document.getElementById('appTitle').value.trim();
-const link=document.getElementById('appLink').value.trim();
-const cat=document.getElementById('appCat').value;
-const color=document.getElementById('appColor').value;
+ try{
+  const response = await fetch(API_URL,{
+   cache:"no-store",
+   signal:controller.signal,
+   headers:{"Accept":"application/vnd.github+json"}
+  });
 
-if(!title||!link){
-alert('Enter app name and link!');
-return;
+  if(!response.ok){
+   throw new Error("GitHub API Error: "+response.status);
+  }
+
+  const data = await response.json();
+  const parsed = JSON.parse(decodeGitHub(data.content));
+
+  if(!Array.isArray(parsed)){
+   throw new Error("Invalid data format");
+  }
+
+  items = parsed;
+  render();
+
+  try{
+   localStorage.setItem(CACHE_KEY,JSON.stringify(items));
+  }catch(e){
+   console.warn("Cache unavailable",e);
+  }
+
+  statusText.textContent = "Live Connected";
+
+ }catch(error){
+  console.error(error);
+
+  if(!items.length){
+   container.innerHTML = `
+    <div class="empty">
+     <div class="empty-icon">⚠</div>
+     <h3>ডেটা লোড করা যায়নি</h3>
+     <p>ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</p>
+     <button class="install-btn" id="retryBtn" style="max-width:150px">
+      আবার চেষ্টা করুন
+     </button>
+    </div>`;
+   statusText.textContent = "Offline";
+  }else{
+   render();
+   statusText.textContent = "Cached Mode";
+  }
+
+ }finally{
+  clearTimeout(timeout);
+ }
 }
 
-if(!validURL(link)){
-alert('Invalid URL!');
-return;
-}
-
-if(duplicate('app',title,link,appEdit)){
-alert('This app already exists!');
-return;
-}
-
-const item={title,link,cat,color:safeColor(color)};
-
-if(appEdit===-1)apps.push(item);
-else apps[appEdit]=item;
-
-cancelEdit('app');
-persist();
-renderApps();
-exportJSON('app');
-}
-
-function saveURL(){
-
-const title=document.getElementById('urlTitle').value.trim();
-const url=document.getElementById('urlLink').value.trim();
-
-if(!title||!url){
-alert('Enter title and URL!');
-return;
-}
-
-if(!validURL(url)){
-alert('Invalid URL!');
-return;
-}
-
-if(duplicate('url',title,url,urlEdit)){
-alert('This URL already exists!');
-return;
-}
-
-const item={title,url};
-
-if(urlEdit===-1)urls.push(item);
-else urls[urlEdit]=item;
-
-cancelEdit('url');
-persist();
-renderURLs();
-exportJSON('url');
-}
-
-function renderApps(){
-
-const list=document.getElementById('appList');
-const search=document.getElementById('appSearch').value.toLowerCase();
-
-const filtered=apps.map((item,index)=>({...item,index}))
-.filter(item=>
-(String(item.title||'')+' '+String(item.link||'')+' '+String(item.cat||'')).toLowerCase().includes(search)
-);
-
-document.getElementById('appCount').textContent=apps.length+' ITEMS';
-list.innerHTML='';
-
-if(!filtered.length){
-list.innerHTML='<div class="glass p-10 rounded-2xl text-center text-gray-500">No apps found.</div>';
-}
-
-filtered.forEach(item=>{
-
-list.innerHTML+=`
-<div class="item flex items-center gap-3"
-style="border-left-color:${safe(safeColor(item.color))}">
-
-<div class="flex-1 min-w-0">
-
-<span class="text-[9px] uppercase font-black text-purple-300">
-${safe(item.cat||'app')}
-</span>
-
-<h3 class="font-bold mt-1 truncate">${safe(item.title)}</h3>
-
-<p class="text-[10px] text-gray-500 truncate mt-1">${safe(item.link)}</p>
-
-<a href="${safe(item.link)}" target="_blank" rel="noopener noreferrer"
-class="inline-block text-[10px] text-purple-300 mt-2">OPEN ↗</a>
-
-</div>
-
-<div class="flex flex-col gap-2">
-<button class="small-btn text-yellow-400" onclick="editApp(${item.index})">EDIT</button>
-<button class="small-btn text-red-400" onclick="deleteApp(${item.index})">DELETE</button>
-</div>
-
-</div>`;
+document.getElementById("searchInput").addEventListener("input",e=>{
+ searchQuery = e.target.value;
+ render();
 });
 
-}
+document.querySelectorAll(".tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentTab = button.dataset.tab;
 
-function renderURLs(){
+  document.querySelectorAll(".tab").forEach(tab=>
+   tab.classList.toggle("active",tab === button)
+  );
 
-const list=document.getElementById('urlList');
-const search=document.getElementById('urlSearch').value.toLowerCase();
-
-const filtered=urls.map((item,index)=>({...item,index}))
-.filter(item=>(String(item.title||'')+' '+String(item.url||'')).toLowerCase().includes(search));
-
-document.getElementById('urlCount').textContent=urls.length+' ITEMS';
-list.innerHTML='';
-
-if(!filtered.length){
-list.innerHTML='<div class="glass p-10 rounded-2xl text-center text-gray-500">No URLs found.</div>';
-}
-
-filtered.forEach(item=>{
-
-list.innerHTML+=`
-<div class="item flex items-center gap-3"
-style="border-left-color:#818cf8">
-
-<div class="flex-1 min-w-0">
-
-<span class="text-[9px] uppercase font-black text-indigo-300">URL ENTRY</span>
-
-<h3 class="font-bold mt-1 truncate">${safe(item.title)}</h3>
-
-<p class="text-[10px] text-gray-500 truncate mt-1">${safe(item.url)}</p>
-
-<a href="${safe(item.url)}" target="_blank" rel="noopener noreferrer"
-class="inline-block text-[10px] text-indigo-300 mt-2">OPEN ↗</a>
-
-</div>
-
-<div class="flex flex-col gap-2">
-<button class="small-btn text-yellow-400" onclick="editURL(${item.index})">EDIT</button>
-<button class="small-btn text-red-400" onclick="deleteURL(${item.index})">DELETE</button>
-</div>
-
-</div>`;
+  render();
+ });
 });
 
-}
-
-function editApp(i){
-
-const item=apps[i];
-if(!item)return;
-
-appEdit=i;
-
-document.getElementById('appTitle').value=item.title;
-document.getElementById('appLink').value=item.link;
-document.getElementById('appCat').value=item.cat||'app';
-document.getElementById('appColor').value=safeColor(item.color);
-
-document.getElementById('appSave').textContent='UPDATE APP';
-
-window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function editURL(i){
-
-const item=urls[i];
-if(!item)return;
-
-urlEdit=i;
-
-document.getElementById('urlTitle').value=item.title;
-document.getElementById('urlLink').value=item.url;
-
-document.getElementById('urlSave').textContent='UPDATE URL';
-
-window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function cancelEdit(type){
-
-if(type==='app'){
-
-appEdit=-1;
-document.getElementById('appTitle').value='';
-document.getElementById('appLink').value='';
-document.getElementById('appCat').value='app';
-document.getElementById('appColor').value='#a78bfa';
-document.getElementById('appSave').textContent='SAVE APP';
-
-}else{
-
-urlEdit=-1;
-document.getElementById('urlTitle').value='';
-document.getElementById('urlLink').value='';
-document.getElementById('urlSave').textContent='SAVE URL';
-
-}
-
-}
-
-function deleteApp(i){
-
-if(!confirm('Delete this app?'))return;
-
-apps.splice(i,1);
-cancelEdit('app');
-persist();
-renderApps();
-exportJSON('app');
-}
-
-function deleteURL(i){
-
-if(!confirm('Delete this URL?'))return;
-
-urls.splice(i,1);
-cancelEdit('url');
-persist();
-renderURLs();
-exportJSON('url');
-}
-
-// JSON EDITOR
-
-function getData(type){
-return type==='app'?apps:urls;
-}
-
-// Auto-select after JSON is populated.
-// A short delay improves selection reliability on mobile browsers.
-function autoSelectJSON(type){
-const box=document.getElementById(type+'JSON');
-if(!box)return;
-
-box.focus({preventScroll:true});
-box.select();
-
-try{
-box.setSelectionRange(0,box.value.length);
-}catch(e){}
-
-setStatus(type,'ALL CODE SELECTED ✓');
-}
-
-function exportJSON(type,autoSelect=true){
-
-const box=document.getElementById(type+'JSON');
-box.value=JSON.stringify(getData(type),null,2);
-
-if(autoSelect){
-requestAnimationFrame(()=>autoSelectJSON(type));
-}else{
-setStatus(type,'JSON UPDATED');
-}
-
-}
-
-function clearJSON(type){
-
-const box=document.getElementById(type+'JSON');
-
-box.value='';
-box.focus();
-
-setStatus(type,'EDITOR CLEARED');
-}
-
-function selectJSON(type){
-
-const box=document.getElementById(type+'JSON');
-
-if(!box.value){
-exportJSON(type,false);
-}
-
-autoSelectJSON(type);
-}
-
-async function copyJSON(type){
-
-const box=document.getElementById(type+'JSON');
-
-if(!box.value)exportJSON(type,false);
-
-try{
-await navigator.clipboard.writeText(box.value);
-setStatus(type,'COPIED ✓');
-}catch(e){
-
-autoSelectJSON(type);
-
-try{
-if(document.execCommand('copy')){
-setStatus(type,'COPIED ✓');
-}else{
-setStatus(type,'COPY MANUALLY');
-}
-}catch(err){
-setStatus(type,'COPY MANUALLY');
-}
-
-}
-
-}
-
-function importJSON(type){
-
-const box=document.getElementById(type+'JSON');
-
-let parsed;
-
-try{
-parsed=JSON.parse(box.value);
-}catch(e){
-alert('Invalid JSON format!');
-return;
-}
-
-if(!Array.isArray(parsed)){
-alert('JSON must be an array!');
-return;
-}
-
-const cleaned=[];
-
-for(const item of parsed){
-
-if(!item||typeof item!=='object'||Array.isArray(item)){
-alert('Invalid item!');
-return;
-}
-
-const title=typeof item.title==='string'?item.title.trim():'';
-
-if(!title){
-alert('Every item needs a title!');
-return;
-}
-
-if(type==='app'){
-
-const link=typeof item.link==='string'?item.link.trim():
-typeof item.url==='string'?item.url.trim():'';
-
-if(!validURL(link)){
-alert('Invalid app URL!');
-return;
-}
-
-cleaned.push({
-title,
-link,
-cat:item.cat==='file'?'file':'app',
-color:safeColor(item.color)
+container.addEventListener("click",event=>{
+ const button = event.target.closest(".install-btn");
+
+ if(button && button.dataset.link !== undefined){
+  const url = safeURL(button.dataset.link);
+
+  if(!url){
+   showToast("ডাউনলোড লিংক সঠিক নয়!");
+   return;
+  }
+
+  window.open(url,"_blank","noopener,noreferrer");
+ }
+
+ if(event.target.closest("#retryBtn")){
+  fetchData();
+ }
 });
 
-}else{
+// প্রথমে Cache, তারপর Background API
+loadCache();
+fetchData();
 
-const url=typeof item.url==='string'?item.url.trim():
-typeof item.link==='string'?item.link.trim():'';
-
-if(!validURL(url)){
-alert('Invalid URL!');
-return;
-}
-
-cleaned.push({title,url});
-
-}
-
-}
-
-if(!confirm('Replace all existing '+type.toUpperCase()+' data?'))return;
-
-if(type==='app'){
-apps=cleaned;
-cancelEdit('app');
-renderApps();
-}else{
-urls=cleaned;
-cancelEdit('url');
-renderURLs();
-}
-
-persist();
-exportJSON(type,true);
-
-alert('Import successful!');
-
-}
-
-function downloadFile(filename,content){
-
-const blob=new Blob([content],{type:'application/json'});
-const url=URL.createObjectURL(blob);
-
-const a=document.createElement('a');
-a.href=url;
-a.download=filename;
-a.click();
-
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-
-}
-
-function downloadJSON(type){
-
-exportJSON(type,false);
-
-downloadFile(
-type==='app'?'GX-Apps.json':'GX-URLs.json',
-document.getElementById(type+'JSON').value
-);
-
-}
-
-function exportAll(){
-
-const backup={
-apps:apps,
-urls:urls
-};
-
-const box=document.createElement('textarea');
-box.value=JSON.stringify(backup,null,2);
-document.body.appendChild(box);
-box.select();
-
-try{
-document.execCommand('copy');
-alert('Complete database copied!');
-}catch(e){
-alert('Copy failed!');
-}
-
-box.remove();
-
-}
-
-function downloadAll(){
-
-downloadFile('GX-Full-Backup.json',
-JSON.stringify({apps,urls},null,2));
-
-}
-
-function clearAll(){
-
-if(!confirm('WARNING! Delete ALL apps and URLs permanently?'))return;
-
-apps=[];
-urls=[];
-
-cancelEdit('app');
-cancelEdit('url');
-
-persist();
-
-renderApps();
-renderURLs();
-
-exportJSON('app',false);
-exportJSON('url',false);
-
-alert('All database items deleted!');
-
-}
-
-function setStatus(type,message){
-
-const el=document.getElementById(type+'Status');
-el.textContent=message;
-
-}
-
-// INITIALIZATION
-
-renderApps();
-renderURLs();
-
-updateTotal();
-
-exportJSON('app',false);
-exportJSON('url',false);
-
-// Automatically select APP JSON when page opens
-requestAnimationFrame(()=>autoSelectJSON('app'));
-
+// অনলাইনে ফিরে এলে ডেটা আপডেট
+window.addEventListener("online",()=>{
+ showToast("ইন্টারনেট সংযুক্ত হয়েছে");
+ fetchData();
+});
 </script>
 
 </body>
