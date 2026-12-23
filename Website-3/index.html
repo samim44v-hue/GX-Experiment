@@ -4,539 +4,266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171b30">
+<meta name="theme-color" content="#111329">
 <title>GX Tech Store</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
 
 :root{
- --bg:#171b30;
- --surface:#222840;
- --surface2:#2a314b;
- --primary:#ad9af0;
- --blue:#829fe8;
- --cyan:#7bd4ce;
- --gold:#e7c994;
- --pink:#e5a5cb;
+ --bg:#101225;
+ --surface:#191b35;
+ --primary:#ae8aff;
+ --secondary:#718cff;
+ --cyan:#62dcff;
+ --pink:#ff83c6;
  --text:#f8f7ff;
- --muted:#aeb4cc;
+ --muted:#a5a9c7;
  --border:rgba(255,255,255,.09);
 }
 
 *{box-sizing:border-box}
 
 body{
- margin:0;
- min-height:100vh;
- overflow-x:hidden;
+ margin:0;min-height:100vh;overflow-x:hidden;
  background:
- radial-gradient(ellipse at 5% 0%,#7962a52b,transparent 38%),
- radial-gradient(ellipse at 95% 85%,#4a999020,transparent 35%),
- linear-gradient(145deg,#171b30,#1a2034 55%,#171b30);
+ radial-gradient(circle at 5% 0%,#49316a33,transparent 35%),
+ radial-gradient(circle at 95% 90%,#245d8730,transparent 35%),
+ var(--bg);
  color:var(--text);
  font-family:'Hind Siliguri',sans-serif;
 }
 
+body:before,body:after{
+ content:"";position:fixed;width:320px;height:320px;
+ filter:blur(130px);opacity:.13;
+ pointer-events:none;z-index:-1;
+}
+body:before{background:#b28cff;top:-150px;left:-100px}
+body:after{background:#62dcff;bottom:-150px;right:-100px}
+
 button,input{font:inherit}
 
-button{ -webkit-tap-highlight-color:transparent }
-
 .header{
- position:sticky;
- top:0;
- z-index:100;
- background:rgba(23,27,48,.94);
- backdrop-filter:blur(20px);
+ position:sticky;top:0;z-index:100;
+ background:rgba(16,18,37,.92);
+ backdrop-filter:blur(22px);
  border-bottom:1px solid var(--border);
- padding:14px 15px;
+ padding:13px 15px;
 }
 
 .header-inner{max-width:1150px;margin:auto}
 
 .topbar{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:16px;
+ display:flex;align-items:center;
+ justify-content:space-between;margin-bottom:14px;
 }
 
-.brand{display:flex;align-items:center;gap:11px}
+.brand{display:flex;align-items:center;gap:10px}
 
 .brand-logo{
- width:45px;
- height:45px;
- border-radius:15px;
- display:grid;
- place-items:center;
- font-size:22px;
- font-weight:800;
- color:white;
- background:linear-gradient(135deg,#a995e8,#718ed0 55%,#68bcb8);
- box-shadow:0 3px 13px #829cf522;
- border:1px solid #ffffff20;
+ width:43px;height:43px;border-radius:14px;
+ display:grid;place-items:center;
+ font-size:21px;font-weight:800;color:white;
+ background:linear-gradient(135deg,#b28cff,#6c8cff,#62dcff);
+ box-shadow:0 0 22px #9c83ff55;
 }
 
-.brand-name{font-size:21px;font-weight:800}
-
+.brand-name{font-size:20px;font-weight:800}
 .brand-name span{
- background:linear-gradient(90deg,#c4adff,#83dcd9,#e5c58c);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+ background:linear-gradient(90deg,#c5a5ff,#71dfff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 
-.status{
- display:flex;
- align-items:center;
- gap:7px;
- color:var(--muted);
- font-size:12px;
-}
-
-.dot{
- width:8px;
- height:8px;
- background:#76d9b0;
- border-radius:50%;
-}
-
-.dot.loading{background:#e5c58c}
-.dot.offline{background:#ed879b}
-
-.hero{
- max-width:1150px;
- margin:22px auto 15px;
- padding:27px 22px;
- border:1px solid rgba(255,255,255,.1);
- border-radius:23px;
- background:
- linear-gradient(115deg,#39344f,#2c3c53 58%,#285052);
- position:relative;
- overflow:hidden;
-}
-
-.hero:after{
- content:"✦";
- position:absolute;
- right:24px;
- top:0;
- font-size:100px;
- color:#ffffff0b;
- pointer-events:none;
-}
-
-.hero h1{
- font-size:27px;
- margin:0 0 5px;
- font-weight:800;
-}
-
-.hero h1 span{color:#c8b6ff}
-
-.hero p{
- margin:0;
- color:#d0d5e7;
- font-size:13px;
-}
+.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
+.dot{width:8px;height:8px;background:#7cf4c6;border-radius:50%;box-shadow:0 0 12px #7cf4c6}
+.dot.loading{background:#ffd477;box-shadow:0 0 12px #ffd477}
+.dot.offline{background:#ff788d;box-shadow:0 0 12px #ff788d}
 
 .search-box{
- margin:17px auto;
- display:flex;
- align-items:center;
- gap:12px;
- padding:0 16px;
- height:52px;
- border-radius:15px;
- background:#222840;
- border:1px solid var(--border);
+ display:flex;align-items:center;gap:12px;
+ padding:0 15px;height:49px;border-radius:15px;
+ background:var(--surface);border:1px solid var(--border);
  transition:.25s;
 }
-
-.search-box:focus-within{
- border-color:#a995f5;
- box-shadow:0 0 0 3px #a995f515;
-}
-
+.search-box:focus-within{border-color:#b28cff;box-shadow:0 0 0 3px #b28cff19}
 .search-box input{
- flex:1;
- width:100%;
- color:white;
- border:0;
- outline:0;
- background:transparent;
- font-size:15px;
+ flex:1;width:100%;color:white;border:0;outline:0;
+ background:transparent;font-size:14px;
 }
-
 .search-box input::placeholder{color:#858ba9}
-.search-icon{font-size:22px;color:#c5b1ff}
+.search-icon{font-size:22px;color:#c6a5ff}
 
-.tabs{
- display:flex;
- gap:10px;
- overflow-x:auto;
- padding-bottom:3px;
-}
-
+.tabs{display:flex;gap:9px;overflow-x:auto;padding-top:12px;padding-bottom:2px}
 .tab{
- border:1px solid var(--border);
- background:var(--surface);
- color:var(--muted);
- padding:9px 23px;
- border-radius:12px;
- cursor:pointer;
- transition:.2s;
- white-space:nowrap;
+ border:1px solid var(--border);background:var(--surface);
+ color:var(--muted);padding:8px 20px;border-radius:11px;
+ cursor:pointer;transition:.25s;white-space:nowrap;
 }
-
 .tab.active{
- color:white;
- background:linear-gradient(110deg,#897bc8,#6489c6);
- border-color:transparent;
- font-weight:700;
- box-shadow:0 3px 12px #829cf522;
+ color:white;background:linear-gradient(110deg,#9270e8,#568de8);
+ border-color:transparent;font-weight:700;
+ box-shadow:0 5px 18px #9270e844;
 }
 
-main{
- max-width:1150px;
- margin:auto;
- padding:18px 15px 50px;
+.hero{
+ max-width:1150px;margin:19px auto 12px;
+ padding:22px 19px;border:1px solid var(--border);
+ border-radius:21px;
+ background:linear-gradient(120deg,#33264c,#222c50 60%,#263c58);
+ position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"✦";position:absolute;right:20px;top:0;
+ font-size:85px;color:#ffffff0c;pointer-events:none;
+}
+.hero h1{font-size:25px;margin:0 0 4px;font-weight:800}
+.hero h1 span{color:#c6a5ff}
+.hero p{margin:0;color:#c1c7df;font-size:12px}
+
+main{max-width:1150px;margin:auto;padding:13px 15px 45px}
+
+/* Compact statistics */
+.stats-dashboard{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px;margin:12px 0 22px;
 }
 
-/* Statistics */
+.stat-card{
+ min-width:0;display:flex;align-items:center;gap:10px;
+ padding:11px 12px;border-radius:15px;
+ border:1px solid #ffffff13;
+ cursor:pointer;text-align:left;color:white;
+ transition:.25s;position:relative;overflow:hidden;
+}
+.stat-card:active{transform:scale(.96)}
+.stat-card:hover{border-color:#ffffff50;filter:brightness(1.12)}
 
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:11px;
- margin-bottom:25px;
+.apps-stat{background:linear-gradient(120deg,#44356c,#292d50)}
+.files-stat{background:linear-gradient(120deg,#205765,#263d55)}
+.total-stat{background:linear-gradient(120deg,#65445c,#393454)}
+
+.stat-icon{
+ width:34px;height:34px;flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:11px;background:#ffffff17;
+ font-size:17px;
 }
 
-.stat{
- background:linear-gradient(145deg,#252c45,#222b3e);
- border:1px solid var(--border);
- border-radius:16px;
- padding:14px 8px;
- text-align:center;
-}
-
-.stat-icon{font-size:19px;margin-bottom:4px}
-
-.stat-number{
- font-size:23px;
- font-weight:800;
- color:#c7b5ff;
- line-height:1.3;
-}
-
-.stat:nth-child(2) .stat-number{color:#83dcd9}
-.stat:nth-child(3) .stat-number{color:#e5c58c}
-
-.stat-label{
- font-size:11px;
- color:var(--muted);
-}
-
-/* Section */
+.stat-info{min-width:0}
+.stat-number{font-size:22px;font-weight:800;line-height:1.15}
+.stat-label{font-size:10px;color:#d0d2e8;white-space:nowrap}
+.stat-arrow{margin-left:auto;font-size:12px;color:#ffffff99}
 
 .section-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:17px;
+ display:flex;align-items:center;
+ justify-content:space-between;margin-bottom:15px;
 }
-
-.section-head h2{margin:0;font-size:19px}
-
+.section-head h2{margin:0;font-size:18px}
 .count{
- color:#c2b5ee;
- font-size:12px;
- background:var(--surface);
- border:1px solid var(--border);
- padding:5px 12px;
- border-radius:20px;
+ color:#c2b5ee;font-size:11px;
+ background:var(--surface);border:1px solid var(--border);
+ padding:5px 11px;border-radius:20px;
 }
-
-/* Cards */
 
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
- gap:15px;
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:14px;
 }
 
 .card{
- position:relative;
- padding:16px 12px;
- border:1px solid rgba(190,190,255,.12);
- border-radius:20px;
- background:linear-gradient(145deg,#282e48,#22283e 55%,#252b42);
- text-align:center;
- overflow:hidden;
- animation:appear .35s ease both;
- transition:transform .2s,border-color .2s,box-shadow .2s;
+ position:relative;padding:16px 12px;
+ border:1px solid var(--border);border-radius:19px;
+ background:linear-gradient(145deg,#222440,#171a32);
+ text-align:center;overflow:hidden;
+ animation:appear .4s ease both;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
 }
-
+.card:before{
+ content:"";position:absolute;width:110px;height:110px;
+ background:var(--glow,#a98aff);filter:blur(65px);
+ opacity:.19;top:-45px;left:30%;pointer-events:none;
+}
 .card:hover{
- transform:translateY(-3px);
- border-color:#a995f566;
- box-shadow:0 8px 22px #080b192b;
+ transform:translateY(-4px);border-color:#b28cff88;
+ box-shadow:0 12px 35px #0005,0 0 18px #a98aff16;
 }
-
 @keyframes appear{
- from{opacity:0;transform:translateY(9px)}
+ from{opacity:0;transform:translateY(12px)}
  to{opacity:1;transform:translateY(0)}
 }
 
-/* App icon */
-
 .app-icon{
- width:70px;
- height:70px;
- border-radius:21px;
- margin:0 auto 13px;
- display:grid;
- place-items:center;
- overflow:hidden;
- background:#303750;
- border:1px solid rgba(255,255,255,.13);
- box-shadow:0 3px 10px #0002;
- transition:.25s;
- color:white;
- font-size:27px;
- font-weight:800;
+ width:68px;height:68px;border-radius:20px;
+ margin:0 auto 12px;display:grid;place-items:center;
+ color:white;font-size:27px;font-weight:800;overflow:hidden;
+ background:linear-gradient(135deg,var(--icon1,#b28cff),var(--icon2,#62dcff));
+ box-shadow:0 0 12px var(--icon1,#b28cff),inset 0 1px 10px #ffffff30;
+ border:1px solid #ffffff25;transition:.3s;
 }
-
-.app-icon img{
- width:100%;
- height:100%;
- object-fit:cover;
-}
-
-.card:hover .app-icon{
- transform:scale(1.04);
-}
-
-/* App title */
+.card:hover .app-icon{transform:scale(1.06)}
+.app-icon img{width:100%;height:100%;object-fit:cover}
 
 .app-title{
- font-size:14px;
- font-weight:600;
- min-height:42px;
- display:flex;
- justify-content:center;
- align-items:center;
- line-height:1.5;
- overflow-wrap:anywhere;
+ font-size:14px;font-weight:600;min-height:42px;
+ display:flex;justify-content:center;align-items:center;
+ line-height:1.5;overflow-wrap:anywhere;
 }
-
-.app-category{
- font-size:11px;
- color:var(--muted);
- margin:5px 0 9px;
-}
-
-/* Premium labels */
-
-.labels{
- display:flex;
- justify-content:center;
- align-items:center;
- flex-wrap:wrap;
- gap:5px;
- min-height:23px;
- margin-bottom:12px;
-}
-
-.label{
- display:inline-flex;
- align-items:center;
- gap:3px;
- padding:3px 8px;
- border-radius:6px;
- font-size:9px;
- line-height:1.5;
- font-weight:800;
- letter-spacing:.3px;
- border:1px solid transparent;
-}
-
-.label-premium{
- color:#e5ceff;
- background:#8060b529;
- border-color:#b69bff35;
-}
-
-.label-popular{
- color:#ffd69a;
- background:#bd8b3820;
- border-color:#e5c58c38;
-}
-
-.label-verified{
- color:#91e8c1;
- background:#45a77b1c;
- border-color:#76d9b035;
-}
-
-.label-new{
- color:#9fd5ff;
- background:#528bc322;
- border-color:#829fe838;
-}
-
-.label-updated{
- color:#a8e2e0;
- background:#4b9b9420;
- border-color:#7bd4ce35;
-}
-
-.label-featured{
- color:#ffb8dc;
- background:#c36a9c20;
- border-color:#e5a5cb38;
-}
-
-.label-free{
- color:#c4c8ff;
- background:#7779d020;
- border-color:#a7a9ff35;
-}
-
-.label-default{
- color:#d1d5e8;
- background:#ffffff0c;
- border-color:#ffffff16;
-}
-
-/* Action buttons */
-
-.actions{
- display:grid;
- grid-template-columns:1fr 42px 42px;
- gap:7px;
-}
-
-.install-btn,.share-btn,.copy-btn{
- border:0;
- border-radius:11px;
- cursor:pointer;
- color:white;
- font-weight:700;
- transition:.2s;
-}
+.app-category{font-size:10px;color:var(--muted);margin:5px 0 12px}
 
 .install-btn{
- padding:10px 5px;
- font-size:12px;
- background:linear-gradient(110deg,#8979cb,#6489c6);
+ width:100%;border:0;border-radius:11px;
+ padding:9px;cursor:pointer;color:white;
+ font-weight:800;font-size:12px;
+ background:linear-gradient(110deg,#9270e8,#588de9);
+ box-shadow:0 4px 15px #8069db33;transition:.2s;
 }
-
-.share-btn{
- display:grid;
- place-items:center;
- font-size:17px;
- background:linear-gradient(135deg,#397e80,#477e9c);
-}
-
-.copy-btn{
- display:grid;
- place-items:center;
- font-size:16px;
- background:#343b55;
- border:1px solid #ffffff13;
-}
-
-.install-btn:active,
-.share-btn:active,
-.copy-btn:active{
- transform:scale(.93);
-}
-
-.install-btn:hover,
-.share-btn:hover,
-.copy-btn:hover{
- filter:brightness(1.13);
-}
-
-/* Empty */
+.install-btn:hover{filter:brightness(1.15)}
+.install-btn:active{transform:scale(.94)}
 
 .empty{
- grid-column:1/-1;
- text-align:center;
- padding:55px 15px;
- color:var(--muted);
+ grid-column:1/-1;text-align:center;
+ padding:45px 15px;color:var(--muted);
 }
-
-.empty-icon{font-size:42px;margin-bottom:10px}
-
-/* Loading */
+.empty-icon{font-size:40px;margin-bottom:10px}
 
 .skeleton{
- height:190px;
- border-radius:19px;
- background:linear-gradient(100deg,#20243b 25%,#303752 45%,#20243b 65%);
- background-size:200% 100%;
- animation:shimmer 1.3s infinite;
+ height:180px;border-radius:19px;
+ background:linear-gradient(100deg,#1a1d36 25%,#303454 45%,#1a1d36 65%);
+ background-size:200% 100%;animation:shimmer 1.3s infinite;
 }
-
-@keyframes shimmer{
- to{background-position:-200% 0}
-}
-
-/* Footer */
+@keyframes shimmer{to{background-position:-200% 0}}
 
 .footer{
- text-align:center;
- padding:25px;
- color:var(--muted);
- font-size:12px;
- border-top:1px solid var(--border);
+ text-align:center;padding:23px;color:var(--muted);
+ font-size:11px;border-top:1px solid var(--border);
 }
-
-/* Toast */
 
 .toast{
- position:fixed;
- bottom:25px;
- left:50%;
- transform:translate(-50%,20px);
- opacity:0;
- pointer-events:none;
- background:#303550;
- border:1px solid var(--border);
- padding:12px 20px;
- border-radius:13px;
- z-index:999;
- transition:.3s;
- box-shadow:0 8px 25px #0004;
- white-space:nowrap;
+ position:fixed;bottom:25px;left:50%;
+ transform:translate(-50%,20px);opacity:0;pointer-events:none;
+ background:#292b4a;border:1px solid var(--border);
+ padding:11px 18px;border-radius:13px;z-index:999;
+ transition:.3s;box-shadow:0 10px 30px #0005;
+ white-space:nowrap;font-size:13px;
 }
-
-.toast.show{
- opacity:1;
- transform:translate(-50%,0);
-}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:480px){
- .grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
- }
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
  .card{padding:14px 9px}
- .hero h1{font-size:23px}
- .brand-name{font-size:19px}
- .stats{gap:7px}
- .stat{padding:12px 4px}
- .stat-number{font-size:20px}
- .actions{grid-template-columns:1fr 38px 38px;gap:5px}
+ .hero h1{font-size:22px}
+ .brand-name{font-size:18px}
+ .stats-dashboard{gap:7px}
+ .stat-card{padding:9px 7px;gap:7px;border-radius:12px}
+ .stat-icon{width:29px;height:29px;font-size:14px}
+ .stat-number{font-size:19px}
+ .stat-label{font-size:9px}
+ .stat-arrow{display:none}
 }
 
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  animation:none!important;
-  transition:none!important;
- }
+ *,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -551,7 +278,6 @@ main{
     <div class="brand-logo">GX</div>
     <div class="brand-name">GX <span>Tech Store</span></div>
    </div>
-
    <div class="status">
     <span class="dot" id="statusDot"></span>
     <span id="statusText">Connecting...</span>
@@ -561,15 +287,13 @@ main{
   <div class="search-box">
    <span class="search-icon">⌕</span>
    <input id="searchInput" type="search"
-    placeholder="অ্যাপ বা ফাইল খুঁজুন..."
-    autocomplete="off">
+    placeholder="অ্যাপ বা ফাইল খুঁজুন..." autocomplete="off">
   </div>
 
   <div class="tabs">
    <button class="tab active" data-tab="app">✦ অ্যাপস</button>
    <button class="tab" data-tab="file">▣ ফাইল</button>
   </div>
-
  </div>
 </header>
 
@@ -580,25 +304,35 @@ main{
 
 <main>
 
- <div class="stats">
+ <!-- Clickable statistics -->
+ <div class="stats-dashboard">
 
-  <div class="stat">
-   <div class="stat-icon">✦</div>
-   <div class="stat-number" id="appCount">0</div>
-   <div class="stat-label">মোট অ্যাপস</div>
-  </div>
+  <button class="stat-card apps-stat" data-stat="app">
+   <span class="stat-icon">✦</span>
+   <span class="stat-info">
+    <span class="stat-number" id="totalApps">0</span>
+    <span class="stat-label">মোট অ্যাপস</span>
+   </span>
+   <span class="stat-arrow">›</span>
+  </button>
 
-  <div class="stat">
-   <div class="stat-icon">▣</div>
-   <div class="stat-number" id="fileCount">0</div>
-   <div class="stat-label">মোট ফাইল</div>
-  </div>
+  <button class="stat-card files-stat" data-stat="file">
+   <span class="stat-icon">▣</span>
+   <span class="stat-info">
+    <span class="stat-number" id="totalFiles">0</span>
+    <span class="stat-label">মোট ফাইল</span>
+   </span>
+   <span class="stat-arrow">›</span>
+  </button>
 
-  <div class="stat">
-   <div class="stat-icon">◈</div>
-   <div class="stat-number" id="totalCount">0</div>
-   <div class="stat-label">সর্বমোট</div>
-  </div>
+  <button class="stat-card total-stat" data-stat="all">
+   <span class="stat-icon">◈</span>
+   <span class="stat-info">
+    <span class="stat-number" id="totalItems">0</span>
+    <span class="stat-label">সর্বমোট আইটেম</span>
+   </span>
+   <span class="stat-arrow">›</span>
+  </button>
 
  </div>
 
@@ -625,510 +359,268 @@ main{
 <script>
 "use strict";
 
-/* GitHub JSON */
-
 const API_URL =
 "https://api.github.com/repos/guui68/Downloading-apps/contents/data.json";
 
-const CACHE_KEY="gx_store_cache_v5";
-const UPDATE_INTERVAL=30000;
+const CACHE_KEY = "gx_store_cache_v4";
+const UPDATE_INTERVAL = 30000;
 
-let items=[];
-let currentTab="app";
-let searchQuery="";
+let items = [];
+let currentTab = "app";
+let searchQuery = "";
 let toastTimer;
-let loading=false;
-let lastDataHash="";
+let loading = false;
+let lastDataHash = "";
 
-const container=document.getElementById("mainContainer");
-const statusText=document.getElementById("statusText");
-const statusDot=document.getElementById("statusDot");
-
-/* Status */
+const container = document.getElementById("mainContainer");
+const statusText = document.getElementById("statusText");
+const statusDot = document.getElementById("statusDot");
 
 function setStatus(text,type="online"){
  statusText.textContent=text;
  statusDot.className="dot";
-
- if(type==="loading")statusDot.classList.add("loading");
- if(type==="offline")statusDot.classList.add("offline");
+ if(type==="loading") statusDot.classList.add("loading");
+ if(type==="offline") statusDot.classList.add("offline");
 }
-
-/* URL validation */
 
 function safeURL(value){
  try{
   const url=new URL(String(value||""));
-
-  return ["https:","http:"].includes(url.protocol)
-   ?url.href:"";
-
- }catch{
-  return "";
- }
+  return ["https:","http:"].includes(url.protocol)?url.href:"";
+ }catch{return ""}
 }
-
-/* GitHub base64 decoding */
 
 function decodeGitHub(content){
  const binary=atob(content.replace(/\s/g,""));
  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-
  return new TextDecoder("utf-8").decode(bytes);
 }
 
-/* Sanitize data */
-
 function processData(data){
-
- if(!Array.isArray(data)){
-  throw new Error("JSON must contain an array");
- }
+ if(!Array.isArray(data)) throw new Error("JSON must contain an array");
 
  return data
  .filter(item=>item&&typeof item==="object")
  .map(item=>({
-
   title:String(item.title||"Untitled").trim(),
-
   cat:String(item.cat||"").toLowerCase().trim(),
-
-  description:String(
-   item.description||item.desc||""
-  ),
-
+  description:String(item.description||item.desc||""),
   icon:safeURL(item.icon||item.image||""),
-
-  color:/^#[0-9a-f]{3,8}$/i.test(item.color||"")
-   ?item.color:"#a995f5",
-
-  link:safeURL(item.link||""),
-
-  labels:Array.isArray(item.labels)
-   ?item.labels
-    .filter(label=>typeof label==="string")
-    .map(label=>label.trim().toUpperCase())
-    .filter(Boolean)
-    .slice(0,5)
-   :[]
-
+  color:/^#[0-9a-f]{3,8}$/i.test(item.color||"")?item.color:"#ae8aff",
+  link:safeURL(item.link||"")
  }))
- .filter(item=>
-  item.title&&
-  ["app","file"].includes(item.cat)
- );
+ .filter(item=>item.title&&["app","file"].includes(item.cat));
 }
-
-/* HTML escaping */
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- }[char]));
-}
-
-/* Toast */
 
 function showToast(message){
  const toast=document.getElementById("toast");
-
  toast.textContent=message;
  toast.classList.add("show");
-
  clearTimeout(toastTimer);
-
- toastTimer=setTimeout(()=>{
-  toast.classList.remove("show");
- },2500);
+ toastTimer=setTimeout(()=>toast.classList.remove("show"),2500);
 }
 
-/* Premium label */
-
-function getLabelClass(label){
-
- const classes={
-  PREMIUM:"label-premium",
-  POPULAR:"label-popular",
-  VERIFIED:"label-verified",
-  NEW:"label-new",
-  UPDATED:"label-updated",
-  FEATURED:"label-featured",
-  FREE:"label-free"
- };
-
- return classes[label]||"label-default";
-}
-
-/* Statistics */
-
-function updateStats(){
-
+/* Update live statistics */
+function updateStatistics(){
  const apps=items.filter(item=>item.cat==="app").length;
  const files=items.filter(item=>item.cat==="file").length;
 
- document.getElementById("appCount").textContent=apps;
- document.getElementById("fileCount").textContent=files;
- document.getElementById("totalCount").textContent=items.length;
+ document.getElementById("totalApps").textContent=apps;
+ document.getElementById("totalFiles").textContent=files;
+ document.getElementById("totalItems").textContent=items.length;
 }
 
-/* Render */
-
 function render(){
-
- updateStats();
+ updateStatistics();
 
  const query=searchQuery.toLowerCase().trim();
 
  const filtered=items
  .map((item,index)=>({item,index}))
  .filter(({item})=>
-  item.cat===currentTab&&
-  (
-   item.title.toLowerCase().includes(query)||
-   item.description.toLowerCase().includes(query)||
-   item.labels.some(label=>label.toLowerCase().includes(query))
-  )
+  (currentTab==="all"||item.cat===currentTab)&&
+  (item.title.toLowerCase().includes(query)||
+   item.description.toLowerCase().includes(query))
  );
 
  document.getElementById("sectionTitle").textContent=
-  currentTab==="app"?"এক্সপ্লোর অ্যাপস":"এক্সপ্লোর ফাইল";
+  currentTab==="app"?"এক্সপ্লোর অ্যাপস":
+  currentTab==="file"?"এক্সপ্লোর ফাইল":"সব আইটেম";
 
  document.getElementById("itemCount").textContent=
   filtered.length+" Items";
 
  if(!filtered.length){
-
   container.innerHTML=`
    <div class="empty">
     <div class="empty-icon">⌕</div>
     <h3>কোনো আইটেম পাওয়া যায়নি</h3>
     <p>অন্য নামে সার্চ করে দেখুন।</p>
    </div>`;
-
   return;
  }
 
  container.innerHTML=filtered.map(({item,index},position)=>{
-
   const icon=item.icon
-   ?`<img src="${escapeHTML(item.icon)}"
-       alt="${escapeHTML(item.title)}"
-       loading="lazy"
-       referrerpolicy="no-referrer"
-       onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(item.title.charAt(0))}'">`
+   ?`<img src="${escapeHTML(item.icon)}" alt="" loading="lazy">`
    :`<span>${escapeHTML(item.title.charAt(0).toUpperCase())}</span>`;
-
-  const labels=item.labels.map(label=>`
-   <span class="label ${getLabelClass(label)}">
-    ${escapeHTML(label)}
-   </span>
-  `).join("");
 
   return `
    <article class="card"
-    style="animation-delay:${Math.min(position*20,200)}ms">
+    style="--glow:${item.color};animation-delay:${Math.min(position*25,250)}ms">
 
-    <div class="app-icon">
+    <div class="app-icon"
+     style="--icon1:${item.color};--icon2:#728cff">
      ${icon}
     </div>
 
-    <div class="app-title">
-     ${escapeHTML(item.title)}
-    </div>
+    <div class="app-title">${escapeHTML(item.title)}</div>
 
     <div class="app-category">
      ${item.cat==="app"?"APPLICATION":"FILE"}
     </div>
 
-    <div class="labels">
-     ${labels}
-    </div>
-
-    <div class="actions">
-
-     <button class="install-btn"
-      data-action="install"
-      data-index="${index}">
-      ↓ ${item.cat==="app"?"ইনস্টল":"ডাউনলোড"}
-     </button>
-
-     <button class="share-btn"
-      data-action="share"
-      data-index="${index}"
-      aria-label="Share">
-      ↗
-     </button>
-
-     <button class="copy-btn"
-      data-action="copy"
-      data-index="${index}"
-      aria-label="Copy link">
-      ⧉
-     </button>
-
-    </div>
-
+    <button class="install-btn" data-index="${index}">
+     ${item.cat==="app"?"↓ ইনস্টল":"↓ ডাউনলোড"}
+    </button>
    </article>`;
-
  }).join("");
 }
 
-/* Cache */
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[char]));
+}
 
 function loadCache(){
-
  try{
-
   const saved=localStorage.getItem(CACHE_KEY);
-
   if(!saved)return false;
 
   const parsed=processData(JSON.parse(saved));
-
   if(!parsed.length)return false;
 
   items=parsed;
   lastDataHash=JSON.stringify(parsed);
-
   render();
   setStatus("Cached Data");
-
   return true;
-
  }catch(error){
-
   console.warn("Cache error:",error);
-
   return false;
  }
 }
 
-/* Fetch GitHub */
-
 async function fetchData(){
-
  if(loading||!navigator.onLine)return;
 
  loading=true;
  setStatus("Updating...","loading");
 
  const controller=new AbortController();
-
- const timeout=setTimeout(()=>{
-  controller.abort();
- },15000);
+ const timeout=setTimeout(()=>controller.abort(),15000);
 
  try{
-
   const response=await fetch(API_URL,{
    cache:"no-store",
    signal:controller.signal,
-   headers:{
-    "Accept":"application/vnd.github+json"
-   }
+   headers:{"Accept":"application/vnd.github+json"}
   });
 
-  if(!response.ok){
-   throw new Error("GitHub API Error: "+response.status);
-  }
+  if(!response.ok)throw new Error("GitHub API Error: "+response.status);
 
   const data=await response.json();
-
-  if(!data.content){
-   throw new Error("JSON content missing");
-  }
+  if(!data.content)throw new Error("JSON content missing");
 
   const decoded=decodeGitHub(data.content);
   const parsed=processData(JSON.parse(decoded));
 
-  if(!parsed.length){
-   throw new Error("No valid JSON items found");
-  }
+  if(!parsed.length)throw new Error("No valid JSON items found");
 
   const newHash=JSON.stringify(parsed);
 
   if(newHash!==lastDataHash){
-
    const hadOldData=items.length>0;
-
    items=parsed;
    lastDataHash=newHash;
 
    try{
-    localStorage.setItem(
-     CACHE_KEY,
-     JSON.stringify(parsed)
-    );
+    localStorage.setItem(CACHE_KEY,JSON.stringify(parsed));
    }catch(error){
     console.warn("Cache unavailable:",error);
    }
 
    render();
-
-   if(hadOldData){
-    showToast("নতুন তথ্য আপডেট হয়েছে!");
-   }
+   if(hadOldData)showToast("নতুন তথ্য আপডেট হয়েছে");
   }
 
   setStatus("Live Connected");
 
  }catch(error){
-
   console.error("JSON loading error:",error);
 
   if(items.length){
-
    setStatus("Cached Mode");
-
   }else{
-
    setStatus("Offline","offline");
-
    container.innerHTML=`
     <div class="empty">
      <div class="empty-icon">⚠️</div>
      <h3>তথ্য লোড করা যায়নি</h3>
      <p>ইন্টারনেট অথবা GitHub JSON ফাইল পরীক্ষা করুন।</p>
-     <button class="install-btn"
-      id="retryBtn"
-      style="max-width:160px">
+     <button class="install-btn" id="retryBtn" style="max-width:160px">
       আবার চেষ্টা করুন
      </button>
     </div>`;
-
   }
-
  }finally{
-
   clearTimeout(timeout);
   loading=false;
-
- }
-}
-
-/* Copy link */
-
-async function copyLink(link){
-
- if(!link){
-  showToast("লিংক পাওয়া যায়নি!");
-  return;
- }
-
- try{
-
-  if(navigator.clipboard&&window.isSecureContext){
-
-   await navigator.clipboard.writeText(link);
-
-  }else{
-
-   const textarea=document.createElement("textarea");
-
-   textarea.value=link;
-   textarea.style.position="fixed";
-   textarea.style.opacity="0";
-
-   document.body.appendChild(textarea);
-   textarea.select();
-
-   const copied=document.execCommand("copy");
-
-   textarea.remove();
-
-   if(!copied)throw new Error("Copy failed");
-
-  }
-
-  showToast("আসল ডাউনলোড লিংক কপি হয়েছে!");
-
- }catch(error){
-
-  console.error(error);
-  showToast("লিংক কপি করা যায়নি!");
-
- }
-}
-
-/* Share */
-
-async function shareItem(item){
-
- if(!item||!item.link){
-  showToast("ডাউনলোড লিংক পাওয়া যায়নি!");
-  return;
- }
-
- const link=item.link;
-
- const shareData={
-  title:item.title+" - GX Tech Store",
-  text:item.title+" ডাউনলোড করুন GX Tech Store থেকে:",
-  url:link
- };
-
- try{
-
-  if(navigator.share){
-
-   await navigator.share(shareData);
-
-  }else{
-
-   await copyLink(link);
-
-  }
-
- }catch(error){
-
-  if(error.name==="AbortError"){
-   return;
-  }
-
-  console.error("Share error:",error);
-
-  await copyLink(link);
-
  }
 }
 
 /* Search */
-
 document.getElementById("searchInput")
 .addEventListener("input",event=>{
-
  searchQuery=event.target.value;
-
  render();
-
 });
 
 /* Tabs */
-
 document.querySelectorAll(".tab").forEach(button=>{
-
  button.addEventListener("click",()=>{
-
   currentTab=button.dataset.tab;
-
   document.querySelectorAll(".tab").forEach(tab=>{
    tab.classList.toggle("active",tab===button);
+  });
+  render();
+ });
+});
+
+/* Statistics click navigation */
+document.querySelectorAll(".stat-card").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const target=button.dataset.stat;
+
+  currentTab=target;
+  searchQuery="";
+  document.getElementById("searchInput").value="";
+
+  document.querySelectorAll(".tab").forEach(tab=>{
+   tab.classList.toggle("active",tab.dataset.tab===target);
   });
 
   render();
 
+  document.getElementById("sectionTitle").scrollIntoView({
+   behavior:"smooth",block:"start"
+  });
  });
-
 });
 
-/* All card actions */
-
-container.addEventListener("click",async event=>{
-
+/* Download */
+container.addEventListener("click",event=>{
  const retry=event.target.closest("#retryBtn");
 
  if(retry){
@@ -1136,60 +628,28 @@ container.addEventListener("click",async event=>{
   return;
  }
 
- const button=event.target.closest("[data-action]");
-
+ const button=event.target.closest(".install-btn");
  if(!button)return;
 
  const index=Number(button.dataset.index);
  const item=items[index];
 
- if(!item)return;
-
- if(!item.link){
+ if(!item||!item.link){
   showToast("ডাউনলোড লিংক সঠিক নয়!");
   return;
  }
 
- const action=button.dataset.action;
-
- if(action==="install"){
-
-  const opened=window.open(
-   item.link,
-   "_blank",
-   "noopener,noreferrer"
-  );
-
-  if(!opened){
-   showToast("ব্রাউজারে পপআপ অনুমতি দিন");
-  }
-
- }
-
- if(action==="share"){
-  await shareItem(item);
- }
-
- if(action==="copy"){
-  await copyLink(item.link);
- }
-
+ window.open(item.link,"_blank","noopener,noreferrer");
 });
 
-/* Initial load */
-
+/* Initial loading */
 loadCache();
 fetchData();
 
-/* Auto update */
-
+/* Automatic updates */
 setInterval(()=>{
- if(navigator.onLine){
-  fetchData();
- }
+ if(navigator.onLine)fetchData();
 },UPDATE_INTERVAL);
-
-/* Internet events */
 
 window.addEventListener("online",()=>{
  showToast("ইন্টারনেট সংযুক্ত হয়েছে");
