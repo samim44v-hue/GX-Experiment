@@ -1,231 +1,762 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XG Sammim - TikTok Downloader</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #00f2fe;
-            --accent: #00ffa3;
-            --bg: #020617; 
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --border: rgba(255, 255, 255, 0.1);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111329">
+<title>GX Tech Store</title>
 
-        body {
-            margin: 0; padding: 20px;
-            font-family: 'Outfit', sans-serif;
-            background-color: var(--bg);
-            background-image: 
-                radial-gradient(circle at 50% 50%, rgba(30, 64, 175, 0.3) 0%, transparent 70%),
-                radial-gradient(circle at 0% 0%, rgba(0, 242, 254, 0.1) 0%, transparent 40%);
-            color: white; display: flex; align-items: center; justify-content: center; min-height: 100vh;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
 
-        .container {
-            width: 100%; max-width: 400px;
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            padding: 35px 25px; border-radius: 35px;
-            border: 1px solid var(--border);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            text-align: center;
-        }
+:root{
+ --bg:#101225;
+ --surface:#191b35;
+ --surface2:#242747;
+ --primary:#ae8aff;
+ --secondary:#718cff;
+ --cyan:#62dcff;
+ --pink:#ff83c6;
+ --text:#f8f7ff;
+ --muted:#a5a9c7;
+ --border:rgba(255,255,255,.09);
+}
 
-        h1 { font-size: 28px; font-weight: 900; margin-bottom: 25px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+*{box-sizing:border-box}
 
-        .input-area { background: rgba(255, 255, 255, 0.07); border-radius: 18px; border: 1px solid var(--border); display: flex; align-items: center; padding: 5px 12px; margin-bottom: 15px; }
-        input { flex: 1; border: none; background: transparent; padding: 12px; color: white; font-size: 14px; outline: none; }
-        .paste-btn { background: #4f46e5; color: white; border: none; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 11px; cursor: pointer; }
+body{
+ margin:0;
+ min-height:100vh;
+ overflow-x:hidden;
+ background:
+ radial-gradient(circle at 5% 0%,#49316a33,transparent 35%),
+ radial-gradient(circle at 95% 90%,#245d8730,transparent 35%),
+ var(--bg);
+ color:var(--text);
+ font-family:'Hind Siliguri',sans-serif;
+}
 
-        .fetch-btn { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #020617; border: none; border-radius: 18px; font-weight: 900; font-size: 15px; cursor: pointer; transition: 0.2s; }
+body:before,body:after{
+ content:"";
+ position:fixed;
+ width:320px;height:320px;
+ filter:blur(130px);
+ opacity:.13;
+ pointer-events:none;
+ z-index:-1;
+}
+body:before{background:#b28cff;top:-150px;left:-100px}
+body:after{background:#62dcff;bottom:-150px;right:-100px}
 
-        #info-box { 
-            display: none; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 18px; 
-            margin: 20px 0; border: 1px solid var(--primary); position: relative; text-align: left; 
-        }
-        #link-txt { font-size: 12px; color: var(--primary); word-break: break-all; padding-right: 35px; display: block; }
-        .close-btn { 
-            position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.1); 
-            border: none; color: white; cursor: pointer; font-size: 16px; width: 26px; height: 26px; 
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-        }
+button,input{font:inherit}
 
-        .loader-container { display: none; margin-top: 20px; text-align: left; }
-        .loader-info { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; color: var(--primary); }
-        .bar-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
-        .bar-fill { width: 0%; height: 100%; background: var(--primary); transition: 0.1s; }
+.header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(16,18,37,.9);
+ backdrop-filter:blur(22px);
+ border-bottom:1px solid var(--border);
+ padding:15px;
+}
 
-        #result-area { display: none; margin-top: 10px; }
-        .video-card { background: rgba(255,255,255,0.03); padding: 15px; border-radius: 20px; border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-        #user-img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--primary); }
-        .user-info { text-align: left; }
-        .user-info h4 { margin: 0; font-size: 15px; }
-        .user-info p { margin: 2px 0 0; font-size: 11px; opacity: 0.5; }
+.header-inner{max-width:1150px;margin:auto}
 
-        .dl-group { display: flex; flex-direction: column; gap: 10px; }
-        .dl-btn { padding: 13px; border: none; border-radius: 15px; font-weight: 700; font-size: 13px; cursor: pointer; color: white; text-align: center; text-decoration: none; display: block; transition: 0.2s; }
-        .btn-s1 { background: #2563eb; }
-        .btn-browser { background: #0891b2; }
-        .btn-mp3 { background: #f43f5e; }
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:17px;
+}
 
-        .footer { margin-top: 35px; }
-        .social-links { margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
-        .social-links a { text-decoration: none; font-weight: 800; font-size: 13px; }
-        .tg { color: #0088cc; }
-        .fb { color: #1877f2; }
-        .app-dl { color: #00ffa3; }
-    </style>
+.brand{display:flex;align-items:center;gap:11px}
+
+.brand-logo{
+ width:45px;height:45px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ font-size:22px;
+ font-weight:800;
+ color:white;
+ background:linear-gradient(135deg,#b28cff,#6c8cff,#62dcff);
+ box-shadow:0 0 22px #9c83ff55;
+}
+
+.brand-name{font-size:21px;font-weight:800}
+.brand-name span{
+ background:linear-gradient(90deg,#c5a5ff,#71dfff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.status{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ color:var(--muted);
+ font-size:12px;
+}
+
+.dot{
+ width:8px;height:8px;
+ background:#7cf4c6;
+ border-radius:50%;
+ box-shadow:0 0 12px #7cf4c6;
+}
+
+.dot.loading{
+ background:#ffd477;
+ box-shadow:0 0 12px #ffd477;
+}
+
+.dot.offline{
+ background:#ff788d;
+ box-shadow:0 0 12px #ff788d;
+}
+
+.hero{
+ max-width:1150px;
+ margin:23px auto 15px;
+ padding:26px 21px;
+ border:1px solid var(--border);
+ border-radius:24px;
+ background:linear-gradient(120deg,#33264c,#222c50 60%,#263c58);
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:after{
+ content:"✦";
+ position:absolute;
+ right:24px;top:4px;
+ font-size:100px;
+ color:#ffffff0c;
+ pointer-events:none;
+}
+
+.hero h1{font-size:27px;margin:0 0 5px;font-weight:800}
+.hero h1 span{color:#c6a5ff}
+.hero p{margin:0;color:#c1c7df;font-size:13px}
+
+.search-box{
+ margin:18px auto;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:0 17px;
+ height:53px;
+ border-radius:16px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ transition:.25s;
+}
+
+.search-box:focus-within{
+ border-color:#b28cff;
+ box-shadow:0 0 0 3px #b28cff19,0 0 20px #b28cff12;
+}
+
+.search-box input{
+ flex:1;width:100%;
+ color:white;
+ border:0;outline:0;
+ background:transparent;
+ font-size:15px;
+}
+
+.search-box input::placeholder{color:#858ba9}
+.search-icon{font-size:22px;color:#c6a5ff}
+
+.tabs{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding-bottom:4px;
+}
+
+.tab{
+ border:1px solid var(--border);
+ background:var(--surface);
+ color:var(--muted);
+ padding:9px 23px;
+ border-radius:12px;
+ cursor:pointer;
+ transition:.25s;
+ white-space:nowrap;
+}
+
+.tab.active{
+ color:white;
+ background:linear-gradient(110deg,#9270e8,#568de8);
+ border-color:transparent;
+ font-weight:700;
+ box-shadow:0 5px 22px #9270e844;
+}
+
+main{
+ max-width:1150px;
+ margin:auto;
+ padding:18px 15px 50px;
+}
+
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:18px;
+}
+
+.section-head h2{margin:0;font-size:19px}
+
+.count{
+ color:#c2b5ee;
+ font-size:12px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:5px 12px;
+ border-radius:20px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:16px;
+}
+
+.card{
+ position:relative;
+ padding:17px 13px;
+ border:1px solid var(--border);
+ border-radius:20px;
+ background:linear-gradient(145deg,#222440,#171a32);
+ text-align:center;
+ overflow:hidden;
+ animation:appear .4s ease both;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+
+.card:before{
+ content:"";
+ position:absolute;
+ width:110px;height:110px;
+ background:var(--glow,#a98aff);
+ filter:blur(65px);
+ opacity:.19;
+ top:-45px;left:30%;
+ pointer-events:none;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#b28cff88;
+ box-shadow:0 12px 35px #0005,0 0 18px #a98aff16;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.app-icon{
+ width:72px;height:72px;
+ border-radius:22px;
+ margin:0 auto 13px;
+ display:grid;
+ place-items:center;
+ color:white;
+ font-size:29px;
+ font-weight:800;
+ overflow:hidden;
+ background:linear-gradient(135deg,var(--icon1,#b28cff),var(--icon2,#62dcff));
+ box-shadow:
+ 0 0 12px var(--icon1,#b28cff),
+ 0 0 25px color-mix(in srgb,var(--icon1,#b28cff) 30%,transparent),
+ inset 0 1px 10px #ffffff30;
+ border:1px solid #ffffff25;
+ transition:.3s;
+}
+
+.card:hover .app-icon{
+ transform:scale(1.06);
+ box-shadow:0 0 17px var(--icon1),0 0 32px var(--icon1);
+}
+
+.app-icon img{
+ width:100%;height:100%;
+ object-fit:cover;
+}
+
+.app-title{
+ font-size:14px;
+ font-weight:600;
+ min-height:42px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+
+.app-category{
+ font-size:11px;
+ color:var(--muted);
+ margin:5px 0 13px;
+}
+
+.install-btn{
+ width:100%;
+ border:0;
+ border-radius:12px;
+ padding:10px;
+ cursor:pointer;
+ color:white;
+ font-weight:800;
+ font-size:13px;
+ background:linear-gradient(110deg,#9270e8,#588de9);
+ box-shadow:0 4px 15px #8069db33;
+ transition:.2s;
+}
+
+.install-btn:hover{filter:brightness(1.15)}
+.install-btn:active{transform:scale(.94)}
+
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:55px 15px;
+ color:var(--muted);
+}
+
+.empty-icon{font-size:42px;margin-bottom:10px}
+
+.skeleton{
+ height:190px;
+ border-radius:20px;
+ background:linear-gradient(100deg,#1a1d36 25%,#303454 45%,#1a1d36 65%);
+ background-size:200% 100%;
+ animation:shimmer 1.3s infinite;
+}
+
+@keyframes shimmer{to{background-position:-200% 0}}
+
+.footer{
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+ font-size:12px;
+ border-top:1px solid var(--border);
+}
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translate(-50%,20px);
+ opacity:0;
+ pointer-events:none;
+ background:#292b4a;
+ border:1px solid var(--border);
+ padding:12px 20px;
+ border-radius:13px;
+ z-index:999;
+ transition:.3s;
+ box-shadow:0 10px 30px #0005;
+ white-space:nowrap;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+@media(max-width:480px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card{padding:15px 10px}
+ .hero h1{font-size:23px}
+ .brand-name{font-size:19px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-    <div id="input-section">
-        <h1>TikTok Downloader</h1>
-        <div class="input-area">
-            <input type="text" id="urlInput" placeholder="TikTok লিঙ্ক দিন...">
-            <button class="paste-btn" onclick="pasteUrl()">Paste</button>
-        </div>
-        <button class="fetch-btn" onclick="startFetch()">🚀 ডাউনলোড লিঙ্ক খুঁজুন</button>
-    </div>
+<header class="header">
+ <div class="header-inner">
 
-    <div id="info-box">
-        <span id="link-txt"></span>
-        <button class="close-btn" onclick="reset()">✕</button>
-    </div>
+  <div class="topbar">
+   <div class="brand">
+    <div class="brand-logo">GX</div>
+    <div class="brand-name">GX <span>Tech Store</span></div>
+   </div>
 
-    <div class="loader-container" id="loadingBox">
-        <div class="loader-info">
-            <span id="status">প্রসেসিং...</span>
-            <span id="percent">0%</span>
-        </div>
-        <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
-    </div>
+   <div class="status">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">Connecting...</span>
+   </div>
+  </div>
 
-    <div id="result-area">
-        <div class="video-card">
-            <img id="user-img" src="" alt="">
-            <div class="user-info">
-                <h4 id="user-name"></h4>
-                <p id="video-title"></p>
-            </div>
-        </div>
-        <div class="dl-group" id="dl-buttons"></div>
-    </div>
+  <div class="search-box">
+   <span class="search-icon">⌕</span>
+   <input id="searchInput" type="search"
+    placeholder="অ্যাপ বা ফাইল খুঁজুন..."
+    autocomplete="off">
+  </div>
 
-    <div class="footer">
-        <b>Created by GX Sammim</b>
-        <div class="social-links">
-            <a href="https://t.me/sammim14" target="_blank" class="tg">Telegram</a>
-            <a href="https://fb.com/share/1SD3SzGTyj/" target="_blank" class="fb">Facebook</a>
-            <a href="https://guui68.github.io/Downloading-apps/" target="_blank" class="app-dl">Apps Download</a>
-        </div>
-    </div>
-</div>
+  <div class="tabs">
+   <button class="tab active" data-tab="app">✦ অ্যাপস</button>
+   <button class="tab" data-tab="file">▣ ফাইল</button>
+  </div>
+
+ </div>
+</header>
+
+<section class="hero">
+ <h1>Explore <span>Technology.</span></h1>
+ <p>আপনার প্রয়োজনীয় অ্যাপস ও ফাইল এক জায়গায়।</p>
+</section>
+
+<main>
+
+ <div class="section-head">
+  <h2 id="sectionTitle">এক্সপ্লোর অ্যাপস</h2>
+  <span class="count" id="itemCount">লোড হচ্ছে...</span>
+ </div>
+
+ <div class="grid" id="mainContainer">
+  <div class="skeleton"></div>
+  <div class="skeleton"></div>
+  <div class="skeleton"></div>
+  <div class="skeleton"></div>
+ </div>
+
+</main>
+
+<footer class="footer">
+ GX Tech Store • Powered by Technology
+</footer>
+
+<div class="toast" id="toast"></div>
 
 <script>
-    let currentUrl = "";
+"use strict";
 
-    function reset() { location.reload(); }
+/* আগের JSON লিংক */
+const API_URL =
+"https://api.github.com/repos/guui68/Downloading-apps/contents/data.json";
 
-    async function pasteUrl() {
-        try {
-            const t = await navigator.clipboard.readText();
-            document.getElementById("urlInput").value = t;
-        } catch(e) { alert("Paste failed!"); }
-    }
+const CACHE_KEY = "gx_store_cache_v3";
+const UPDATE_INTERVAL = 30000;
 
-    function updateLoader(txt, val) {
-        document.getElementById("loadingBox").style.display = "block";
-        document.getElementById("status").innerText = txt;
-        document.getElementById("percent").innerText = Math.round(val) + "%";
-        document.getElementById("bar").style.width = val + "%";
-    }
+let items = [];
+let currentTab = "app";
+let searchQuery = "";
+let toastTimer;
+let loading = false;
+let lastDataHash = "";
 
-    async function startFetch() {
-        currentUrl = document.getElementById("urlInput").value.trim();
-        if(!currentUrl.includes("tiktok.com")) return alert("সঠিক TikTok লিঙ্ক দিন!");
+const container = document.getElementById("mainContainer");
+const statusText = document.getElementById("statusText");
+const statusDot = document.getElementById("statusDot");
 
-        updateLoader("খুঁজছি...", 50);
+function setStatus(text,type="online"){
+ statusText.textContent = text;
+ statusDot.className = "dot";
 
-        try {
-            // আরও ফাস্ট ডাটা ফেচ করার জন্য hd=1 দিয়ে শুরু
-            const r = await fetch(`https://tikwm.com/api/?url=${encodeURIComponent(currentUrl)}&hd=1`);
-            const j = await r.json();
-            
-            if(j.data) {
-                showResult(j.data);
-            } else {
-                throw "error";
-            }
-        } catch(e) {
-            // ব্যাকআপ ফাস্ট কল
-            try {
-                const r2 = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(currentUrl)}`);
-                const j2 = await r2.json();
-                if(j2.data) showResult(j2.data);
-                else alert("সার্ভার ব্যস্ত!");
-            } catch(err) { alert("Error!"); reset(); }
-        }
-    }
+ if(type==="loading") statusDot.classList.add("loading");
+ if(type==="offline") statusDot.classList.add("offline");
+}
 
-    function showResult(data) {
-        updateLoader("সম্পন্ন!", 100);
-        setTimeout(() => {
-            document.getElementById("loadingBox").style.display = "none";
-            document.getElementById("input-section").style.display = "none";
-            document.getElementById("link-txt").innerText = "লিঙ্ক: " + currentUrl;
-            document.getElementById("info-box").style.display = "block";
-            
-            document.getElementById("user-img").src = data.author.avatar;
-            document.getElementById("user-name").innerText = "@" + data.author.nickname;
-            document.getElementById("video-title").innerText = data.title || "TikTok Video";
-            
-            const vLink = data.hd || data.play;
-            const btnBox = document.getElementById("dl-buttons");
-            
-            // ফাইলের নাম এখানে সেট করা হয়েছে
-            btnBox.innerHTML = `
-                <button class="dl-btn btn-s1" onclick="downloadFile('${vLink}', 'GX Sammim download.mp4')">🚀 ওয়াটারমার্ক রিমুভ</button>
-                <a href="${vLink}" target="_blank" class="dl-btn btn-browser">🌐 ব্রাউজার ডাউনলোড</a>
-                <button class="dl-btn btn-mp3" onclick="downloadFile('${data.music}', 'GX Sammim download.mp3')">🎵 অডিও ডাউনলোড (MP3)</button>
-            `;
-            document.getElementById("result-area").style.display = "block";
-        }, 100);
-    }
+function safeURL(value){
+ try{
+  const url = new URL(String(value || ""));
+  return ["https:","http:"].includes(url.protocol)
+   ? url.href : "";
+ }catch{
+  return "";
+ }
+}
 
-    async function downloadFile(url, name) {
-        document.getElementById("loadingBox").style.display = "block";
-        updateLoader("শুরু হচ্ছে...", 10);
-        
-        try {
-            const res = await fetch(url);
-            const reader = res.body.getReader();
-            const length = +res.headers.get('Content-Length');
-            let received = 0;
-            let chunks = [];
+function decodeGitHub(content){
+ const binary = atob(content.replace(/\s/g,""));
+ const bytes = Uint8Array.from(binary,c=>c.charCodeAt(0));
+ return new TextDecoder("utf-8").decode(bytes);
+}
 
-            while(true) {
-                const {done, value} = await reader.read();
-                if (done) break;
-                chunks.push(value);
-                received += value.length;
-                if (length) updateLoader("ডাউনলোড...", (received / length) * 100);
-            }
+function processData(data){
+ if(!Array.isArray(data)){
+  throw new Error("JSON must contain an array");
+ }
 
-            const blob = new Blob(chunks);
-            const dUrl = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = dUrl; a.download = name; a.click();
-            updateLoader("সফল!", 100);
-            setTimeout(() => { document.getElementById("loadingBox").style.display = "none"; }, 1000);
-        } catch (e) { 
-            window.open(url, '_blank'); 
-            document.getElementById("loadingBox").style.display = "none";
-        }
-    }
+ return data
+ .filter(item=>item && typeof item==="object")
+ .map(item=>({
+  title:String(item.title || "Untitled").trim(),
+  cat:String(item.cat || "").toLowerCase().trim(),
+  description:String(item.description || item.desc || ""),
+  icon:safeURL(item.icon || item.image || ""),
+  color:/^#[0-9a-f]{3,8}$/i.test(item.color || "")
+   ? item.color : "#ae8aff",
+  link:safeURL(item.link || "")
+ }))
+ .filter(item=>
+  item.title &&
+  ["app","file"].includes(item.cat)
+ );
+}
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{
+  toast.classList.remove("show");
+ },2500);
+}
+
+function render(){
+ const query=searchQuery.toLowerCase().trim();
+
+ const filtered=items
+  .map((item,index)=>({item,index}))
+  .filter(({item})=>
+   item.cat===currentTab &&
+   (
+    item.title.toLowerCase().includes(query) ||
+    item.description.toLowerCase().includes(query)
+   )
+  );
+
+ document.getElementById("sectionTitle").textContent=
+  currentTab==="app"?"এক্সপ্লোর অ্যাপস":"এক্সপ্লোর ফাইল";
+
+ document.getElementById("itemCount").textContent=
+  filtered.length+" Items";
+
+ if(!filtered.length){
+  container.innerHTML=`
+   <div class="empty">
+    <div class="empty-icon">⌕</div>
+    <h3>কোনো আইটেম পাওয়া যায়নি</h3>
+    <p>অন্য নামে সার্চ করে দেখুন।</p>
+   </div>`;
+  return;
+ }
+
+ container.innerHTML=filtered.map(({item,index},position)=>{
+  const icon=item.icon
+   ? `<img src="${escapeHTML(item.icon)}" alt="" loading="lazy">`
+   : `<span>${escapeHTML(item.title.charAt(0).toUpperCase())}</span>`;
+
+  return `
+   <article class="card"
+    style="--glow:${item.color};animation-delay:${Math.min(position*25,250)}ms">
+
+    <div class="app-icon"
+     style="--icon1:${item.color};--icon2:#728cff">
+     ${icon}
+    </div>
+
+    <div class="app-title">${escapeHTML(item.title)}</div>
+
+    <div class="app-category">
+     ${item.cat==="app"?"APPLICATION":"FILE"}
+    </div>
+
+    <button class="install-btn" data-index="${index}">
+     ${item.cat==="app"?"↓ ইনস্টল":"↓ ডাউনলোড"}
+    </button>
+
+   </article>`;
+ }).join("");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+}
+
+function loadCache(){
+ try{
+  const saved=localStorage.getItem(CACHE_KEY);
+  if(!saved) return false;
+
+  const parsed=processData(JSON.parse(saved));
+  if(!parsed.length) return false;
+
+  items=parsed;
+  lastDataHash=JSON.stringify(parsed);
+  render();
+
+  setStatus("Cached Data");
+  return true;
+ }catch(error){
+  console.warn("Cache error:",error);
+  return false;
+ }
+}
+
+async function fetchData(){
+ if(loading || !navigator.onLine) return;
+
+ loading=true;
+ setStatus("Updating...","loading");
+
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+
+ try{
+  const response=await fetch(API_URL,{
+   cache:"no-store",
+   signal:controller.signal,
+   headers:{
+    "Accept":"application/vnd.github+json"
+   }
+  });
+
+  if(!response.ok){
+   throw new Error("GitHub API Error: "+response.status);
+  }
+
+  const data=await response.json();
+
+  if(!data.content){
+   throw new Error("JSON content missing");
+  }
+
+  const decoded=decodeGitHub(data.content);
+  const parsed=processData(JSON.parse(decoded));
+
+  if(!parsed.length){
+   throw new Error("No valid JSON items found");
+  }
+
+  const newHash=JSON.stringify(parsed);
+
+  if(newHash!==lastDataHash){
+   items=parsed;
+   lastDataHash=newHash;
+
+   try{
+    localStorage.setItem(CACHE_KEY,JSON.stringify(parsed));
+   }catch(error){
+    console.warn("Cache unavailable:",error);
+   }
+
+   render();
+   if(lastDataHash) showToast("নতুন তথ্য আপডেট হয়েছে");
+  }
+
+  setStatus("Live Connected");
+
+ }catch(error){
+  console.error("JSON loading error:",error);
+
+  if(items.length){
+   setStatus("Cached Mode");
+  }else{
+   setStatus("Offline","offline");
+
+   container.innerHTML=`
+    <div class="empty">
+     <div class="empty-icon">⚠️</div>
+     <h3>তথ্য লোড করা যায়নি</h3>
+     <p>ইন্টারনেট অথবা GitHub JSON ফাইল পরীক্ষা করুন।</p>
+     <button class="install-btn" id="retryBtn"
+      style="max-width:160px">
+      আবার চেষ্টা করুন
+     </button>
+    </div>`;
+  }
+
+ }finally{
+  clearTimeout(timeout);
+  loading=false;
+ }
+}
+
+/* Search */
+document.getElementById("searchInput")
+.addEventListener("input",event=>{
+ searchQuery=event.target.value;
+ render();
+});
+
+/* Tabs */
+document.querySelectorAll(".tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentTab=button.dataset.tab;
+
+  document.querySelectorAll(".tab").forEach(tab=>{
+   tab.classList.toggle("active",tab===button);
+  });
+
+  render();
+ });
+});
+
+/* Download */
+container.addEventListener("click",event=>{
+ const retry=event.target.closest("#retryBtn");
+
+ if(retry){
+  fetchData();
+  return;
+ }
+
+ const button=event.target.closest(".install-btn");
+ if(!button) return;
+
+ const index=Number(button.dataset.index);
+ const item=items[index];
+
+ if(!item || !item.link){
+  showToast("ডাউনলোড লিংক সঠিক নয়!");
+  return;
+ }
+
+ window.open(item.link,"_blank","noopener,noreferrer");
+});
+
+/* প্রথমে Cache থেকে দ্রুত তথ্য দেখাবে */
+loadCache();
+
+/* তারপর GitHub JSON থেকে নতুন তথ্য আনবে */
+fetchData();
+
+/* প্রতি ৩০ সেকেন্ডে JSON আপডেট চেক করবে */
+setInterval(()=>{
+ if(navigator.onLine){
+  fetchData();
+ }
+},UPDATE_INTERVAL);
+
+/* ইন্টারনেট ফিরে এলে আবার লোড */
+window.addEventListener("online",()=>{
+ showToast("ইন্টারনেট সংযুক্ত হয়েছে");
+ fetchData();
+});
+
+window.addEventListener("offline",()=>{
+ setStatus("Offline","offline");
+});
+
 </script>
 </body>
 </html>
