@@ -4,24 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15182b">
+<meta name="theme-color" content="#171b30">
 <title>GX Tech Store</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
 
 :root{
- --bg:#15182b;
- --surface:#20243b;
- --surface2:#292e49;
- --primary:#a995f5;
- --blue:#829cf5;
- --cyan:#76d9d5;
- --gold:#e5c58c;
- --pink:#e6a0cb;
- --text:#f7f6ff;
- --muted:#a9aec8;
- --border:rgba(255,255,255,.085);
+ --bg:#171b30;
+ --surface:#222840;
+ --surface2:#2a314b;
+ --primary:#ad9af0;
+ --blue:#829fe8;
+ --cyan:#7bd4ce;
+ --gold:#e7c994;
+ --pink:#e5a5cb;
+ --text:#f8f7ff;
+ --muted:#aeb4cc;
+ --border:rgba(255,255,255,.09);
 }
 
 *{box-sizing:border-box}
@@ -31,20 +31,22 @@ body{
  min-height:100vh;
  overflow-x:hidden;
  background:
- radial-gradient(circle at 5% 0%,#7861a52b,transparent 35%),
- radial-gradient(circle at 95% 90%,#4c9b9a20,transparent 35%),
- var(--bg);
+ radial-gradient(ellipse at 5% 0%,#7962a52b,transparent 38%),
+ radial-gradient(ellipse at 95% 85%,#4a999020,transparent 35%),
+ linear-gradient(145deg,#171b30,#1a2034 55%,#171b30);
  color:var(--text);
  font-family:'Hind Siliguri',sans-serif;
 }
 
 button,input{font:inherit}
 
+button{ -webkit-tap-highlight-color:transparent }
+
 .header{
  position:sticky;
  top:0;
  z-index:100;
- background:rgba(21,24,43,.93);
+ background:rgba(23,27,48,.94);
  backdrop-filter:blur(20px);
  border-bottom:1px solid var(--border);
  padding:14px 15px;
@@ -62,21 +64,23 @@ button,input{font:inherit}
 .brand{display:flex;align-items:center;gap:11px}
 
 .brand-logo{
- width:45px;height:45px;
+ width:45px;
+ height:45px;
  border-radius:15px;
  display:grid;
  place-items:center;
  font-size:22px;
  font-weight:800;
  color:white;
- background:linear-gradient(135deg,#a995f5,#829cf5,#76d9d5);
- box-shadow:0 3px 15px #829cf522;
+ background:linear-gradient(135deg,#a995e8,#718ed0 55%,#68bcb8);
+ box-shadow:0 3px 13px #829cf522;
+ border:1px solid #ffffff20;
 }
 
 .brand-name{font-size:21px;font-weight:800}
 
 .brand-name span{
- background:linear-gradient(90deg,#c2a9ff,#83dcd9,#e5c58c);
+ background:linear-gradient(90deg,#c4adff,#83dcd9,#e5c58c);
  -webkit-background-clip:text;
  background-clip:text;
  color:transparent;
@@ -91,7 +95,8 @@ button,input{font:inherit}
 }
 
 .dot{
- width:8px;height:8px;
+ width:8px;
+ height:8px;
  background:#76d9b0;
  border-radius:50%;
 }
@@ -102,10 +107,11 @@ button,input{font:inherit}
 .hero{
  max-width:1150px;
  margin:22px auto 15px;
- padding:25px 21px;
- border:1px solid var(--border);
+ padding:27px 22px;
+ border:1px solid rgba(255,255,255,.1);
  border-radius:23px;
- background:linear-gradient(120deg,#393451,#293954 60%,#285052);
+ background:
+ linear-gradient(115deg,#39344f,#2c3c53 58%,#285052);
  position:relative;
  overflow:hidden;
 }
@@ -113,15 +119,26 @@ button,input{font:inherit}
 .hero:after{
  content:"✦";
  position:absolute;
- right:24px;top:3px;
+ right:24px;
+ top:0;
  font-size:100px;
  color:#ffffff0b;
  pointer-events:none;
 }
 
-.hero h1{font-size:27px;margin:0 0 5px;font-weight:800}
-.hero h1 span{color:#c4b0ff}
-.hero p{margin:0;color:#d0d4e6;font-size:13px}
+.hero h1{
+ font-size:27px;
+ margin:0 0 5px;
+ font-weight:800;
+}
+
+.hero h1 span{color:#c8b6ff}
+
+.hero p{
+ margin:0;
+ color:#d0d5e7;
+ font-size:13px;
+}
 
 .search-box{
  margin:17px auto;
@@ -129,9 +146,9 @@ button,input{font:inherit}
  align-items:center;
  gap:12px;
  padding:0 16px;
- height:51px;
+ height:52px;
  border-radius:15px;
- background:var(--surface);
+ background:#222840;
  border:1px solid var(--border);
  transition:.25s;
 }
@@ -142,9 +159,11 @@ button,input{font:inherit}
 }
 
 .search-box input{
- flex:1;width:100%;
+ flex:1;
+ width:100%;
  color:white;
- border:0;outline:0;
+ border:0;
+ outline:0;
  background:transparent;
  font-size:15px;
 }
@@ -172,9 +191,10 @@ button,input{font:inherit}
 
 .tab.active{
  color:white;
- background:linear-gradient(110deg,#8878cb,#627fbd);
+ background:linear-gradient(110deg,#897bc8,#6489c6);
  border-color:transparent;
  font-weight:700;
+ box-shadow:0 3px 12px #829cf522;
 }
 
 main{
@@ -193,7 +213,7 @@ main{
 }
 
 .stat{
- background:linear-gradient(145deg,#242941,#202c3e);
+ background:linear-gradient(145deg,#252c45,#222b3e);
  border:1px solid var(--border);
  border-radius:16px;
  padding:14px 8px;
@@ -203,7 +223,7 @@ main{
 .stat-icon{font-size:19px;margin-bottom:4px}
 
 .stat-number{
- font-size:22px;
+ font-size:23px;
  font-weight:800;
  color:#c7b5ff;
  line-height:1.3;
@@ -216,6 +236,8 @@ main{
  font-size:11px;
  color:var(--muted);
 }
+
+/* Section */
 
 .section-head{
  display:flex;
@@ -235,6 +257,8 @@ main{
  border-radius:20px;
 }
 
+/* Cards */
+
 .grid{
  display:grid;
  grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
@@ -244,18 +268,19 @@ main{
 .card{
  position:relative;
  padding:16px 12px;
- border:1px solid var(--border);
- border-radius:19px;
- background:linear-gradient(145deg,#252941,#1c2037);
+ border:1px solid rgba(190,190,255,.12);
+ border-radius:20px;
+ background:linear-gradient(145deg,#282e48,#22283e 55%,#252b42);
  text-align:center;
  overflow:hidden;
  animation:appear .35s ease both;
- transition:transform .2s,border-color .2s;
+ transition:transform .2s,border-color .2s,box-shadow .2s;
 }
 
 .card:hover{
  transform:translateY(-3px);
- border-color:#a995f55c;
+ border-color:#a995f566;
+ box-shadow:0 8px 22px #080b192b;
 }
 
 @keyframes appear{
@@ -263,27 +288,23 @@ main{
  to{opacity:1;transform:translateY(0)}
 }
 
-/* Soft icon glow */
+/* App icon */
 
 .app-icon{
- width:69px;height:69px;
- border-radius:20px;
- margin:0 auto 12px;
+ width:70px;
+ height:70px;
+ border-radius:21px;
+ margin:0 auto 13px;
  display:grid;
  place-items:center;
+ overflow:hidden;
+ background:#303750;
+ border:1px solid rgba(255,255,255,.13);
+ box-shadow:0 3px 10px #0002;
+ transition:.25s;
  color:white;
  font-size:27px;
  font-weight:800;
- overflow:hidden;
- background:linear-gradient(135deg,var(--icon1,#a995f5),var(--icon2,#76d9d5));
- border:1px solid #ffffff24;
- box-shadow:0 3px 12px color-mix(in srgb,var(--icon1,#a995f5) 18%,transparent);
- transition:.25s;
-}
-
-.card:hover .app-icon{
- transform:scale(1.04);
- box-shadow:0 4px 17px color-mix(in srgb,var(--icon1,#a995f5) 25%,transparent);
 }
 
 .app-icon img{
@@ -291,6 +312,12 @@ main{
  height:100%;
  object-fit:cover;
 }
+
+.card:hover .app-icon{
+ transform:scale(1.04);
+}
+
+/* App title */
 
 .app-title{
  font-size:14px;
@@ -306,18 +333,91 @@ main{
 .app-category{
  font-size:11px;
  color:var(--muted);
- margin:5px 0 13px;
+ margin:5px 0 9px;
+}
+
+/* Premium labels */
+
+.labels{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:5px;
+ min-height:23px;
+ margin-bottom:12px;
+}
+
+.label{
+ display:inline-flex;
+ align-items:center;
+ gap:3px;
+ padding:3px 8px;
+ border-radius:6px;
+ font-size:9px;
+ line-height:1.5;
+ font-weight:800;
+ letter-spacing:.3px;
+ border:1px solid transparent;
+}
+
+.label-premium{
+ color:#e5ceff;
+ background:#8060b529;
+ border-color:#b69bff35;
+}
+
+.label-popular{
+ color:#ffd69a;
+ background:#bd8b3820;
+ border-color:#e5c58c38;
+}
+
+.label-verified{
+ color:#91e8c1;
+ background:#45a77b1c;
+ border-color:#76d9b035;
+}
+
+.label-new{
+ color:#9fd5ff;
+ background:#528bc322;
+ border-color:#829fe838;
+}
+
+.label-updated{
+ color:#a8e2e0;
+ background:#4b9b9420;
+ border-color:#7bd4ce35;
+}
+
+.label-featured{
+ color:#ffb8dc;
+ background:#c36a9c20;
+ border-color:#e5a5cb38;
+}
+
+.label-free{
+ color:#c4c8ff;
+ background:#7779d020;
+ border-color:#a7a9ff35;
+}
+
+.label-default{
+ color:#d1d5e8;
+ background:#ffffff0c;
+ border-color:#ffffff16;
 }
 
 /* Action buttons */
 
 .actions{
  display:grid;
- grid-template-columns:1fr 42px;
+ grid-template-columns:1fr 42px 42px;
  gap:7px;
 }
 
-.install-btn,.share-btn{
+.install-btn,.share-btn,.copy-btn{
  border:0;
  border-radius:11px;
  cursor:pointer;
@@ -337,16 +437,29 @@ main{
  place-items:center;
  font-size:17px;
  background:linear-gradient(135deg,#397e80,#477e9c);
- border:1px solid #ffffff12;
 }
 
-.install-btn:active,.share-btn:active{
- transform:scale(.94);
+.copy-btn{
+ display:grid;
+ place-items:center;
+ font-size:16px;
+ background:#343b55;
+ border:1px solid #ffffff13;
 }
 
-.install-btn:hover,.share-btn:hover{
- filter:brightness(1.15);
+.install-btn:active,
+.share-btn:active,
+.copy-btn:active{
+ transform:scale(.93);
 }
+
+.install-btn:hover,
+.share-btn:hover,
+.copy-btn:hover{
+ filter:brightness(1.13);
+}
+
+/* Empty */
 
 .empty{
  grid-column:1/-1;
@@ -357,6 +470,8 @@ main{
 
 .empty-icon{font-size:42px;margin-bottom:10px}
 
+/* Loading */
+
 .skeleton{
  height:190px;
  border-radius:19px;
@@ -365,7 +480,11 @@ main{
  animation:shimmer 1.3s infinite;
 }
 
-@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes shimmer{
+ to{background-position:-200% 0}
+}
+
+/* Footer */
 
 .footer{
  text-align:center;
@@ -374,6 +493,8 @@ main{
  font-size:12px;
  border-top:1px solid var(--border);
 }
+
+/* Toast */
 
 .toast{
  position:fixed;
@@ -398,13 +519,17 @@ main{
 }
 
 @media(max-width:480px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+ }
  .card{padding:14px 9px}
  .hero h1{font-size:23px}
  .brand-name{font-size:19px}
  .stats{gap:7px}
  .stat{padding:12px 4px}
  .stat-number{font-size:20px}
+ .actions{grid-template-columns:1fr 38px 38px;gap:5px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -455,8 +580,6 @@ main{
 
 <main>
 
- <!-- Live Statistics -->
-
  <div class="stats">
 
   <div class="stat">
@@ -502,48 +625,62 @@ main{
 <script>
 "use strict";
 
+/* GitHub JSON */
+
 const API_URL =
 "https://api.github.com/repos/guui68/Downloading-apps/contents/data.json";
 
-const CACHE_KEY = "gx_store_cache_v4";
-const UPDATE_INTERVAL = 30000;
+const CACHE_KEY="gx_store_cache_v5";
+const UPDATE_INTERVAL=30000;
 
-let items = [];
-let currentTab = "app";
-let searchQuery = "";
+let items=[];
+let currentTab="app";
+let searchQuery="";
 let toastTimer;
-let loading = false;
-let lastDataHash = "";
+let loading=false;
+let lastDataHash="";
 
-const container = document.getElementById("mainContainer");
-const statusText = document.getElementById("statusText");
-const statusDot = document.getElementById("statusDot");
+const container=document.getElementById("mainContainer");
+const statusText=document.getElementById("statusText");
+const statusDot=document.getElementById("statusDot");
+
+/* Status */
 
 function setStatus(text,type="online"){
  statusText.textContent=text;
  statusDot.className="dot";
 
- if(type==="loading") statusDot.classList.add("loading");
- if(type==="offline") statusDot.classList.add("offline");
+ if(type==="loading")statusDot.classList.add("loading");
+ if(type==="offline")statusDot.classList.add("offline");
 }
+
+/* URL validation */
 
 function safeURL(value){
  try{
   const url=new URL(String(value||""));
+
   return ["https:","http:"].includes(url.protocol)
-   ? url.href : "";
+   ?url.href:"";
+
  }catch{
   return "";
  }
 }
 
+/* GitHub base64 decoding */
+
 function decodeGitHub(content){
  const binary=atob(content.replace(/\s/g,""));
  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+
  return new TextDecoder("utf-8").decode(bytes);
 }
 
+/* Sanitize data */
+
 function processData(data){
+
  if(!Array.isArray(data)){
   throw new Error("JSON must contain an array");
  }
@@ -551,44 +688,38 @@ function processData(data){
  return data
  .filter(item=>item&&typeof item==="object")
  .map(item=>({
+
   title:String(item.title||"Untitled").trim(),
+
   cat:String(item.cat||"").toLowerCase().trim(),
-  description:String(item.description||item.desc||""),
+
+  description:String(
+   item.description||item.desc||""
+  ),
+
   icon:safeURL(item.icon||item.image||""),
+
   color:/^#[0-9a-f]{3,8}$/i.test(item.color||"")
    ?item.color:"#a995f5",
-  link:safeURL(item.link||"")
+
+  link:safeURL(item.link||""),
+
+  labels:Array.isArray(item.labels)
+   ?item.labels
+    .filter(label=>typeof label==="string")
+    .map(label=>label.trim().toUpperCase())
+    .filter(Boolean)
+    .slice(0,5)
+   :[]
+
  }))
  .filter(item=>
-  item.title &&
+  item.title&&
   ["app","file"].includes(item.cat)
  );
 }
 
-function showToast(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.classList.add("show");
-
- clearTimeout(toastTimer);
-
- toastTimer=setTimeout(()=>{
-  toast.classList.remove("show");
- },2500);
-}
-
-/* Update live statistics */
-
-function updateStats(){
- const apps=items.filter(item=>item.cat==="app").length;
- const files=items.filter(item=>item.cat==="file").length;
-
- document.getElementById("appCount").textContent=apps;
- document.getElementById("fileCount").textContent=files;
- document.getElementById("totalCount").textContent=items.length;
-}
-
-/* HTML security */
+/* HTML escaping */
 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,char=>({
@@ -600,9 +731,54 @@ function escapeHTML(value){
  }[char]));
 }
 
-/* Render cards */
+/* Toast */
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+
+ toast.textContent=message;
+ toast.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+  toast.classList.remove("show");
+ },2500);
+}
+
+/* Premium label */
+
+function getLabelClass(label){
+
+ const classes={
+  PREMIUM:"label-premium",
+  POPULAR:"label-popular",
+  VERIFIED:"label-verified",
+  NEW:"label-new",
+  UPDATED:"label-updated",
+  FEATURED:"label-featured",
+  FREE:"label-free"
+ };
+
+ return classes[label]||"label-default";
+}
+
+/* Statistics */
+
+function updateStats(){
+
+ const apps=items.filter(item=>item.cat==="app").length;
+ const files=items.filter(item=>item.cat==="file").length;
+
+ document.getElementById("appCount").textContent=apps;
+ document.getElementById("fileCount").textContent=files;
+ document.getElementById("totalCount").textContent=items.length;
+}
+
+/* Render */
 
 function render(){
+
  updateStats();
 
  const query=searchQuery.toLowerCase().trim();
@@ -610,10 +786,11 @@ function render(){
  const filtered=items
  .map((item,index)=>({item,index}))
  .filter(({item})=>
-  item.cat===currentTab &&
+  item.cat===currentTab&&
   (
-   item.title.toLowerCase().includes(query) ||
-   item.description.toLowerCase().includes(query)
+   item.title.toLowerCase().includes(query)||
+   item.description.toLowerCase().includes(query)||
+   item.labels.some(label=>label.toLowerCase().includes(query))
   )
  );
 
@@ -624,35 +801,51 @@ function render(){
   filtered.length+" Items";
 
  if(!filtered.length){
+
   container.innerHTML=`
    <div class="empty">
     <div class="empty-icon">⌕</div>
     <h3>কোনো আইটেম পাওয়া যায়নি</h3>
     <p>অন্য নামে সার্চ করে দেখুন।</p>
    </div>`;
+
   return;
  }
 
  container.innerHTML=filtered.map(({item,index},position)=>{
 
   const icon=item.icon
-   ? `<img src="${escapeHTML(item.icon)}" alt=""
-       loading="lazy" referrerpolicy="no-referrer">`
-   : `<span>${escapeHTML(item.title.charAt(0).toUpperCase())}</span>`;
+   ?`<img src="${escapeHTML(item.icon)}"
+       alt="${escapeHTML(item.title)}"
+       loading="lazy"
+       referrerpolicy="no-referrer"
+       onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(item.title.charAt(0))}'">`
+   :`<span>${escapeHTML(item.title.charAt(0).toUpperCase())}</span>`;
+
+  const labels=item.labels.map(label=>`
+   <span class="label ${getLabelClass(label)}">
+    ${escapeHTML(label)}
+   </span>
+  `).join("");
 
   return `
    <article class="card"
     style="animation-delay:${Math.min(position*20,200)}ms">
 
-    <div class="app-icon"
-     style="--icon1:${item.color};--icon2:#76d9d5">
+    <div class="app-icon">
      ${icon}
     </div>
 
-    <div class="app-title">${escapeHTML(item.title)}</div>
+    <div class="app-title">
+     ${escapeHTML(item.title)}
+    </div>
 
     <div class="app-category">
      ${item.cat==="app"?"APPLICATION":"FILE"}
+    </div>
+
+    <div class="labels">
+     ${labels}
     </div>
 
     <div class="actions">
@@ -670,20 +863,32 @@ function render(){
       ↗
      </button>
 
+     <button class="copy-btn"
+      data-action="copy"
+      data-index="${index}"
+      aria-label="Copy link">
+      ⧉
+     </button>
+
     </div>
 
    </article>`;
+
  }).join("");
 }
 
 /* Cache */
 
 function loadCache(){
+
  try{
+
   const saved=localStorage.getItem(CACHE_KEY);
+
   if(!saved)return false;
 
   const parsed=processData(JSON.parse(saved));
+
   if(!parsed.length)return false;
 
   items=parsed;
@@ -695,23 +900,30 @@ function loadCache(){
   return true;
 
  }catch(error){
+
   console.warn("Cache error:",error);
+
   return false;
  }
 }
 
-/* GitHub JSON loader */
+/* Fetch GitHub */
 
 async function fetchData(){
+
  if(loading||!navigator.onLine)return;
 
  loading=true;
  setStatus("Updating...","loading");
 
  const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),15000);
+
+ const timeout=setTimeout(()=>{
+  controller.abort();
+ },15000);
 
  try{
+
   const response=await fetch(API_URL,{
    cache:"no-store",
    signal:controller.signal,
@@ -738,33 +950,42 @@ async function fetchData(){
   }
 
   const newHash=JSON.stringify(parsed);
-  const changed=newHash!==lastDataHash;
 
-  if(changed){
+  if(newHash!==lastDataHash){
+
+   const hadOldData=items.length>0;
+
    items=parsed;
    lastDataHash=newHash;
 
    try{
-    localStorage.setItem(CACHE_KEY,JSON.stringify(parsed));
+    localStorage.setItem(
+     CACHE_KEY,
+     JSON.stringify(parsed)
+    );
    }catch(error){
     console.warn("Cache unavailable:",error);
    }
 
    render();
 
-   if(lastDataHash!=="" && changed){
-    showToast("তথ্য আপডেট হয়েছে");
+   if(hadOldData){
+    showToast("নতুন তথ্য আপডেট হয়েছে!");
    }
   }
 
   setStatus("Live Connected");
 
  }catch(error){
+
   console.error("JSON loading error:",error);
 
   if(items.length){
+
    setStatus("Cached Mode");
+
   }else{
+
    setStatus("Offline","offline");
 
    container.innerHTML=`
@@ -772,16 +993,106 @@ async function fetchData(){
      <div class="empty-icon">⚠️</div>
      <h3>তথ্য লোড করা যায়নি</h3>
      <p>ইন্টারনেট অথবা GitHub JSON ফাইল পরীক্ষা করুন।</p>
-     <button class="install-btn" id="retryBtn"
+     <button class="install-btn"
+      id="retryBtn"
       style="max-width:160px">
       আবার চেষ্টা করুন
      </button>
     </div>`;
+
   }
 
  }finally{
+
   clearTimeout(timeout);
   loading=false;
+
+ }
+}
+
+/* Copy link */
+
+async function copyLink(link){
+
+ if(!link){
+  showToast("লিংক পাওয়া যায়নি!");
+  return;
+ }
+
+ try{
+
+  if(navigator.clipboard&&window.isSecureContext){
+
+   await navigator.clipboard.writeText(link);
+
+  }else{
+
+   const textarea=document.createElement("textarea");
+
+   textarea.value=link;
+   textarea.style.position="fixed";
+   textarea.style.opacity="0";
+
+   document.body.appendChild(textarea);
+   textarea.select();
+
+   const copied=document.execCommand("copy");
+
+   textarea.remove();
+
+   if(!copied)throw new Error("Copy failed");
+
+  }
+
+  showToast("আসল ডাউনলোড লিংক কপি হয়েছে!");
+
+ }catch(error){
+
+  console.error(error);
+  showToast("লিংক কপি করা যায়নি!");
+
+ }
+}
+
+/* Share */
+
+async function shareItem(item){
+
+ if(!item||!item.link){
+  showToast("ডাউনলোড লিংক পাওয়া যায়নি!");
+  return;
+ }
+
+ const link=item.link;
+
+ const shareData={
+  title:item.title+" - GX Tech Store",
+  text:item.title+" ডাউনলোড করুন GX Tech Store থেকে:",
+  url:link
+ };
+
+ try{
+
+  if(navigator.share){
+
+   await navigator.share(shareData);
+
+  }else{
+
+   await copyLink(link);
+
+  }
+
+ }catch(error){
+
+  if(error.name==="AbortError"){
+   return;
+  }
+
+  console.error("Share error:",error);
+
+  await copyLink(link);
+
  }
 }
 
@@ -789,14 +1100,19 @@ async function fetchData(){
 
 document.getElementById("searchInput")
 .addEventListener("input",event=>{
+
  searchQuery=event.target.value;
+
  render();
+
 });
 
 /* Tabs */
 
 document.querySelectorAll(".tab").forEach(button=>{
+
  button.addEventListener("click",()=>{
+
   currentTab=button.dataset.tab;
 
   document.querySelectorAll(".tab").forEach(tab=>{
@@ -804,10 +1120,12 @@ document.querySelectorAll(".tab").forEach(button=>{
   });
 
   render();
+
  });
+
 });
 
-/* Install and Share */
+/* All card actions */
 
 container.addEventListener("click",async event=>{
 
@@ -828,69 +1146,37 @@ container.addEventListener("click",async event=>{
  if(!item)return;
 
  if(!item.link){
-  showToast("লিংক পাওয়া যায়নি!");
+  showToast("ডাউনলোড লিংক সঠিক নয়!");
   return;
  }
 
- if(button.dataset.action==="install"){
+ const action=button.dataset.action;
 
-  window.open(item.link,"_blank","noopener,noreferrer");
+ if(action==="install"){
 
-  return;
- }
+  const opened=window.open(
+   item.link,
+   "_blank",
+   "noopener,noreferrer"
+  );
 
- if(button.dataset.action==="share"){
-
-  const shareData={
-   title:item.title+" - GX Tech Store",
-   text:item.title+" ডাউনলোড করুন GX Tech Store থেকে:",
-   url:item.link
-  };
-
-  try{
-
-   if(navigator.share && navigator.canShare &&
-      navigator.canShare(shareData)){
-
-    await navigator.share(shareData);
-
-   }else if(navigator.clipboard &&
-      window.isSecureContext){
-
-    await navigator.clipboard.writeText(
-     shareData.text+" "+shareData.url
-    );
-
-    showToast("শেয়ার লিংক কপি হয়েছে!");
-
-   }else{
-
-    const textarea=document.createElement("textarea");
-    textarea.value=shareData.text+" "+shareData.url;
-
-    document.body.appendChild(textarea);
-    textarea.select();
-
-    const copied=document.execCommand("copy");
-    textarea.remove();
-
-    showToast(copied?"লিংক কপি হয়েছে!":"লিংক কপি করা যায়নি");
-
-   }
-
-  }catch(error){
-
-   if(error.name!=="AbortError"){
-    showToast("শেয়ার করা সম্ভব হয়নি!");
-   }
-
+  if(!opened){
+   showToast("ব্রাউজারে পপআপ অনুমতি দিন");
   }
 
  }
 
+ if(action==="share"){
+  await shareItem(item);
+ }
+
+ if(action==="copy"){
+  await copyLink(item.link);
+ }
+
 });
 
-/* Initial loading */
+/* Initial load */
 
 loadCache();
 fetchData();
@@ -903,7 +1189,7 @@ setInterval(()=>{
  }
 },UPDATE_INTERVAL);
 
-/* Network status */
+/* Internet events */
 
 window.addEventListener("online",()=>{
  showToast("ইন্টারনেট সংযুক্ত হয়েছে");
