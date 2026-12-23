@@ -4,22 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111329">
+<meta name="theme-color" content="#f4f4fa">
 <title>GX Tech Store</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
 
 :root{
- --bg:#101225;
- --surface:#191b35;
- --primary:#ae8aff;
- --secondary:#718cff;
- --cyan:#62dcff;
- --pink:#ff83c6;
- --text:#f8f7ff;
- --muted:#a5a9c7;
- --border:rgba(255,255,255,.09);
+ --bg:#f3f3f8;
+ --surface:#ffffff;
+ --primary:#9276d8;
+ --secondary:#718bd8;
+ --cyan:#55b9d1;
+ --pink:#d987b6;
+ --text:#29283a;
+ --muted:#77778d;
+ --border:rgba(65,60,95,.11);
 }
 
 *{box-sizing:border-box}
@@ -27,8 +27,8 @@
 body{
  margin:0;min-height:100vh;overflow-x:hidden;
  background:
- radial-gradient(circle at 5% 0%,#49316a33,transparent 35%),
- radial-gradient(circle at 95% 90%,#245d8730,transparent 35%),
+ radial-gradient(circle at 5% 0%,#c9b9eb55,transparent 35%),
+ radial-gradient(circle at 95% 90%,#b9dce955,transparent 35%),
  var(--bg);
  color:var(--text);
  font-family:'Hind Siliguri',sans-serif;
@@ -36,17 +36,17 @@ body{
 
 body:before,body:after{
  content:"";position:fixed;width:320px;height:320px;
- filter:blur(130px);opacity:.13;
+ filter:blur(130px);opacity:.15;
  pointer-events:none;z-index:-1;
 }
-body:before{background:#b28cff;top:-150px;left:-100px}
-body:after{background:#62dcff;bottom:-150px;right:-100px}
+body:before{background:#bba4ed;top:-150px;left:-100px}
+body:after{background:#a5d9e8;bottom:-150px;right:-100px}
 
 button,input{font:inherit}
 
 .header{
  position:sticky;top:0;z-index:100;
- background:rgba(16,18,37,.92);
+ background:rgba(248,248,252,.93);
  backdrop-filter:blur(22px);
  border-bottom:1px solid var(--border);
  padding:13px 15px;
@@ -66,60 +66,60 @@ button,input{font:inherit}
  display:grid;place-items:center;
  font-size:21px;font-weight:800;color:white;
  background:linear-gradient(135deg,#b28cff,#6c8cff,#62dcff);
- box-shadow:0 0 22px #9c83ff55;
+ box-shadow:0 3px 12px #9c83ff33;
 }
 
 .brand-name{font-size:20px;font-weight:800}
 .brand-name span{
- background:linear-gradient(90deg,#c5a5ff,#71dfff);
+ background:linear-gradient(90deg,#9874d8,#5a9fc8);
  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 
 .status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
-.dot{width:8px;height:8px;background:#7cf4c6;border-radius:50%;box-shadow:0 0 12px #7cf4c6}
-.dot.loading{background:#ffd477;box-shadow:0 0 12px #ffd477}
-.dot.offline{background:#ff788d;box-shadow:0 0 12px #ff788d}
+.dot{width:8px;height:8px;background:#48c99a;border-radius:50%}
+.dot.loading{background:#e7ae45}
+.dot.offline{background:#e66c7c}
 
 .search-box{
  display:flex;align-items:center;gap:12px;
  padding:0 15px;height:49px;border-radius:15px;
- background:var(--surface);border:1px solid var(--border);
+ background:#fff;border:1px solid var(--border);
  transition:.25s;
 }
 .search-box:focus-within{border-color:#b28cff;box-shadow:0 0 0 3px #b28cff19}
 .search-box input{
- flex:1;width:100%;color:white;border:0;outline:0;
+ flex:1;width:100%;color:var(--text);border:0;outline:0;
  background:transparent;font-size:14px;
 }
-.search-box input::placeholder{color:#858ba9}
-.search-icon{font-size:22px;color:#c6a5ff}
+.search-box input::placeholder{color:#9999aa}
+.search-icon{font-size:22px;color:#987bd1}
 
 .tabs{display:flex;gap:9px;overflow-x:auto;padding-top:12px;padding-bottom:2px}
 .tab{
- border:1px solid var(--border);background:var(--surface);
+ border:1px solid var(--border);background:#fff;
  color:var(--muted);padding:8px 20px;border-radius:11px;
  cursor:pointer;transition:.25s;white-space:nowrap;
 }
 .tab.active{
  color:white;background:linear-gradient(110deg,#9270e8,#568de8);
  border-color:transparent;font-weight:700;
- box-shadow:0 5px 18px #9270e844;
+ box-shadow:0 4px 12px #9270e833;
 }
 
 .hero{
  max-width:1150px;margin:19px auto 12px;
  padding:22px 19px;border:1px solid var(--border);
  border-radius:21px;
- background:linear-gradient(120deg,#33264c,#222c50 60%,#263c58);
+ background:linear-gradient(120deg,#eee7fa,#e7edf9 60%,#e2f1f5);
  position:relative;overflow:hidden;
 }
 .hero:after{
  content:"✦";position:absolute;right:20px;top:0;
- font-size:85px;color:#ffffff0c;pointer-events:none;
+ font-size:85px;color:#8171b51c;pointer-events:none;
 }
-.hero h1{font-size:25px;margin:0 0 4px;font-weight:800}
-.hero h1 span{color:#c6a5ff}
-.hero p{margin:0;color:#c1c7df;font-size:12px}
+.hero h1{font-size:25px;margin:0 0 4px;font-weight:800;color:#333047}
+.hero h1 span{color:#9072d1}
+.hero p{margin:0;color:#77768d;font-size:12px}
 
 main{max-width:1150px;margin:auto;padding:13px 15px 45px}
 
@@ -132,28 +132,29 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
 .stat-card{
  min-width:0;display:flex;align-items:center;gap:10px;
  padding:11px 12px;border-radius:15px;
- border:1px solid #ffffff13;
+ border:1px solid #ffffffa0;
  cursor:pointer;text-align:left;color:white;
  transition:.25s;position:relative;overflow:hidden;
+ box-shadow:0 3px 12px #45405d0b;
 }
 .stat-card:active{transform:scale(.96)}
-.stat-card:hover{border-color:#ffffff50;filter:brightness(1.12)}
+.stat-card:hover{border-color:#ffffff;color:white;filter:brightness(1.04)}
 
-.apps-stat{background:linear-gradient(120deg,#44356c,#292d50)}
-.files-stat{background:linear-gradient(120deg,#205765,#263d55)}
-.total-stat{background:linear-gradient(120deg,#65445c,#393454)}
+.apps-stat{background:linear-gradient(120deg,#a18bce,#827db8)}
+.files-stat{background:linear-gradient(120deg,#75aeb8,#718fae)}
+.total-stat{background:linear-gradient(120deg,#c18eae,#9785b9)}
 
 .stat-icon{
  width:34px;height:34px;flex-shrink:0;
  display:grid;place-items:center;
- border-radius:11px;background:#ffffff17;
+ border-radius:11px;background:#ffffff35;
  font-size:17px;
 }
 
 .stat-info{min-width:0}
 .stat-number{font-size:22px;font-weight:800;line-height:1.15}
-.stat-label{font-size:10px;color:#d0d2e8;white-space:nowrap}
-.stat-arrow{margin-left:auto;font-size:12px;color:#ffffff99}
+.stat-label{font-size:10px;color:#ffffffeb;white-space:nowrap}
+.stat-arrow{margin-left:auto;font-size:12px;color:#ffffffcc}
 
 .section-head{
  display:flex;align-items:center;
@@ -161,8 +162,8 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
 }
 .section-head h2{margin:0;font-size:18px}
 .count{
- color:#c2b5ee;font-size:11px;
- background:var(--surface);border:1px solid var(--border);
+ color:#8975c3;font-size:11px;
+ background:#fff;border:1px solid var(--border);
  padding:5px 11px;border-radius:20px;
 }
 
@@ -174,19 +175,20 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
 .card{
  position:relative;padding:16px 12px;
  border:1px solid var(--border);border-radius:19px;
- background:linear-gradient(145deg,#222440,#171a32);
+ background:linear-gradient(145deg,#fff,#f8f7fc);
  text-align:center;overflow:hidden;
  animation:appear .4s ease both;
  transition:transform .25s,border-color .25s,box-shadow .25s;
+ box-shadow:0 4px 15px #514b6b0b;
 }
 .card:before{
  content:"";position:absolute;width:110px;height:110px;
  background:var(--glow,#a98aff);filter:blur(65px);
- opacity:.19;top:-45px;left:30%;pointer-events:none;
+ opacity:.16;top:-45px;left:30%;pointer-events:none;
 }
 .card:hover{
  transform:translateY(-4px);border-color:#b28cff88;
- box-shadow:0 12px 35px #0005,0 0 18px #a98aff16;
+ box-shadow:0 10px 25px #514b6b17;
 }
 @keyframes appear{
  from{opacity:0;transform:translateY(12px)}
@@ -198,8 +200,8 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
  margin:0 auto 12px;display:grid;place-items:center;
  color:white;font-size:27px;font-weight:800;overflow:hidden;
  background:linear-gradient(135deg,var(--icon1,#b28cff),var(--icon2,#62dcff));
- box-shadow:0 0 12px var(--icon1,#b28cff),inset 0 1px 10px #ffffff30;
- border:1px solid #ffffff25;transition:.3s;
+ box-shadow:0 3px 12px #77708b25,inset 0 1px 8px #ffffff40;
+ border:1px solid #ffffff80;transition:.3s;
 }
 .card:hover .app-icon{transform:scale(1.06)}
 .app-icon img{width:100%;height:100%;object-fit:cover}
@@ -216,9 +218,9 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
  padding:9px;cursor:pointer;color:white;
  font-weight:800;font-size:12px;
  background:linear-gradient(110deg,#9270e8,#588de9);
- box-shadow:0 4px 15px #8069db33;transition:.2s;
+ box-shadow:0 3px 10px #8069db22;transition:.2s;
 }
-.install-btn:hover{filter:brightness(1.15)}
+.install-btn:hover{filter:brightness(1.08)}
 .install-btn:active{transform:scale(.94)}
 
 .empty{
@@ -229,7 +231,7 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
 
 .skeleton{
  height:180px;border-radius:19px;
- background:linear-gradient(100deg,#1a1d36 25%,#303454 45%,#1a1d36 65%);
+ background:linear-gradient(100deg,#e9e8f0 25%,#f7f6fb 45%,#e9e8f0 65%);
  background-size:200% 100%;animation:shimmer 1.3s infinite;
 }
 @keyframes shimmer{to{background-position:-200% 0}}
@@ -242,9 +244,9 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
 .toast{
  position:fixed;bottom:25px;left:50%;
  transform:translate(-50%,20px);opacity:0;pointer-events:none;
- background:#292b4a;border:1px solid var(--border);
+ background:#fff;color:#38334c;border:1px solid var(--border);
  padding:11px 18px;border-radius:13px;z-index:999;
- transition:.3s;box-shadow:0 10px 30px #0005;
+ transition:.3s;box-shadow:0 8px 25px #00000016;
  white-space:nowrap;font-size:13px;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -291,7 +293,8 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
   </div>
 
   <div class="tabs">
-   <button class="tab active" data-tab="app">✦ অ্যাপস</button>
+   <button class="tab active" data-tab="all">⌂ হোম</button>
+   <button class="tab" data-tab="app">✦ অ্যাপস</button>
    <button class="tab" data-tab="file">▣ ফাইল</button>
   </div>
  </div>
@@ -304,7 +307,6 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
 
 <main>
 
- <!-- Clickable statistics -->
  <div class="stats-dashboard">
 
   <button class="stat-card apps-stat" data-stat="app">
@@ -337,7 +339,7 @@ main{max-width:1150px;margin:auto;padding:13px 15px 45px}
  </div>
 
  <div class="section-head">
-  <h2 id="sectionTitle">এক্সপ্লোর অ্যাপস</h2>
+  <h2 id="sectionTitle">সব আইটেম</h2>
   <span class="count" id="itemCount">লোড হচ্ছে...</span>
  </div>
 
@@ -366,7 +368,7 @@ const CACHE_KEY = "gx_store_cache_v4";
 const UPDATE_INTERVAL = 30000;
 
 let items = [];
-let currentTab = "app";
+let currentTab = "all";
 let searchQuery = "";
 let toastTimer;
 let loading = false;
@@ -420,7 +422,6 @@ function showToast(message){
  toastTimer=setTimeout(()=>toast.classList.remove("show"),2500);
 }
 
-/* Update live statistics */
 function updateStatistics(){
  const apps=items.filter(item=>item.cat==="app").length;
  const files=items.filter(item=>item.cat==="file").length;
@@ -587,13 +588,15 @@ document.getElementById("searchInput")
  render();
 });
 
-/* Tabs */
+/* Home, Apps and Files tabs */
 document.querySelectorAll(".tab").forEach(button=>{
  button.addEventListener("click",()=>{
   currentTab=button.dataset.tab;
+
   document.querySelectorAll(".tab").forEach(tab=>{
    tab.classList.toggle("active",tab===button);
   });
+
   render();
  });
 });
