@@ -1,863 +1,1060 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Premium Weather</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-top: #5e6577;
-            --bg-bottom: #6e7485;
-            --card-bg: rgba(255, 255, 255, 0.13);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --text-main: #ffffff;
-            --text-muted: rgba(255, 255, 255, 0.72);
-            --accent: #ffd54f;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11152b">
+<title>GX Tech Store</title>
 
-        /* ডাইনামিক থিম */
-        body.theme-night {
-            --bg-top: #535869;
-            --bg-bottom: #6a6f82;
-        }
-        body.theme-day {
-            --bg-top: #4b79a1;
-            --bg-bottom: #283e51;
-        }
-        body.theme-sunny {
-            --bg-top: #2f80ed;
-            --bg-bottom: #56ccf2;
-        }
-        body.theme-rain {
-            --bg-top: #37474f;
-            --bg-bottom: #455a64;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
-        }
+<style>
+:root{
+ --bg:#101326;
+ --surface:#191d35;
+ --surface2:#222742;
+ --primary:#9b8aff;
+ --secondary:#6c9aff;
+ --text:#f7f8ff;
+ --muted:#9ca5c1;
+ --border:rgba(255,255,255,.085);
+}
 
-        body {
-            min-height: 100vh;
-            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-            color: var(--text-main);
-            transition: background 0.8s ease;
-            overflow-x: hidden;
-            padding-bottom: 40px;
-        }
+*{box-sizing:border-box}
 
-        /* ক্যানভাস বৃষ্টি অ্যানিমেশন */
-        #fx-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
+body{
+ margin:0;
+ min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Hind Siliguri',sans-serif;
+ overflow-x:hidden;
+}
 
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 440px;
-            margin: 0 auto;
-            padding: 18px 18px 30px;
-        }
+button,input{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
 
-        /* টপ বার */
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-        }
+.header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(16,19,38,.97);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+ padding:14px 16px;
+}
 
-        .menu-btn {
-            background: none;
-            border: none;
-            color: #fff;
-            padding: 8px 6px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .menu-btn span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: #fff;
-            border-radius: 2px;
-        }
+.header-inner,main{
+ max-width:1150px;
+ margin:auto;
+}
 
-        .refresh-btn {
-            background: rgba(255, 255, 255, 0.14);
-            border: none;
-            color: #fff;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            transition: transform 0.3s;
-        }
-        .refresh-btn:active { transform: rotate(180deg) scale(0.92); }
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
 
-        /* হিরো সেকশন */
-        .hero {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 6px 26px;
-            position: relative;
-        }
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
 
-        .hero-left {
-            z-index: 2;
-        }
+.brand-logo{
+ width:45px;
+ height:45px;
+ display:grid;
+ place-items:center;
+ border-radius:14px;
+ background:linear-gradient(135deg,#9078e9,#608ce9);
+ font-size:21px;
+ font-weight:800;
+ color:white;
+}
 
-        .temp-big {
-            font-size: 74px;
-            font-weight: 300;
-            line-height: 1;
-            letter-spacing: -2px;
-            margin-bottom: 8px;
-        }
+.brand-name{
+ font-size:20px;
+ font-weight:800;
+}
 
-        .condition-text {
-            font-size: 20px;
-            font-weight: 400;
-            margin-bottom: 18px;
-            opacity: 0.95;
-        }
+.brand-name span{color:#9eafff}
 
-        .location-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 17px;
-            font-weight: 500;
-            margin-bottom: 4px;
-        }
+.actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
 
-        .feels-row {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
+.status{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ color:var(--muted);
+ font-size:11px;
+}
 
-        .hero-art {
-            width: 170px;
-            height: 150px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            animation: floatArt 5s ease-in-out infinite;
-        }
+.dot{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#70dcae;
+}
 
-        @keyframes floatArt {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
+.dot.loading{background:#ffc76b}
+.dot.offline{background:#ff7189}
 
-        /* কার্ড স্টাইল */
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 20px 18px;
-            margin-bottom: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-        }
+.icon-btn{
+ width:40px;
+ height:40px;
+ border:1px solid var(--border);
+ background:var(--surface);
+ color:white;
+ border-radius:12px;
+ cursor:pointer;
+ font-size:19px;
+ transition:.2s;
+}
 
-        .card-header {
-            font-size: 16px;
-            font-weight: 500;
-            margin-bottom: 18px;
-            padding-left: 4px;
-        }
+.icon-btn:active{transform:scale(.91)}
 
-        /* ঘণ্টাভিত্তিক স্ক্রল ও গ্রাফ */
-        .hourly-scroll {
-            overflow-x: auto;
-            scrollbar-width: none;
-            padding-bottom: 4px;
-            -webkit-overflow-scrolling: touch;
-        }
-        .hourly-scroll::-webkit-scrollbar { display: none; }
+.search-box{
+ margin-top:16px;
+ height:50px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:0 13px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:14px;
+}
 
-        .hourly-inner {
-            display: inline-block;
-            min-width: 100%;
-            position: relative;
-        }
+.search-box:focus-within{border-color:#8795ed}
 
-        .hourly-row {
-            display: flex;
-            gap: 0;
-        }
+.search-box input{
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:white;
+ font-size:14px;
+}
 
-        .hour-col {
-            width: 58px;
-            flex-shrink: 0;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
+.search-box input::placeholder{color:#7f89a7}
 
-        .h-time {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
+.clear-search{
+ background:none;
+ border:0;
+ color:var(--muted);
+ font-size:19px;
+ cursor:pointer;
+}
 
-        .h-icon {
-            font-size: 20px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.hero{
+ max-width:1150px;
+ margin:20px auto 15px;
+ padding:25px 20px;
+ border:1px solid var(--border);
+ border-radius:20px;
+ background:linear-gradient(115deg,#282b4b,#263657);
+}
 
-        .h-temp {
-            font-size: 16px;
-            font-weight: 500;
-        }
+.hero h1{
+ font-size:26px;
+ margin:0 0 5px;
+ font-weight:800;
+}
 
-        .graph-wrap {
-            height: 36px;
-            margin: 6px 0 4px;
-            position: relative;
-        }
+.hero h1 span{color:#b4c1ff}
 
-        .h-rain {
-            font-size: 12px;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-        }
+.hero p{
+ margin:0;
+ color:#c0c9e2;
+ font-size:13px;
+}
 
-        /* সতর্কতা ক্যারোসেল কার্ড */
-        .alert-card {
-            text-align: center;
-            padding: 20px 18px 14px;
-            cursor: pointer;
-            user-select: none;
-        }
+.hero-tag{
+ display:inline-block;
+ margin-top:15px;
+ padding:5px 12px;
+ border-radius:8px;
+ background:#ffffff12;
+ border:1px solid #ffffff15;
+ color:#d4d9ff;
+ font-size:11px;
+}
 
-        .alert-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
+.tabs{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ margin-top:15px;
+ padding-bottom:3px;
+ scrollbar-width:none;
+}
 
-        .alert-desc {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-            min-height: 20px;
-        }
+.tabs::-webkit-scrollbar{display:none}
 
-        .dots {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-        }
+.tab{
+ padding:9px 20px;
+ border-radius:11px;
+ background:var(--surface);
+ color:var(--muted);
+ border:1px solid var(--border);
+ white-space:nowrap;
+ cursor:pointer;
+ transition:.2s;
+}
 
-        .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.35);
-            transition: all 0.3s;
-        }
-        .dot.active {
-            background: #fff;
-            width: 7px;
-            height: 7px;
-        }
+.tab.active{
+ background:linear-gradient(110deg,#8170d9,#5689d8);
+ border-color:transparent;
+ color:white;
+ font-weight:700;
+}
 
-        /* সাপ্তাহিক তালিকা */
-        .daily-row {
-            display: grid;
-            grid-template-columns: 1.2fr 0.7fr 1fr 0.9fr;
-            align-items: center;
-            padding: 11px 4px;
-            font-size: 16px;
-        }
+main{padding:17px 15px 45px}
 
-        .daily-day {
-            font-weight: 400;
-        }
-        .daily-day.today {
-            font-weight: 600;
-        }
+.dashboard{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-bottom:22px;
+}
 
-        .daily-rain {
-            font-size: 13px;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
+.stat{
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:13px;
+ border-radius:14px;
+ min-width:0;
+}
 
-        .daily-icons {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            font-size: 18px;
-        }
+.stat-label{
+ color:var(--muted);
+ font-size:11px;
+}
 
-        .daily-temps {
-            text-align: right;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-        .daily-temps span {
-            color: var(--text-muted);
-            margin-left: 6px;
-        }
+.stat-number{
+ font-size:21px;
+ font-weight:800;
+ margin-top:3px;
+}
 
-        /* ডিটেইলস গ্রিড (আর্দ্রতা, বাতাস ইত্যাদি) */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .metric-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 16px;
-        }
-        .metric-label {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-        .metric-val {
-            font-size: 20px;
-            font-weight: 500;
-        }
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:15px;
+ gap:10px;
+}
 
-        /* স্লাইড মেনু ও সার্চ ড্রয়ার */
-        .drawer-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(4px);
-            z-index: 100;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-        }
-        .drawer-overlay.open {
-            opacity: 1;
-            pointer-events: all;
-        }
+.section-head h2{
+ margin:0;
+ font-size:19px;
+}
 
-        .drawer {
-            position: fixed;
-            top: 0;
-            left: -300px;
-            width: 280px;
-            height: 100%;
-            background: #2f3545;
-            z-index: 101;
-            padding: 28px 20px;
-            transition: left 0.3s ease;
-            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
-        }
-        .drawer.open { left: 0; }
+.count{
+ font-size:11px;
+ color:#c4caff;
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:5px 11px;
+ border-radius:20px;
+}
 
-        .drawer h3 {
-            font-size: 20px;
-            margin-bottom: 18px;
-            font-weight: 500;
-        }
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:14px;
+}
 
-        .search-box {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-        .search-box input {
-            flex: 1;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 14px;
-            padding: 10px 12px;
-            color: #fff;
-            outline: none;
-            font-size: 14px;
-        }
-        .search-box input::placeholder { color: rgba(255, 255, 255, 0.5); }
-        .search-box button {
-            background: #ffd54f;
-            color: #1e2430;
-            border: none;
-            border-radius: 14px;
-            padding: 0 14px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+.card{
+ background:linear-gradient(145deg,#20243e,#191d34);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:16px 12px;
+ text-align:center;
+ min-width:0;
+ animation:appear .3s ease both;
+ transition:transform .2s,border-color .2s;
+}
 
-        .drawer-btn {
-            width: 100%;
-            text-align: left;
-            background: rgba(255, 255, 255, 0.08);
-            border: none;
-            color: #fff;
-            padding: 12px 14px;
-            border-radius: 14px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+.card:hover{
+ transform:translateY(-3px);
+ border-color:#8493ce;
+}
 
-        .api-badge {
-            text-align: center;
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.45);
-            margin-top: 16px;
-        }
+@keyframes appear{
+ from{opacity:0;transform:translateY(9px)}
+ to{opacity:1;transform:translateY(0)}
+}
 
-        .loading {
-            text-align: center;
-            padding: 80px 20px;
-            font-size: 16px;
-            color: var(--text-muted);
-        }
-    </style>
+.app-icon{
+ width:69px;
+ height:69px;
+ border-radius:19px;
+ margin:0 auto 12px;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ background:linear-gradient(140deg,var(--icon1),var(--icon2));
+ border:1px solid #ffffff20;
+ color:white;
+ font-size:27px;
+ font-weight:800;
+ box-shadow:none;
+}
+
+.app-icon img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.app-title{
+ min-height:40px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:14px;
+ font-weight:700;
+ line-height:1.45;
+ overflow-wrap:anywhere;
+}
+
+.app-category{
+ color:var(--muted);
+ font-size:10px;
+ margin:5px 0 12px;
+ text-transform:uppercase;
+}
+
+.install-btn{
+ width:100%;
+ padding:9px;
+ border:0;
+ border-radius:10px;
+ background:#333c65;
+ color:#e6eaff;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.install-btn:hover{background:#47558a}
+.install-btn:active{transform:scale(.95)}
+
+.card-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
+ margin-top:8px;
+}
+
+.card-actions button{
+ min-width:0;
+ padding:9px 4px;
+ border-radius:9px;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.details-btn{
+ background:transparent;
+ border:1px solid var(--border);
+ color:var(--muted);
+}
+
+.share-card-btn{
+ background:#303d65;
+ color:#dce5ff;
+ border:1px solid #596b9a;
+}
+
+.card-actions button:active{transform:scale(.94)}
+
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:55px 15px;
+ color:var(--muted);
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:17px;
+}
+
+.empty-icon{font-size:35px}
+
+.skeleton{
+ height:185px;
+ background:linear-gradient(100deg,#1b2039 25%,#292f4d 45%,#1b2039 65%);
+ background-size:200% 100%;
+ border-radius:17px;
+ animation:shimmer 1.4s infinite;
+}
+
+@keyframes shimmer{
+ to{background-position:-200% 0}
+}
+
+/* Details Modal */
+
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:500;
+ background:#0009;
+ backdrop-filter:blur(5px);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+ width:100%;
+ max-width:390px;
+ background:#1c213b;
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:22px;
+ animation:modalIn .22s ease;
+}
+
+@keyframes modalIn{
+ from{transform:translateY(12px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+
+.modal-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px;
+}
+
+.modal-head h3{margin:0}
+
+.close-btn{
+ border:0;
+ background:#303754;
+ color:white;
+ border-radius:9px;
+ width:34px;
+ height:34px;
+ cursor:pointer;
+}
+
+.modal-icon{
+ width:76px;
+ height:76px;
+ border-radius:20px;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ margin:0 auto 12px;
+ background:#303a61;
+ font-size:29px;
+}
+
+.modal-icon img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.modal-title{
+ text-align:center;
+ font-weight:800;
+ font-size:19px;
+}
+
+.modal-desc{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+ text-align:center;
+ margin:12px 0 20px;
+ overflow-wrap:anywhere;
+}
+
+.modal-actions{
+ display:flex;
+ gap:9px;
+}
+
+.modal-actions button{
+ flex:1;
+ padding:11px;
+ border-radius:11px;
+ border:0;
+ cursor:pointer;
+ font-weight:700;
+}
+
+.primary-btn{
+ background:linear-gradient(110deg,#8876e4,#598de0);
+ color:white;
+}
+
+.secondary-btn{
+ background:#303754;
+ color:white;
+}
+
+.footer{
+ text-align:center;
+ padding:23px;
+ border-top:1px solid var(--border);
+ color:var(--muted);
+ font-size:12px;
+}
+
+.toast{
+ position:fixed;
+ bottom:24px;
+ left:50%;
+ transform:translate(-50%,15px);
+ opacity:0;
+ pointer-events:none;
+ z-index:1000;
+ background:#303754;
+ border:1px solid var(--border);
+ color:white;
+ border-radius:12px;
+ padding:11px 18px;
+ font-size:13px;
+ transition:.25s;
+ max-width:90%;
+ text-align:center;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+@media(max-width:480px){
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+ }
+ .card{padding:14px 9px}
+ .hero h1{font-size:23px}
+ .brand-name{font-size:18px}
+ .status{font-size:10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
 </head>
-<body class="theme-night">
 
-    <canvas id="fx-canvas"></canvas>
+<body>
 
-    <!-- স্লাইড মেনু -->
-    <div class="drawer-overlay" id="overlay"></div>
-    <div class="drawer" id="drawer">
-        <h3>Weather Menu</h3>
-        <div class="search-box">
-            <input type="text" id="city-input" placeholder="Search city (e.g. Dhaka)">
-            <button id="search-btn">Go</button>
-        </div>
-        <button class="drawer-btn" id="gps-btn">📍 Use My GPS Location</button>
-        <button class="drawer-btn" onclick="quickCity('Sreepur')">📌 Sreepur, Gazipur</button>
-        <button class="drawer-btn" onclick="quickCity('Dhaka')">📌 Dhaka</button>
-        <button class="drawer-btn" onclick="quickCity('Chattogram')">📌 Chattogram</button>
-        <div class="api-badge" id="drawer-source">API: Ready</div>
+<header class="header">
+ <div class="header-inner">
+
+  <div class="topbar">
+   <div class="brand">
+    <div class="brand-logo">GX</div>
+    <div class="brand-name">GX <span>Tech Store</span></div>
+   </div>
+
+   <div class="actions">
+    <div class="status">
+     <span class="dot" id="statusDot"></span>
+     <span id="statusText">Connecting</span>
     </div>
+    <button class="icon-btn" id="refreshBtn" title="Refresh">↻</button>
+   </div>
+  </div>
 
-    <div class="container">
-        <div class="top-bar">
-            <button class="menu-btn" id="open-menu" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <button class="refresh-btn" id="refresh-btn" title="Refresh">↻</button>
-        </div>
+  <div class="search-box">
+   <span>⌕</span>
+   <input id="searchInput" type="search"
+    placeholder="অ্যাপ বা ফাইল খুঁজুন..."
+    autocomplete="off">
+   <button class="clear-search" id="clearSearch">×</button>
+  </div>
 
-        <div id="app">
-            <div class="loading">লোকেশন ও আবহাওয়া লোড হচ্ছে...</div>
-        </div>
+  <div class="tabs">
+   <button class="tab active" data-tab="app">✦ অ্যাপস</button>
+   <button class="tab" data-tab="file">▣ ফাইল</button>
+  </div>
 
-        <div class="api-badge" id="api-status">সিস্টেম প্রস্তুত</div>
-    </div>
+ </div>
+</header>
 
-    <script>
-        const app = document.getElementById('app');
-        const apiStatus = document.getElementById('api-status');
-        const drawerSource = document.getElementById('drawer-source');
-        const drawer = document.getElementById('drawer');
-        const overlay = document.getElementById('overlay');
-        const canvas = document.getElementById('fx-canvas');
-        const ctx = canvas.getContext('2d');
+<section class="hero">
+ <h1>Explore <span>Technology.</span></h1>
+ <p>আপনার প্রয়োজনীয় অ্যাপস ও ফাইল এক জায়গায়।</p>
+ <div class="hero-tag">✦ GX DIGITAL EXPERIENCE</div>
+</section>
 
-        let lastCoords = { lat: 24.2, lon: 90.48, name: 'Sreepur' };
-        let alertSlides = [];
-        let activeSlide = 0;
-        let rainDrops = [];
-        let isRaining = false;
+<main>
 
-        // ক্যানভাস সেটআপ
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
+ <div class="dashboard">
+  <div class="stat">
+   <div class="stat-label">মোট আইটেম</div>
+   <div class="stat-number" id="totalCount">0</div>
+  </div>
 
-        function animateRain() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            if (isRaining) {
-                ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-                ctx.lineWidth = 1.2;
-                ctx.beginPath();
-                for (let d of rainDrops) {
-                    ctx.moveTo(d.x, d.y);
-                    ctx.lineTo(d.x - 1.5, d.y + d.len);
-                    d.y += d.speed;
-                    d.x -= 0.7;
-                    if (d.y > canvas.height) {
-                        d.y = -20;
-                        d.x = Math.random() * canvas.width;
-                    }
-                }
-                ctx.stroke();
-            }
-            requestAnimationFrame(animateRain);
-        }
-        for (let i = 0; i < 80; i++) {
-            rainDrops.push({
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight,
-                len: Math.random() * 16 + 10,
-                speed: Math.random() * 9 + 7
-            });
-        }
-        animateRain();
+  <div class="stat">
+   <div class="stat-label">অ্যাপস</div>
+   <div class="stat-number" id="appCount">0</div>
+  </div>
 
-        // মেনু কন্ট্রোল
-        function toggleMenu(open) {
-            drawer.classList.toggle('open', open);
-            overlay.classList.toggle('open', open);
-        }
-        document.getElementById('open-menu').addEventListener('click', () => toggleMenu(true));
-        overlay.addEventListener('click', () => toggleMenu(false));
+  <div class="stat">
+   <div class="stat-label">ফাইল</div>
+   <div class="stat-number" id="fileCount">0</div>
+  </div>
+ </div>
 
-        // SVG আর্টওয়ার্ক (স্ক্রিনশটের মতো তাঁবু ও চাঁদসহ)
-        function getHeroSVG(code, isDay) {
-            if (!isDay) {
-                return `
-                <svg viewBox="0 0 180 150" width="165" height="145" fill="none">
-                    <!-- চাঁদ -->
-                    <path d="M108 18c-8 0-14 6-14 14s6 14 14 14c3 0 6-1 8-3-6 0-11-5-11-11s5-11 11-11c-2-2-5-3-8-3z" fill="#ffd54f"/>
-                    <!-- তাঁবুর ছায়া -->
-                    <ellipse cx="95" cy="108" rx="60" ry="12" fill="rgba(0,0,0,0.22)"/>
-                    <!-- তাঁবু -->
-                    <path d="M88 45 L142 98 L108 106 L88 45 Z" fill="#463768"/>
-                    <path d="M88 45 L42 95 L108 106 L88 45 Z" fill="#5b4880"/>
-                    <path d="M88 45 L62 98 L85 102 L88 45 Z" fill="#f2bc42"/>
-                    <path d="M88 45 L50 96 L62 98 L88 45 Z" fill="#2d2244"/>
-                    <!-- ক্যাম্পফায়ার গ্লো -->
-                    <circle cx="118" cy="128" r="18" fill="rgba(255,95,60,0.25)"/>
-                    <path d="M106 135 L112 127 M118 135 L118 124 M130 135 L124 127" stroke="#ff6b4a" stroke-width="3.5" stroke-linecap="round"/>
-                </svg>`;
-            }
-            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 99)) {
-                return `
-                <svg viewBox="0 0 180 150" width="165" height="145" fill="none">
-                    <path d="M48 82c-12 0-22-9-22-21s10-21 22-21c2 0 4 0 6 1 5-12 17-20 31-20 19 0 34 15 34 34v1c11 1 20 10 20 21s-10 21-22 21H48z" fill="#e6edf5"/>
-                    <path d="M62 100 L54 120 M90 100 L82 120 M118 100 L110 120" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
-                </svg>`;
-            }
-            if (code === 0) {
-                return `
-                <svg viewBox="0 0 180 150" width="165" height="145" fill="none">
-                    <circle cx="95" cy="70" r="34" fill="#ffd54f"/>
-                    <circle cx="95" cy="70" r="46" fill="rgba(255,213,79,0.22)"/>
-                </svg>`;
-            }
-            return `
-            <svg viewBox="0 0 180 150" width="165" height="145" fill="none">
-                <circle cx="112" cy="52" r="22" fill="#ffd54f"/>
-                <path d="M46 95c-12 0-22-9-22-21s10-21 22-21c2 0 4 0 6 1 5-12 17-20 31-20 19 0 34 15 34 34v1c11 1 20 10 20 21s-10 21-22 21H46z" fill="#f1f5f9"/>
-            </svg>`;
-        }
+ <div class="section-head">
+  <h2 id="sectionTitle">এক্সপ্লোর অ্যাপস</h2>
+  <span class="count" id="itemCount">লোড হচ্ছে...</span>
+ </div>
 
-        function mapWMO(code, isDay = 1) {
-            if (code === 0) return { text: 'Clear', icon: isDay ? '☀️' : '🌙', rain: false };
-            if (code === 1 || code === 2) return { text: 'Mostly Cloudy', icon: isDay ? '⛅' : '☁️', rain: false };
-            if (code === 3) return { text: 'Cloudy', icon: '☁️', rain: false };
-            if (code === 45 || code === 48) return { text: 'Foggy', icon: '🌫️', rain: false };
-            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { text: 'Rainy', icon: '🌧️', rain: true };
-            if (code >= 95) return { text: 'Thunderstorm', icon: '⛈️', rain: true };
-            return { text: 'Cloudy', icon: '☁️', rain: false };
-        }
+ <div class="grid" id="mainContainer">
+  <div class="skeleton"></div>
+  <div class="skeleton"></div>
+  <div class="skeleton"></div>
+  <div class="skeleton"></div>
+ </div>
 
-        function formatHour(iso) {
-            const d = new Date(iso);
-            let h = d.getHours();
-            const ampm = h >= 12 ? 'pm' : 'am';
-            h = h % 12 || 12;
-            return `${h} ${ampm}`;
-        }
+</main>
 
-        // প্রাইমারি API: Open-Meteo
-        async function fetchWeather(lat, lon, cityName) {
-            lastCoords = { lat, lon, name: cityName };
-            app.innerHTML = `<div class="loading">আবহাওয়া আপডেট হচ্ছে...</div>`;
-            try {
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise&timezone=auto&forecast_days=7`;
-                const res = await fetch(url);
-                if (!res.ok) throw new Error('Open-Meteo failed');
-                const data = await res.json();
-                renderOpenMeteo(data, cityName);
-                apiStatus.textContent = 'Source: Open-Meteo (Primary)';
-                drawerSource.textContent = 'API: Open-Meteo Active';
-            } catch (err) {
-                fetchBackup(cityName);
-            }
-        }
+<footer class="footer">
+ GX Tech Store • Powered by Technology
+</footer>
 
-        // ব্যাকআপ API: wttr.in
-        async function fetchBackup(cityName) {
-            try {
-                const res = await fetch(`https://wttr.in/${encodeURIComponent(cityName)}?format=j1`);
-                if (!res.ok) throw new Error('Backup failed');
-                const data = await res.json();
-                renderBackup(data, cityName);
-                apiStatus.textContent = 'Source: wttr.in (Backup Active)';
-                drawerSource.textContent = 'API: wttr.in Backup';
-            } catch (err) {
-                app.innerHTML = `<div class="loading">ইন্টারনেট সংযোগ বা API সমস্যা হয়েছে। রিফ্রেশ করুন।</div>`;
-                apiStatus.textContent = 'Offline';
-            }
-        }
+<div class="modal" id="detailsModal">
+ <div class="modal-box">
 
-        function renderOpenMeteo(data, cityName) {
-            const c = data.current;
-            const info = mapWMO(c.weather_code, c.is_day);
-            isRaining = info.rain;
+  <div class="modal-head">
+   <h3>Item Details</h3>
+   <button class="close-btn" id="closeModal">×</button>
+  </div>
 
-            // থিম সেট
-            if (!c.is_day) document.body.className = 'theme-night';
-            else if (info.rain) document.body.className = 'theme-rain';
-            else if (c.weather_code === 0) document.body.className = 'theme-sunny';
-            else document.body.className = 'theme-day';
+  <div class="modal-icon" id="modalIcon"></div>
+  <div class="modal-title" id="modalTitle"></div>
+  <div class="modal-desc" id="modalDescription"></div>
 
-            const todayMax = Math.round(data.daily.temperature_2m_max[0]);
-            const todayMin = Math.round(data.daily.temperature_2m_min[0]);
-            const feels = Math.round(c.apparent_temperature);
+  <div class="modal-actions">
+   <button class="secondary-btn" id="modalShare">শেয়ার</button>
+   <button class="primary-btn" id="modalDownload">ডাউনলোড</button>
+  </div>
 
-            // পরবর্তী ২৪ ঘণ্টার ডেটা
-            const nowIdx = data.hourly.time.findIndex(t => new Date(t) >= new Date()) || 0;
-            const sliceLen = 12;
-            const times = data.hourly.time.slice(nowIdx, nowIdx + sliceLen);
-            const temps = data.hourly.temperature_2m.slice(nowIdx, nowIdx + sliceLen);
-            const codes = data.hourly.weather_code.slice(nowIdx, nowIdx + sliceLen);
-            const probs = data.hourly.precipitation_probability.slice(nowIdx, nowIdx + sliceLen);
-            const daysFlag = data.hourly.is_day.slice(nowIdx, nowIdx + sliceLen);
+ </div>
+</div>
 
-            // SVG লাইন গ্রাফ পয়েন্ট
-            const colW = 58;
-            const svgW = temps.length * colW;
-            const maxT = Math.max(...temps);
-            const minT = Math.min(...temps);
-            const range = (maxT - minT) || 1;
-            const pts = temps.map((t, i) => {
-                const x = i * colW + colW / 2;
-                const y = 26 - ((t - minT) / range) * 18;
-                return `${x},${y}`;
-            });
-            const circles = temps.map((t, i) => {
-                const x = i * colW + colW / 2;
-                const y = 26 - ((t - minT) / range) * 18;
-                return `<circle cx="${x}" cy="${y}" r="3.2" fill="#fff"/>`;
-            }).join('');
+<div class="toast" id="toast"></div>
 
-            const hourlyHTML = times.map((t, i) => {
-                const hInfo = mapWMO(codes[i], daysFlag[i]);
-                return `
-                <div class="hour-col">
-                    <div class="h-time">${i === 0 ? 'Now' : formatHour(t)}</div>
-                    <div class="h-icon">${hInfo.icon}</div>
-                    <div class="h-temp">${Math.round(temps[i])}°</div>
-                </div>`;
-            }).join('');
+<script>
+"use strict";
 
-            const rainHTML = probs.map(p => `
-                <div class="hour-col">
-                    <div class="h-rain">💧 ${p ?? 0}%</div>
-                </div>`).join('');
+const API_URL =
+"https://api.github.com/repos/guui68/Downloading-apps/contents/data.json";
 
-            // স্লাইডার সতর্কতা কার্ড
-            alertSlides = [
-                { title: 'Take Caution Outdoors', desc: `Humidity is ${c.relative_humidity_2m}% · Wind ${c.wind_speed_10m} km/h` },
-                { title: 'Daily Temperature Range', desc: `High ${todayMax}°C · Low ${todayMin}°C today` },
-                { title: 'Precipitation Outlook', desc: `Current rainfall ${c.precipitation} mm · Max chance ${data.daily.precipitation_probability_max[0] || 0}%` }
-            ];
-            activeSlide = 0;
+const CACHE_KEY="gx_store_cache_v5";
+const UPDATE_INTERVAL=30000;
 
-            // সাপ্তাহিক তালিকা
-            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-            const dailyHTML = data.daily.time.map((t, i) => {
-                const dObj = new Date(t);
-                const label = i === 0 ? 'Today' : dayNames[dObj.getDay()];
-                const dInfo = mapWMO(data.daily.weather_code[i], 1);
-                const nInfo = mapWMO(data.daily.weather_code[i], 0);
-                return `
-                <div class="daily-row">
-                    <div class="daily-day ${i === 0 ? 'today' : ''}">${label}</div>
-                    <div class="daily-rain">💧 ${data.daily.precipitation_probability_max[i] ?? 0}%</div>
-                    <div class="daily-icons"><span>${dInfo.icon}</span><span>${nInfo.icon}</span></div>
-                    <div class="daily-temps">${Math.round(data.daily.temperature_2m_max[i])}°<span>${Math.round(data.daily.temperature_2m_min[i])}°</span></div>
-                </div>`;
-            }).join('');
+let items=[];
+let currentTab="app";
+let searchQuery="";
+let toastTimer;
+let loading=false;
+let lastDataHash="";
+let selectedItem=null;
 
-            app.innerHTML = `
-                <div class="hero">
-                    <div class="hero-left">
-                        <div class="temp-big">${Math.round(c.temperature_2m)}°</div>
-                        <div class="condition-text">${info.text}</div>
-                        <div class="location-row">${cityName} <span>📍</span></div>
-                        <div class="feels-row">${todayMax}° / ${todayMin}° Feels like ${feels}°</div>
-                    </div>
-                    <div class="hero-art">${getHeroSVG(c.weather_code, c.is_day)}</div>
-                </div>
+const container=document.getElementById("mainContainer");
+const statusText=document.getElementById("statusText");
+const statusDot=document.getElementById("statusDot");
 
-                <div class="card">
-                    <div class="card-header">${info.text}. Low ${todayMin}°C.</div>
-                    <div class="hourly-scroll">
-                        <div class="hourly-inner" style="width:${svgW}px;">
-                            <div class="hourly-row">${hourlyHTML}</div>
-                            <div class="graph-wrap">
-                                <svg width="${svgW}" height="36">
-                                    <polyline fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" points="${pts.join(' ')}"/>
-                                    ${circles}
-                                </svg>
-                            </div>
-                            <div class="hourly-row">${rainHTML}</div>
-                        </div>
-                    </div>
-                </div>
+function setStatus(text,type="online"){
+ statusText.textContent=text;
+ statusDot.className="dot";
 
-                <div class="card alert-card" id="alert-card">
-                    <div class="alert-title" id="alert-title">${alertSlides[0].title}</div>
-                    <div class="alert-desc" id="alert-desc">${alertSlides[0].desc}</div>
-                    <div class="dots" id="alert-dots">
-                        ${alertSlides.map((_, idx) => `<span class="dot ${idx === 0 ? 'active' : ''}"></span>`).join('')}
-                    </div>
-                </div>
+ if(type==="loading")statusDot.classList.add("loading");
+ if(type==="offline")statusDot.classList.add("offline");
+}
 
-                <div class="card">
-                    ${dailyHTML}
-                </div>
+function safeURL(value){
+ try{
+  const url=new URL(String(value||""));
+  return ["https:","http:"].includes(url.protocol)?url.href:"";
+ }catch{
+  return "";
+ }
+}
 
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <div class="metric-label">আর্দ্রতা (Humidity)</div>
-                        <div class="metric-val">${c.relative_humidity_2m}%</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-label">বাতাসের গতি (Wind)</div>
-                        <div class="metric-val">${c.wind_speed_10m} km/h</div>
-                    </div>
-                </div>
-            `;
+function decodeGitHub(content){
+ const binary=atob(content.replace(/\s/g,""));
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ return new TextDecoder("utf-8").decode(bytes);
+}
 
-            // স্লাইডার কার্ড ক্লিক/টাচ ইভেন্ট
-            const alertCard = document.getElementById('alert-card');
-            alertCard.addEventListener('click', () => {
-                activeSlide = (activeSlide + 1) % alertSlides.length;
-                document.getElementById('alert-title').textContent = alertSlides[activeSlide].title;
-                document.getElementById('alert-desc').textContent = alertSlides[activeSlide].desc;
-                document.querySelectorAll('#alert-dots .dot').forEach((d, idx) => {
-                    d.classList.toggle('active', idx === activeSlide);
-                });
-            });
-        }
+function processData(data){
+ if(!Array.isArray(data)){
+  throw new Error("JSON must contain an array");
+ }
 
-        function renderBackup(data, cityName) {
-            const c = data.current_condition[0];
-            app.innerHTML = `
-                <div class="hero">
-                    <div class="hero-left">
-                        <div class="temp-big">${c.temp_C}°</div>
-                        <div class="condition-text">${c.weatherDesc[0].value}</div>
-                        <div class="location-row">${cityName} <span>📍</span></div>
-                        <div class="feels-row">Feels like ${c.FeelsLikeC}°</div>
-                    </div>
-                    <div class="hero-art">${getHeroSVG(2, 0)}</div>
-                </div>
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <div class="metric-label">আর্দ্রতা (Humidity)</div>
-                        <div class="metric-val">${c.humidity}%</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-label">বাতাসের গতি (Wind)</div>
-                        <div class="metric-val">${c.windspeedKmph} km/h</div>
-                    </div>
-                </div>
-            `;
-        }
+ return data
+ .filter(item=>item&&typeof item==="object")
+ .map(item=>({
+  title:String(item.title||"Untitled").trim(),
+  cat:String(item.cat||"").toLowerCase().trim(),
+  description:String(item.description||item.desc||""),
+  icon:safeURL(item.icon||item.image||""),
+  color:/^#[0-9a-f]{3,8}$/i.test(item.color||"")
+   ?item.color:"#9585ed",
+  link:safeURL(item.link||"")
+ }))
+ .filter(item=>
+  item.title&&["app","file"].includes(item.cat)
+ );
+}
 
-        // শহরের নাম দিয়ে খোঁজা
-        async function quickCity(city) {
-            if (!city) return;
-            toggleMenu(false);
-            app.innerHTML = `<div class="loading">'${city}' খোঁজা হচ্ছে...</div>`;
-            try {
-                const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&format=json`);
-                const data = await res.json();
-                if (data.results && data.results.length > 0) {
-                    const p = data.results[0];
-                    fetchWeather(p.latitude, p.longitude, p.name);
-                } else {
-                    fetchBackup(city);
-                }
-            } catch {
-                fetchBackup(city);
-            }
-        }
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+}
 
-        // অটোমেটিক জিপিএস লোকেশন + রিভার্স জিওকোডিং
-        function getLocation() {
-            toggleMenu(false);
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    async (pos) => {
-                        const lat = pos.coords.latitude;
-                        const lon = pos.coords.longitude;
-                        let name = 'Current Location';
-                        try {
-                            const geo = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
-                            const gData = await geo.json();
-                            name = gData.locality || gData.city || gData.principalSubdivision || 'My Location';
-                        } catch {}
-                        fetchWeather(lat, lon, name);
-                    },
-                    () => quickCity('Sreepur')
-                );
-            } else {
-                quickCity('Sreepur');
-            }
-        }
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
 
-        document.getElementById('search-btn').addEventListener('click', () => {
-            quickCity(document.getElementById('city-input').value.trim());
-        });
-        document.getElementById('city-input').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') quickCity(e.target.value.trim());
-        });
-        document.getElementById('gps-btn').addEventListener('click', getLocation);
-        document.getElementById('refresh-btn').addEventListener('click', () => {
-            fetchWeather(lastCoords.lat, lastCoords.lon, lastCoords.name);
-        });
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{
+  toast.classList.remove("show");
+ },2500);
+}
 
-        // পেজ লোড হলে অটোমেটিক লোকেশন নেবে
-        getLocation();
-    </script>
-</body>
-</html>
+function updateStats(){
+ document.getElementById("totalCount").textContent=items.length;
+ document.getElementById("appCount").textContent=
+ items.filter(x=>x.cat==="app").length;
+ document.getElementById("fileCount").textContent=
+ items.filter(x=>x.cat==="file").length;
+}
+
+function render(){
+ const query=searchQuery.toLowerCase().trim();
+
+ const filtered=items
+ .map((item,index)=>({item,index}))
+ .filter(({item})=>
+  item.cat===currentTab&&
+  (
+   item.title.toLowerCase().includes(query)||
+   item.description.toLowerCase().includes(query)
+  )
+ );
+
+ document.getElementById("sectionTitle").textContent=
+ currentTab==="app"?"এক্সপ্লোর অ্যাপস":"এক্সপ্লোর ফাইল";
+
+ document.getElementById("itemCount").textContent=
+ filtered.length+" Items";
+
+ updateStats();
+
+ if(!filtered.length){
+  container.innerHTML=`
+  <div class="empty">
+   <div class="empty-icon">⌕</div>
+   <h3>কোনো আইটেম পাওয়া যায়নি</h3>
+   <p>অন্য নামে সার্চ করে দেখুন।</p>
+  </div>`;
+  return;
+ }
+
+ container.innerHTML=filtered.map(({item,index},position)=>{
+  const icon=item.icon
+   ?`<img src="${escapeHTML(item.icon)}" alt="" loading="lazy">`
+   :`<span>${escapeHTML(item.title.charAt(0).toUpperCase())}</span>`;
+
+  return `
+  <article class="card"
+   style="--icon1:${item.color};--icon2:#627fc0;animation-delay:${Math.min(position*20,200)}ms">
+
+   <div class="app-icon">${icon}</div>
+
+   <div class="app-title">${escapeHTML(item.title)}</div>
+
+   <div class="app-category">
+    ${item.cat==="app"?"APPLICATION":"FILE"}
+   </div>
+
+   <button class="install-btn"
+    data-action="download" data-index="${index}">
+    ↓ ${item.cat==="app"?"ইনস্টল":"ডাউনলোড"}
+   </button>
+
+   <div class="card-actions">
+    <button class="details-btn"
+     data-action="details" data-index="${index}">
+     বিস্তারিত
+    </button>
+
+    <button class="share-card-btn"
+     data-action="share" data-index="${index}">
+     ↗ Share
+    </button>
+   </div>
+
+  </article>`;
+ }).join("");
+}
+
+function loadCache(){
+ try{
+  const saved=localStorage.getItem(CACHE_KEY);
+  if(!saved)return false;
+
+  const parsed=processData(JSON.parse(saved));
+  if(!parsed.length)return false;
+
+  items=parsed;
+  lastDataHash=JSON.stringify(parsed);
+  render();
+  setStatus("Cached Data");
+  return true;
+ }catch(error){
+  console.warn("Cache error:",error);
+  return false;
+ }
+}
+
+async function fetchData(force=false){
+ if(loading)return;
+
+ if(!navigator.onLine){
+  setStatus("Offline","offline");
+  return;
+ }
+
+ loading=true;
+ setStatus("Updating","loading");
+
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+
+ try{
+  const response=await fetch(API_URL,{
+   cache:"no-store",
+   signal:controller.signal,
+   headers:{
+    "Accept":"application/vnd.github+json"
+   }
+  });
+
+  if(!response.ok){
+   throw new Error("GitHub API Error: "+response.status);
+  }
+
+  const data=await response.json();
+
+  if(!data.content){
+   throw new Error("JSON content missing");
+  }
+
+  const decoded=decodeGitHub(data.content);
+  const parsed=processData(JSON.parse(decoded));
+
+  if(!parsed.length){
+   throw new Error("No valid JSON items found");
+  }
+
+  const newHash=JSON.stringify(parsed);
+  const changed=newHash!==lastDataHash;
+
+  if(changed){
+   items=parsed;
+   lastDataHash=newHash;
+
+   try{
+    localStorage.setItem(CACHE_KEY,JSON.stringify(parsed));
+   }catch(error){
+    console.warn("Cache unavailable:",error);
+   }
+
+   render();
+
+   if(!force)showToast("নতুন তথ্য আপডেট হয়েছে");
+  }
+
+  setStatus("Live Connected");
+
+ }catch(error){
+  console.error("Loading error:",error);
+
+  if(items.length){
+   setStatus("Cached Mode");
+  }else{
+   setStatus("Offline","offline");
+
+   container.innerHTML=`
+   <div class="empty">
+    <div class="empty-icon">⚠</div>
+    <h3>তথ্য লোড করা যায়নি</h3>
+    <p>ইন্টারনেট অথবা GitHub JSON ফাইল পরীক্ষা করুন।</p>
+    <button class="install-btn" id="retryBtn">
+     আবার চেষ্টা করুন
+    </button>
+   </div>`;
+  }
+
+ }finally{
+  clearTimeout(timeout);
+  loading=false;
+ }
+}
+
+/* Download */
+
+function downloadItem(item){
+ if(!item||!item.link){
+  showToast("ডাউনলোড লিংক পাওয়া যায়নি!");
+  return;
+ }
+
+ window.open(item.link,"_blank","noopener,noreferrer");
+}
+
+/* Individual App Share */
+
+async function shareItem(item){
+ if(!item||!item.link){
+  showToast("শেয়ার লিংক পাওয়া যায়নি!");
+  return;
+ }
+
+ const data={
+  title:item.title,
+  text:item.title+"\n"+
+       (item.description||"")+
+       "\nDownload: "+item.link,
+  url:item.link
+ };
+
+ try{
+  if(navigator.share){
+   await navigator.share(data);
+  }else if(navigator.clipboard){
+   await navigator.clipboard.writeText(data.text);
+   showToast("অ্যাপের লিংক কপি হয়েছে!");
+  }else{
+   showToast("এই ব্রাউজারে শেয়ার সুবিধা নেই");
+  }
+ }catch(error){
+  if(error.name!=="AbortError"){
+   console.error(error);
+   showToast("শেয়ার করা যায়নি");
+  }
+ }
+}
+
+/* Details */
+
+function openDetails(item){
+ selectedItem=item;
+
+ document.getElementById("modalTitle").textContent=item.title;
+
+ document.getElementById("modalDescription").textContent=
+ item.description||"এই আইটেমের কোনো অতিরিক্ত বিবরণ নেই।";
+
+ const icon=document.getElementById("modalIcon");
+
+ icon.innerHTML=item.icon
+  ?`<img src="${escapeHTML(item.icon)}" alt="">`
+  :escapeHTML(item.title.charAt(0).toUpperCase());
+
+ document.getElementById("modalDownload").textContent=
+ item.cat==="app"?"ইনস্টল করুন":"ডাউনলোড করুন";
+
+ document.getElementById("detailsModal").classList.add("show");
+}
+
+function closeDetails(){
+ document.getElementById("detailsModal").classList.remove("show");
+ selectedItem=null;
+}
+
+document.getElementById("closeModal").addEventListener("click",closeDetails);
+
+document.getElementById("detailsModal").addEventListener("click",event=>{
+ if(event.target.id==="detailsModal")closeDetails();
+});
+
+document.getElementById("modalDownload").addEventListener("click",()=>{
+ if(selectedItem)downloadItem(selectedItem);
+});
+
+document.getElementById("modalShare").addEventListener("click",()=>{
+ if(selectedItem)shareItem(selectedItem);
+});
+
+/* Search */
+
+const searchInput=document.getElementById("searchInput");
+
+searchInput.addEventListener("input",()=>{
+ searchQuery=searchInput.value;
+ render();
+});
+
+document.getElementById("clearSearch").addEventListener("click",()=>{
+ searchInput.value="";
+ searchQuery="";
+ render();
+});
+
+/* Tabs */
+
+document.querySelectorAll(".tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentTab=button.dataset.tab;
+
+  document.querySelectorAll(".tab").forEach(tab=>{
+   tab.classList.toggle("active",tab===button);
+  });
+
+  render();
+ });
+});
+
+/* Card Actions */
+
+container.addEventListener("click",event=>{
+ const retry=event.target.closest("#retryBtn");
+
+ if(retry){
+  fetchData(true);
+  return;
+ }
+
+ const button=event.target.closest("[data-action]");
+ if(!button)return;
