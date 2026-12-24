@@ -1,884 +1,1020 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f3f4fb">
-<title>GX Tech Store</title>
+<meta name="theme-color" content="#242633">
+<title>GX Technology | Smart Launcher</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
-
-:root{
- --bg:#f3f4fb;
- --surface:#ffffff;
- --primary:#8971d8;
- --secondary:#6687d9;
- --text:#292b42;
- --muted:#777b96;
- --border:rgba(75,75,120,.12);
+:root {
+    --bg-base: #20222d;
+    --card-top: rgba(61, 63, 83, .88);
+    --card-bottom: rgba(35, 38, 53, .97);
+    --border-subtle: rgba(226, 232, 255, .20);
+    --accent-violet: #a78bfa;
+    --accent-indigo: #818cf8;
+    --accent-cyan: #67e8f9;
+    --accent-emerald: #6ee7b7;
+    --accent-rose: #fda4af;
+    --text-main: #f8fafc;
+    --text-muted: #c0c5d4;
 }
 
-*{box-sizing:border-box}
-
-body{
- margin:0;
- min-height:100vh;
- overflow-x:hidden;
- background:
- radial-gradient(circle at 5% 0%,#e8ddff 0%,transparent 32%),
- radial-gradient(circle at 95% 80%,#d9f0fa 0%,transparent 35%),
- linear-gradient(135deg,#f7f7fc,#edf0fa);
- color:var(--text);
- font-family:'Hind Siliguri',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Hind Siliguri', sans-serif;
 }
 
-button,input{font:inherit}
-
-.header{
- position:sticky;
- top:0;
- z-index:100;
- background:rgba(255,255,255,.95);
- backdrop-filter:blur(12px);
- border-bottom:1px solid var(--border);
- padding:13px 15px;
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    background:
+        radial-gradient(ellipse at 15% 10%, #44445e 0%, transparent 45%),
+        radial-gradient(ellipse at 90% 90%, #354b5c 0%, transparent 42%),
+        linear-gradient(145deg, #292b39, #171923);
+    color: var(--text-main);
+    overflow-x: hidden;
+    position: relative;
 }
 
-.header-inner{max-width:1150px;margin:auto}
-
-.topbar{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:13px;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(203, 213, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(203, 213, 255, .035) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
 }
 
-.brand{display:flex;align-items:center;gap:10px}
-
-.brand-logo{
- width:42px;height:42px;
- border-radius:13px;
- display:grid;
- place-items:center;
- font-size:20px;
- font-weight:800;
- color:white;
- background:linear-gradient(135deg,#9a83e9,#729be5,#70c9d7);
- box-shadow:0 3px 12px #8176c833;
+.glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(115px);
+    opacity: .27;
+    pointer-events: none;
+    animation: floatGlow 11s ease-in-out infinite alternate;
 }
 
-.brand-name{font-size:20px;font-weight:800}
-
-.brand-name span{
- background:linear-gradient(90deg,#8c70d9,#4c9fbd);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+.orb-1 {
+    width: 390px;
+    height: 390px;
+    top: -130px;
+    left: -110px;
+    background: #a78bfa;
 }
 
-.status{
- display:flex;
- align-items:center;
- gap:7px;
- color:var(--muted);
- font-size:11px;
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    bottom: -120px;
+    right: -100px;
+    background: #67e8f9;
+    animation-delay: -5s;
 }
 
-.dot{
- width:8px;height:8px;
- background:#45bb91;
- border-radius:50%;
-}
-.dot.loading{background:#e5a94f}
-.dot.offline{background:#e56b80}
-
-.search-box{
- display:flex;
- align-items:center;
- gap:12px;
- padding:0 15px;
- height:47px;
- border-radius:14px;
- background:#f5f5fb;
- border:1px solid var(--border);
- transition:.2s;
+@keyframes floatGlow {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(32px, 26px) scale(1.08); }
 }
 
-.search-box:focus-within{
- border-color:#a18be0;
- box-shadow:0 0 0 3px #a18be015;
+.neon-wrapper {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    z-index: 2;
 }
 
-.search-box input{
- flex:1;
- width:100%;
- color:var(--text);
- border:0;
- outline:0;
- background:transparent;
- font-size:14px;
+.card {
+    width: 100%;
+    padding: 36px 26px 28px;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(155deg, var(--card-top), var(--card-bottom));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 28px;
+    border: 1px solid var(--border-subtle);
+    box-shadow:
+        0 28px 70px rgba(0,0,0,.42),
+        inset 0 1px 0 rgba(255,255,255,.16);
+    overflow: visible;
+    animation: cardIn .7s cubic-bezier(.2,.8,.2,1) both;
 }
 
-.search-box input::placeholder{color:#999bb0}
-.search-icon{font-size:22px;color:#927bd9}
-
-/* Navigation buttons */
-.tabs{
- display:flex;
- gap:8px;
- overflow-x:auto;
- padding-top:12px;
- padding-bottom:2px;
- scrollbar-width:none;
-}
-.tabs::-webkit-scrollbar{display:none}
-
-.tab{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:5px;
- border:1px solid var(--border);
- background:#f6f5fb;
- color:#777b96;
- padding:8px 17px;
- border-radius:11px;
- cursor:pointer;
- transition:background .2s,color .2s;
- white-space:nowrap;
- font-size:13px;
- font-weight:600;
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(22px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.tab.active{
- color:white;
- background:linear-gradient(110deg,#9580db,#7299df);
- border-color:transparent;
- box-shadow:0 3px 10px #8971d822;
+.card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 16%;
+    width: 68%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-violet), var(--accent-cyan), transparent);
+    box-shadow: 0 0 18px rgba(103,232,249,.55);
 }
 
-.hero{
- max-width:1150px;
- margin:19px auto 12px;
- padding:21px 19px;
- border:1px solid #ffffff;
- border-radius:20px;
- background:linear-gradient(115deg,#e9e2fa,#e2eafa 60%,#e1f2f5);
- position:relative;
- overflow:hidden;
- box-shadow:0 4px 16px #6574a00b;
+.top-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px;
 }
 
-.hero:after{
- content:"✦";
- position:absolute;
- right:20px;
- top:0;
- font-size:75px;
- color:#7772a012;
- pointer-events:none;
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(16,185,129,.13);
+    border: 1px solid rgba(110,231,183,.32);
+    color: #a7f3d0;
 }
 
-.hero h1{
- font-size:24px;
- margin:0 0 4px;
- font-weight:800;
- color:#34344d;
-}
-.hero h1 span{color:#8a73d5}
-.hero p{margin:0;color:#777b96;font-size:12px}
-
-main{
- max-width:1150px;
- margin:auto;
- padding:13px 15px 45px;
+.status-badge.syncing {
+    background: rgba(6,182,212,.13);
+    border-color: rgba(103,232,249,.35);
+    color: #a5f3fc;
 }
 
-/* Statistics */
-.stats-dashboard{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:9px;
- margin:12px 0 21px;
+.status-badge.error {
+    background: rgba(251,113,133,.13);
+    border-color: rgba(253,164,175,.35);
+    color: #fecdd3;
 }
 
-.stat-card{
- min-width:0;
- display:flex;
- align-items:center;
- gap:9px;
- padding:10px;
- border-radius:14px;
- border:1px solid #ffffff;
- cursor:pointer;
- text-align:left;
- color:#383950;
- transition:transform .2s;
- box-shadow:0 3px 12px #525a8010;
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
 }
 
-.stat-card:active{transform:scale(.97)}
-.apps-stat{background:linear-gradient(120deg,#eee8fc,#e9e9fa)}
-.files-stat{background:linear-gradient(120deg,#e2f2f5,#e8f0fa)}
-.total-stat{background:linear-gradient(120deg,#f6e9f2,#eee9fa)}
-
-.stat-icon{
- width:32px;height:32px;
- flex-shrink:0;
- display:grid;
- place-items:center;
- border-radius:10px;
- background:#ffffffa8;
- font-size:16px;
- color:#8571c9;
+.status-badge.syncing .status-dot {
+    animation: pulse 1s infinite;
 }
 
-.stat-info{
- min-width:0;
- display:flex;
- flex-direction:column;
+@keyframes pulse {
+    50% { opacity: .35; transform: scale(.75); }
 }
 
-.stat-number{
- font-size:21px;
- font-weight:800;
- line-height:1.2;
+.brand {
+    font-size: 31px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+    margin-bottom: 7px;
+    background: linear-gradient(120deg, #fff 10%, #dbeafe 42%, #ddd6fe 76%, #a5f3fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
 }
 
-.stat-label{
- font-size:10px;
- color:#777b96;
- white-space:nowrap;
+.subtitle {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    margin-bottom: 22px;
+    text-transform: uppercase;
 }
 
-.stat-arrow{
- margin-left:auto;
- font-size:12px;
- color:#9994b5;
+.source-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 13px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    background: rgba(15,23,42,.35);
+    border: 1px solid rgba(226,232,255,.14);
+    font-size: 11px;
+    color: #d8deeb;
 }
 
-/* Content */
-.section-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:15px;
+.source-meta strong {
+    color: var(--accent-cyan);
+    font-weight: 700;
 }
 
-.section-head h2{margin:0;font-size:18px;color:#34364e}
-
-.count{
- color:#7968b8;
- font-size:11px;
- background:#f0edfa;
- border:1px solid #e6e0f5;
- padding:5px 11px;
- border-radius:20px;
+.refresh-btn {
+    border: 1px solid rgba(103,232,249,.28);
+    background: rgba(103,232,249,.10);
+    color: #a5f3fc;
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: .25s ease;
 }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
- gap:13px;
+.refresh-btn:hover {
+    background: rgba(103,232,249,.22);
+    transform: rotate(35deg);
 }
 
-.card{
- position:relative;
- padding:15px 12px;
- border:1px solid #e9e9f3;
- border-radius:17px;
- background:linear-gradient(145deg,#fff,#f8f8fd);
- text-align:center;
- overflow:hidden;
- animation:appear .25s ease both;
- transition:transform .2s,border-color .2s;
- box-shadow:0 4px 14px #525a800c;
+.refresh-btn:active {
+    transform: scale(.88);
 }
 
-.card:before{
- content:"";
- position:absolute;
- width:90px;height:90px;
- background:var(--glow,#a98aff);
- filter:blur(60px);
- opacity:.10;
- top:-45px;
- left:30%;
- pointer-events:none;
+.refresh-btn.loading svg {
+    animation: spin .8s linear infinite;
 }
 
-.card:hover{
- transform:translateY(-2px);
- border-color:#c8b9ed;
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 
-@keyframes appear{
- from{opacity:0;transform:translateY(5px)}
- to{opacity:1;transform:translateY(0)}
+.custom-select {
+    position: relative;
+    width: 100%;
+    margin-bottom: 18px;
+    text-align: left;
 }
 
-.app-icon{
- width:65px;height:65px;
- border-radius:18px;
- margin:0 auto 11px;
- display:grid;
- place-items:center;
- color:white;
- font-size:26px;
- font-weight:800;
- overflow:hidden;
- background:linear-gradient(135deg,var(--icon1,#b28cff),var(--icon2,#62dcff));
- box-shadow:0 3px 9px #7772a022;
- border:1px solid #ffffffa0;
- transition:.2s;
+.select-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 0 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
 }
 
-.card:hover .app-icon{transform:scale(1.025)}
-.app-icon img{width:100%;height:100%;object-fit:cover}
-
-.app-title{
- font-size:14px;
- font-weight:600;
- min-height:42px;
- display:flex;
- justify-content:center;
- align-items:center;
- line-height:1.5;
- overflow-wrap:anywhere;
- color:#34364e;
+.verify-pill {
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(167,139,250,.16);
+    color: #e9d5ff;
+    border: 1px solid rgba(167,139,250,.3);
 }
 
-.app-category{
- font-size:10px;
- color:#9295aa;
- margin:5px 0 12px;
+.select-trigger {
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,.075);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 16px;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    transition: .25s ease;
 }
 
-.install-btn{
- width:100%;
- border:0;
- border-radius:10px;
- padding:9px;
- cursor:pointer;
- color:white;
- font-weight:700;
- font-size:12px;
- background:linear-gradient(110deg,#9580db,#7299df);
- transition:.2s;
+.select-trigger:hover {
+    background: rgba(167,139,250,.14);
+    border-color: rgba(167,139,250,.55);
 }
 
-.install-btn:hover{filter:brightness(1.05)}
-.install-btn:active{transform:scale(.97)}
-
-.empty{
- grid-column:1/-1;
- text-align:center;
- padding:45px 15px;
- color:#8589a2;
+.custom-select.open .select-trigger {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(103,232,249,.13);
 }
 
-.empty-icon{font-size:40px;margin-bottom:10px}
-
-.skeleton{
- height:180px;
- border-radius:17px;
- background:linear-gradient(100deg,#ececf5 25%,#f8f8fc 45%,#ececf5 65%);
- background-size:200% 100%;
- animation:shimmer 2s infinite;
+#selectedText {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-@keyframes shimmer{
- to{background-position:-200% 0}
+.arrow-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--accent-cyan);
+    flex-shrink: 0;
+    transition: transform .28s ease;
 }
 
-.footer{
- text-align:center;
- padding:23px;
- color:#9295aa;
- font-size:11px;
- border-top:1px solid var(--border);
+.custom-select.open .arrow-icon {
+    transform: rotate(180deg);
 }
 
-.toast{
- position:fixed;
- bottom:25px;
- left:50%;
- transform:translate(-50%,20px);
- opacity:0;
- pointer-events:none;
- background:#fff;
- color:#42445b;
- border:1px solid #e5e2ef;
- padding:11px 18px;
- border-radius:12px;
- z-index:999;
- transition:.2s;
- box-shadow:0 5px 20px #525a8018;
- white-space:nowrap;
- font-size:13px;
+.options-list {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    background: rgba(35,38,56,.98);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(167,139,250,.35);
+    border-radius: 16px;
+    overflow-y: auto;
+    max-height: 245px;
+    display: none;
+    z-index: 999;
+    padding: 6px;
+    box-shadow: 0 22px 50px rgba(0,0,0,.48);
+    animation: dropdownIn .2s ease;
 }
 
-.toast.show{
- opacity:1;
- transform:translate(-50%,0);
+@keyframes dropdownIn {
+    from { opacity: 0; transform: translateY(-7px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-@media(max-width:480px){
- .grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
- }
- .card{padding:13px 9px}
- .hero h1{font-size:22px}
- .brand-name{font-size:18px}
- .stats-dashboard{gap:7px}
- .stat-card{padding:8px 6px;gap:6px}
- .stat-icon{width:28px;height:28px;font-size:14px}
- .stat-number{font-size:19px}
- .stat-label{font-size:9px}
- .stat-arrow{display:none}
- .tab{padding:8px 14px;font-size:12px}
+.option-item {
+    padding: 13px 15px;
+    color: #e2e8f0;
+    cursor: pointer;
+    border-radius: 11px;
+    transition: .18s ease;
+    font-size: 14.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
 }
 
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  animation:none!important;
-  transition:none!important;
- }
+.option-item:hover {
+    background: linear-gradient(95deg, rgba(167,139,250,.25), rgba(103,232,249,.16));
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.option-item.active {
+    background: rgba(103,232,249,.14);
+    color: #a5f3fc;
+    border: 1px solid rgba(103,232,249,.3);
+}
+
+.inline-alert {
+    display: none;
+    margin-bottom: 16px;
+    padding: 11px 14px;
+    border-radius: 13px;
+    background: rgba(251,113,133,.13);
+    border: 1px solid rgba(251,113,133,.34);
+    color: #fecdd3;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.btn-launch {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 16px;
+    background: linear-gradient(105deg, #8b72e8, #6669d9, #398bbd, #27a8bb);
+    background-size: 200% 200%;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: .3s ease;
+    box-shadow: 0 12px 30px rgba(79,70,229,.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-launch:hover {
+    background-position: 100% 50%;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(103,232,249,.25);
+}
+
+.btn-launch:active {
+    transform: scale(.97);
+}
+
+.btn-launch:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-launch svg {
+    transition: transform .25s ease;
+}
+
+.btn-launch:hover svg {
+    transform: translateX(5px);
+}
+
+.cache-info {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    align-items: center;
+    margin-top: 14px;
+    font-size: 10px;
+    color: #cbd5e1;
+}
+
+.cache-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6ee7b7;
+    box-shadow: 0 0 8px #6ee7b7;
+}
+
+.footer {
+    margin-top: 22px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #a5adbf;
+    text-transform: uppercase;
+}
+
+.show {
+    display: block !important;
+}
+
+@media (max-width: 420px) {
+    .card {
+        padding: 32px 18px 24px;
+        border-radius: 24px;
+    }
+    .brand { font-size: 26px; }
+    .source-meta { flex-wrap: wrap; }
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
- <div class="header-inner">
+<div class="glow-orb orb-1"></div>
+<div class="glow-orb orb-2"></div>
 
-  <div class="topbar">
-   <div class="brand">
-    <div class="brand-logo">GX</div>
-    <div class="brand-name">GX <span>Tech Store</span></div>
-   </div>
+<div class="neon-wrapper">
+<div class="card">
 
-   <div class="status">
-    <span class="dot" id="statusDot"></span>
-    <span id="statusText">Connecting...</span>
-   </div>
-  </div>
-
-  <div class="search-box">
-   <span class="search-icon">⌕</span>
-   <input id="searchInput" type="search"
-    placeholder="অ্যাপ বা ফাইল খুঁজুন..."
-    autocomplete="off">
-  </div>
-
-  <!-- Home, Apps and Files together -->
-  <div class="tabs">
-   <button class="tab active" data-tab="all">⌂ হোম</button>
-   <button class="tab" data-tab="app">✦ অ্যাপস</button>
-   <button class="tab" data-tab="file">▣ ফাইল</button>
-  </div>
-
- </div>
-</header>
-
-<section class="hero">
- <h1>Explore <span>Technology.</span></h1>
- <p>আপনার প্রয়োজনীয় অ্যাপস ও ফাইল এক জায়গায়।</p>
-</section>
-
-<main>
-
- <div class="stats-dashboard">
-
-  <button class="stat-card apps-stat" data-stat="app">
-   <span class="stat-icon">✦</span>
-   <span class="stat-info">
-    <span class="stat-number" id="totalApps">0</span>
-    <span class="stat-label">মোট অ্যাপস</span>
-   </span>
-   <span class="stat-arrow">›</span>
-  </button>
-
-  <button class="stat-card files-stat" data-stat="file">
-   <span class="stat-icon">▣</span>
-   <span class="stat-info">
-    <span class="stat-number" id="totalFiles">0</span>
-    <span class="stat-label">মোট ফাইল</span>
-   </span>
-   <span class="stat-arrow">›</span>
-  </button>
-
-  <button class="stat-card total-stat" data-stat="all">
-   <span class="stat-icon">◈</span>
-   <span class="stat-info">
-    <span class="stat-number" id="totalItems">0</span>
-    <span class="stat-label">সর্বমোট আইটেম</span>
-   </span>
-   <span class="stat-arrow">›</span>
-  </button>
-
- </div>
-
- <div class="section-head">
-  <h2 id="sectionTitle">সব আইটেম</h2>
-  <span class="count" id="itemCount">লোড হচ্ছে...</span>
- </div>
-
- <div class="grid" id="mainContainer">
-  <div class="skeleton"></div>
-  <div class="skeleton"></div>
-  <div class="skeleton"></div>
-  <div class="skeleton"></div>
- </div>
-
-</main>
-
-<footer class="footer">
- GX Tech Store • Powered by Technology
-</footer>
-
-<div class="toast" id="toast"></div>
-
-<script>
-"use strict";
-
-const API_URL =
-"https://api.github.com/repos/guui68/Downloading-apps/contents/data.json";
-
-const CACHE_KEY="gx_store_cache_v5";
-const UPDATE_INTERVAL=30000;
-
-let items=[];
-let currentTab="all";
-let searchQuery="";
-let toastTimer;
-let loading=false;
-let lastDataHash="";
-
-const container=document.getElementById("mainContainer");
-const statusText=document.getElementById("statusText");
-const statusDot=document.getElementById("statusDot");
-
-function setStatus(text,type="online"){
- statusText.textContent=text;
- statusDot.className="dot";
-
- if(type==="loading")statusDot.classList.add("loading");
- if(type==="offline")statusDot.classList.add("offline");
-}
-
-function safeURL(value){
- try{
-  const url=new URL(String(value||""));
-  return ["https:","http:"].includes(url.protocol)?url.href:"";
- }catch{return ""}
-}
-
-function decodeGitHub(content){
- const binary=atob(content.replace(/\s/g,""));
- const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
- return new TextDecoder("utf-8").decode(bytes);
-}
-
-function processData(data){
- if(!Array.isArray(data)){
-  throw new Error("JSON must contain an array");
- }
-
- return data
- .filter(item=>item&&typeof item==="object")
- .map(item=>({
-  title:String(item.title||"Untitled").trim(),
-  cat:String(item.cat||"").toLowerCase().trim(),
-  description:String(item.description||item.desc||""),
-  icon:safeURL(item.icon||item.image||""),
-  color:/^#[0-9a-f]{3,8}$/i.test(item.color||"")
-   ?item.color:"#ae8aff",
-  link:safeURL(item.link||"")
- }))
- .filter(item=>item.title&&["app","file"].includes(item.cat));
-}
-
-function showToast(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.classList.add("show");
-
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>{
-  toast.classList.remove("show");
- },2500);
-}
-
-function updateStatistics(){
- const apps=items.filter(item=>item.cat==="app").length;
- const files=items.filter(item=>item.cat==="file").length;
-
- document.getElementById("totalApps").textContent=apps;
- document.getElementById("totalFiles").textContent=files;
- document.getElementById("totalItems").textContent=items.length;
-}
-
-function render(){
- updateStatistics();
-
- const query=searchQuery.toLowerCase().trim();
-
- const filtered=items
- .map((item,index)=>({item,index}))
- .filter(({item})=>
-  (currentTab==="all"||item.cat===currentTab)&&
-  (
-   item.title.toLowerCase().includes(query)||
-   item.description.toLowerCase().includes(query)
-  )
- );
-
- document.getElementById("sectionTitle").textContent=
-  currentTab==="all"?"সব আইটেম":
-  currentTab==="app"?"এক্সপ্লোর অ্যাপস":
-  "এক্সপ্লোর ফাইল";
-
- document.getElementById("itemCount").textContent=
-  filtered.length+" Items";
-
- if(!filtered.length){
-  container.innerHTML=`
-   <div class="empty">
-    <div class="empty-icon">⌕</div>
-    <h3>কোনো আইটেম পাওয়া যায়নি</h3>
-    <p>অন্য নামে সার্চ করে দেখুন।</p>
-   </div>`;
-  return;
- }
-
- container.innerHTML=filtered.map(({item,index},position)=>{
-  const icon=item.icon
-   ?`<img src="${escapeHTML(item.icon)}" alt="" loading="lazy">`
-   :`<span>${escapeHTML(item.title.charAt(0).toUpperCase())}</span>`;
-
-  return `
-   <article class="card"
-    style="--glow:${item.color};animation-delay:${Math.min(position*25,250)}ms">
-
-    <div class="app-icon"
-     style="--icon1:${item.color};--icon2:#728cff">
-     ${icon}
+    <div class="top-bar">
+        <div class="status-badge syncing" id="statusBadge">
+            <span class="status-dot"></span>
+            <span id="statusText">GitHub API যাচাই হচ্ছে...</span>
+        </div>
     </div>
 
-    <div class="app-title">${escapeHTML(item.title)}</div>
+    <div class="brand">GX TECHNOLOGY</div>
+    <div class="subtitle">SMART • FAST • POWERFUL</div>
 
-    <div class="app-category">
-     ${item.cat==="app"?"APPLICATION":"FILE"}
+    <div class="source-meta">
+        <span>Source: <strong>GX-Sammim-technology</strong></span>
+        <span>Checked: <strong id="lastChecked">--</strong></span>
+        <button class="refresh-btn" id="refreshBtn" onclick="manualRefresh()" title="Refresh now" aria-label="Refresh">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 7v5h-5"></path>
+                <path d="M4 17v-5h5"></path>
+                <path d="M5.6 9a7 7 0 0 1 11.6-2L20 12"></path>
+                <path d="M18.4 15a7 7 0 0 1-11.6 2L4 12"></path>
+            </svg>
+        </button>
     </div>
 
-    <button class="install-btn" data-index="${index}">
-     ${item.cat==="app"?"↓ ইনস্টল":"↓ ডাউনলোড"}
+    <div class="custom-select" id="customSelect">
+        <div class="select-header">
+            <span>পছন্দের অপশন বেছে নিন</span>
+            <span class="verify-pill">Live Verify</span>
+        </div>
+
+        <div class="select-trigger" onclick="toggleDropdown()">
+            <span id="selectedText">টাইটেল সিলেক্ট করুন</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+
+        <div class="options-list" id="optionsList">
+            <div class="option-item">লোড হচ্ছে...</div>
+        </div>
+    </div>
+
+    <div class="inline-alert" id="alertBox"></div>
+
+    <button class="btn-launch" id="launchBtn" onclick="launchNow()">
+        <span>Launch Now</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
     </button>
 
-   </article>`;
- }).join("");
+    <div class="cache-info">
+        <span class="cache-dot"></span>
+        <span id="cacheText">Secure local cache ready</span>
+    </div>
+
+    <div class="footer">GitHub API • Smart Auto Sync</div>
+
+</div>
+</div>
+
+<script>
+/* =========================================
+   GX TECHNOLOGY - GITHUB API + SMART CACHE
+========================================= */
+
+const API_URL =
+    'https://api.github.com/repos/samim44v-hue/GX-Sammim-technology/contents/links.json?ref=main';
+
+const CACHE_KEY = 'gx_technology_links_cache_v2';
+const CACHE_VERSION = 2;
+
+/*
+  GitHub unauthenticated API rate limit:
+  সাধারণত প্রতি ঘণ্টায় ৬০টি request।
+  তাই ২ মিনিট পরপর sync করা হচ্ছে।
+*/
+const CHECK_INTERVAL_MS = 120000;
+const REQUEST_TIMEOUT_MS = 12000;
+
+let items = [];
+let selectedTitle = '';
+let currentUrl = '';
+let isChecking = false;
+let lastSuccessfulFetch = 0;
+let lastDataHash = '';
+let hasLoadedData = false;
+
+
+/* ---------- BASIC HELPERS ---------- */
+
+function formatTime(ts) {
+    return new Date(ts).toLocaleTimeString('bn-BD', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- }[char]));
+function setStatus(mode, message) {
+    const badge = document.getElementById('statusBadge');
+    document.getElementById('statusText').textContent = message;
+    badge.className = 'status-badge ' + mode;
 }
 
-function loadCache(){
- try{
-  const saved=localStorage.getItem(CACHE_KEY);
-  if(!saved)return false;
-
-  const parsed=processData(JSON.parse(saved));
-  if(!parsed.length)return false;
-
-  items=parsed;
-  lastDataHash=JSON.stringify(parsed);
-  render();
-  setStatus("Cached Data");
-  return true;
-
- }catch(error){
-  console.warn("Cache error:",error);
-  return false;
- }
+function showAlert(message) {
+    const box = document.getElementById('alertBox');
+    box.textContent = message;
+    box.style.display = 'block';
 }
 
-async function fetchData(){
- if(loading||!navigator.onLine)return;
-
- loading=true;
- setStatus("Updating...","loading");
-
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),15000);
-
- try{
-  const response=await fetch(API_URL,{
-   cache:"no-store",
-   signal:controller.signal,
-   headers:{"Accept":"application/vnd.github+json"}
-  });
-
-  if(!response.ok){
-   throw new Error("GitHub API Error: "+response.status);
-  }
-
-  const data=await response.json();
-
-  if(!data.content){
-   throw new Error("JSON content missing");
-  }
-
-  const decoded=decodeGitHub(data.content);
-  const parsed=processData(JSON.parse(decoded));
-
-  if(!parsed.length){
-   throw new Error("No valid JSON items found");
-  }
-
-  const newHash=JSON.stringify(parsed);
-
-  if(newHash!==lastDataHash){
-   const hadOldData=items.length>0;
-
-   items=parsed;
-   lastDataHash=newHash;
-
-   try{
-    localStorage.setItem(CACHE_KEY,JSON.stringify(parsed));
-   }catch(error){
-    console.warn("Cache unavailable:",error);
-   }
-
-   render();
-
-   if(hadOldData){
-    showToast("নতুন তথ্য আপডেট হয়েছে");
-   }
-  }
-
-  setStatus("Live Connected");
-
- }catch(error){
-  console.error("JSON loading error:",error);
-
-  if(items.length){
-   setStatus("Cached Mode");
-  }else{
-   setStatus("Offline","offline");
-
-   container.innerHTML=`
-    <div class="empty">
-     <div class="empty-icon">⚠️</div>
-     <h3>তথ্য লোড করা যায়নি</h3>
-     <p>ইন্টারনেট অথবা GitHub JSON ফাইল পরীক্ষা করুন।</p>
-     <button class="install-btn" id="retryBtn"
-      style="max-width:160px">
-      আবার চেষ্টা করুন
-     </button>
-    </div>`;
-  }
-
- }finally{
-  clearTimeout(timeout);
-  loading=false;
- }
+function hideAlert() {
+    document.getElementById('alertBox').style.display = 'none';
 }
 
-/* Navigation */
-function changeTab(tab){
- currentTab=tab;
- searchQuery="";
-
- document.getElementById("searchInput").value="";
-
- document.querySelectorAll(".tab").forEach(button=>{
-  button.classList.toggle("active",button.dataset.tab===tab);
- });
-
- render();
+function setCacheText(message) {
+    document.getElementById('cacheText').textContent = message;
 }
 
-/* Tab buttons */
-document.querySelectorAll(".tab").forEach(button=>{
- button.addEventListener("click",()=>{
-  changeTab(button.dataset.tab);
- });
+function isSafeUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:';
+    } catch {
+        return false;
+    }
+}
+
+
+/* ---------- DATA VALIDATION ---------- */
+
+function isValidItems(data) {
+    return Array.isArray(data) &&
+        data.length > 0 &&
+        data.every(entry =>
+            entry &&
+            typeof entry.title === 'string' &&
+            typeof entry.url === 'string' &&
+            entry.title.trim().length > 0 &&
+            entry.url.trim().length > 0 &&
+            isSafeUrl(entry.url)
+        );
+}
+
+
+/* ---------- SAFE CACHE SYSTEM ---------- */
+
+function saveCache(data) {
+    try {
+        const cacheData = {
+            version: CACHE_VERSION,
+            savedAt: Date.now(),
+            items: data
+        };
+
+        localStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
+        setCacheText('Latest data safely cached');
+    } catch (error) {
+        setCacheText('Browser cache unavailable');
+    }
+}
+
+function loadCache() {
+    try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return false;
+
+        const cached = JSON.parse(raw);
+
+        if (
+            !cached ||
+            cached.version !== CACHE_VERSION ||
+            !isValidItems(cached.items)
+        ) {
+            return false;
+        }
+
+        items = cached.items;
+        lastDataHash = JSON.stringify(items);
+        hasLoadedData = true;
+
+        const savedTime = cached.savedAt || Date.now();
+        document.getElementById('lastChecked').textContent =
+            formatTime(savedTime);
+
+        renderOptions();
+        verifySelection();
+
+        setStatus('ready', 'ক্যাশ থেকে তথ্য লোড হয়েছে');
+        setCacheText('Offline cache available');
+
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+
+/* ---------- GITHUB BASE64 DECODER ---------- */
+
+function decodeGitHubContent(base64Content) {
+    const cleanBase64 = base64Content.replace(/\s/g, '');
+    const binary = atob(cleanBase64);
+
+    const bytes = Uint8Array.from(
+        binary,
+        character => character.charCodeAt(0)
+    );
+
+    return new TextDecoder('utf-8').decode(bytes);
+}
+
+
+/* ---------- GITHUB CONTENTS API ---------- */
+
+async function fetchGitHubData() {
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(),
+        REQUEST_TIMEOUT_MS
+    );
+
+    try {
+        const response = await fetch(API_URL, {
+            method: 'GET',
+            cache: 'no-store',
+            signal: controller.signal,
+            headers: {
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28'
+            }
+        });
+
+        if (response.status === 403 || response.status === 429) {
+            throw new Error('RATE_LIMIT');
+        }
+
+        if (!response.ok) {
+            throw new Error('HTTP_' + response.status);
+        }
+
+        const githubData = await response.json();
+
+        if (
+            !githubData ||
+            typeof githubData.content !== 'string' ||
+            githubData.encoding !== 'base64'
+        ) {
+            throw new Error('INVALID_GITHUB_RESPONSE');
+        }
+
+        const decodedText = decodeGitHubContent(githubData.content);
+        const jsonData = JSON.parse(decodedText);
+
+        if (!isValidItems(jsonData)) {
+            throw new Error('INVALID_JSON_DATA');
+        }
+
+        return jsonData;
+
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+
+/* ---------- RENDER DROPDOWN ---------- */
+
+function renderOptions() {
+    const list = document.getElementById('optionsList');
+    list.replaceChildren();
+
+    if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'option-item';
+        empty.textContent = 'কোনো তথ্য পাওয়া যায়নি';
+        list.appendChild(empty);
+        return;
+    }
+
+    items.forEach(item => {
+        const div = document.createElement('div');
+
+        div.className = 'option-item';
+
+        if (item.title === selectedTitle) {
+            div.classList.add('active');
+        }
+
+        const title = document.createElement('span');
+        title.textContent = item.title;
+
+        const mark = document.createElement('span');
+        mark.textContent = item.title === selectedTitle ? '✓' : '›';
+
+        div.append(title, mark);
+
+        div.addEventListener('click', () => {
+            selectedTitle = item.title;
+            currentUrl = item.url;
+
+            document.getElementById('selectedText').textContent =
+                item.title;
+
+            hideAlert();
+            renderOptions();
+            closeDropdown();
+        });
+
+        list.appendChild(div);
+    });
+}
+
+
+/* ---------- VERIFY SELECTED ITEM ---------- */
+
+function verifySelection() {
+    if (!selectedTitle) return;
+
+    const match = items.find(item => item.title === selectedTitle);
+
+    if (!match) {
+        selectedTitle = '';
+        currentUrl = '';
+
+        document.getElementById('selectedText').textContent =
+            'টাইটেল সিলেক্ট করুন';
+
+        showAlert(
+            'সিলেক্ট করা তথ্যটি নতুন JSON-এ পাওয়া যায়নি। আবার একটি অপশন সিলেক্ট করুন।'
+        );
+
+        return;
+    }
+
+    if (currentUrl !== match.url) {
+        currentUrl = match.url;
+        showAlert('সিলেক্ট করা লিংকটি আপডেট হয়েছে এবং যাচাই করা হয়েছে।');
+    } else {
+        currentUrl = match.url;
+    }
+}
+
+
+/* ---------- MAIN AUTO SYNC ---------- */
+
+async function autoVerifyAndLoad(force = false) {
+    if (isChecking) return;
+
+    if (
+        !force &&
+        lastSuccessfulFetch &&
+        Date.now() - lastSuccessfulFetch < CHECK_INTERVAL_MS
+    ) {
+        return;
+    }
+
+    isChecking = true;
+
+    const refreshBtn = document.getElementById('refreshBtn');
+    refreshBtn.classList.add('loading');
+
+    setStatus('syncing', 'GitHub API যাচাই হচ্ছে...');
+
+    try {
+        const data = await fetchGitHubData();
+        const newHash = JSON.stringify(data);
+
+        if (newHash !== lastDataHash) {
+            const previousTitle = selectedTitle;
+
+            items = data;
+            lastDataHash = newHash;
+
+            saveCache(data);
+            renderOptions();
+
+            if (previousTitle) {
+                selectedTitle = previousTitle;
+                verifySelection();
+                renderOptions();
+            }
+
+            setCacheText('New data synced and cached');
+        } else {
+            items = data;
+            setCacheText('Cache is up to date');
+        }
+
+        hasLoadedData = true;
+        lastSuccessfulFetch = Date.now();
+
+        document.getElementById('lastChecked').textContent =
+            formatTime(Date.now());
+
+        if (!selectedTitle) {
+            renderOptions();
+        }
+
+        setStatus('ready', 'GitHub API লাইভ ও যাচাইকৃত');
+
+        if (!document.getElementById('alertBox').textContent.includes('আপডেট')) {
+            hideAlert();
+        }
+
+    } catch (error) {
+        console.error('GX Sync Error:', error);
+
+        if (hasLoadedData && items.length) {
+            setStatus('error', 'ক্যাশ থেকে চলছে');
+            setCacheText('Network unavailable • Cached data active');
+
+            showAlert(
+                error.message === 'RATE_LIMIT'
+                    ? 'GitHub API-এর সাময়িক Request Limit শেষ হয়েছে। সংরক্ষিত তথ্য ব্যবহার করা হচ্ছে। পরে আবার চেষ্টা করুন।'
+                    : 'GitHub-এর সঙ্গে সংযোগ করা যাচ্ছে না। আগের সংরক্ষিত তথ্য ব্যবহার করা হচ্ছে।'
+            );
+        } else {
+            setStatus('error', 'তথ্য পাওয়া যায়নি');
+            setCacheText('No saved cache available');
+
+            showAlert(
+                error.message === 'RATE_LIMIT'
+                    ? 'GitHub API Request Limit শেষ হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।'
+                    : 'GitHub API থেকে তথ্য পাওয়া যায়নি। Repository, links.json এবং internet connection যাচাই করুন।'
+            );
+        }
+
+        document.getElementById('lastChecked').textContent =
+            formatTime(Date.now());
+
+    } finally {
+        isChecking = false;
+        refreshBtn.classList.remove('loading');
+    }
+}
+
+
+/* ---------- DROPDOWN ---------- */
+
+function toggleDropdown() {
+    const container = document.getElementById('customSelect');
+    const list = document.getElementById('optionsList');
+
+    const isOpening = !list.classList.contains('show');
+
+    if (isOpening) {
+        list.classList.add('show');
+        container.classList.add('open');
+
+        if (!items.length) {
+            autoVerifyAndLoad();
+        }
+    } else {
+        closeDropdown();
+    }
+}
+
+function closeDropdown() {
+    document.getElementById('optionsList').classList.remove('show');
+    document.getElementById('customSelect').classList.remove('open');
+}
+
+
+/* ---------- MANUAL REFRESH ---------- */
+
+function manualRefresh() {
+    if (isChecking) return;
+
+    setCacheText('Checking GitHub for updates...');
+    autoVerifyAndLoad(true);
+}
+
+
+/* ---------- LAUNCH ---------- */
+
+function launchNow() {
+    if (!items.length) {
+        showAlert('কোনো তথ্য পাওয়া যায়নি। ইন্টারনেট সংযোগ যাচাই করুন।');
+        return;
+    }
+
+    if (!currentUrl || !isSafeUrl(currentUrl)) {
+        showAlert('দয়া করে একটি সঠিক অপশন সিলেক্ট করুন!');
+        return;
+    }
+
+    const selected = items.find(
+        item => item.title === selectedTitle && item.url === currentUrl
+    );
+
+    if (!selected) {
+        showAlert('নির্বাচিত লিংকটি যাচাই করা যাচ্ছে না। আবার সিলেক্ট করুন।');
+        return;
+    }
+
+    window.location.assign(selected.url);
+}
+
+
+/* ---------- OUTSIDE CLICK ---------- */
+
+window.addEventListener('click', event => {
+    if (!event.target.closest('.custom-select')) {
+        closeDropdown();
+    }
 });
 
-/* Statistics navigation */
-document.querySelectorAll(".stat-card").forEach(button=>{
- button.addEventListener("click",()=>{
-  changeTab(button.dataset.stat);
 
-  document.querySelector(".section-head").scrollIntoView({
-   behavior:"smooth",
-   block:"start"
-  });
- });
+/* ---------- RETURN TO PAGE ---------- */
+
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+        autoVerifyAndLoad();
+    }
 });
 
-/* Search */
-document.getElementById("searchInput")
-.addEventListener("input",event=>{
- searchQuery=event.target.value;
- render();
+window.addEventListener('online', () => {
+    autoVerifyAndLoad(true);
 });
 
-/* Download and retry */
-container.addEventListener("click",event=>{
- const retry=event.target.closest("#retryBtn");
 
- if(retry){
-  fetchData();
-  return;
- }
+/* ---------- STARTUP ---------- */
 
- const button=event.target.closest(".install-btn");
- if(!button)return;
-
- const index=Number(button.dataset.index);
- const item=items[index];
-
- if(!item||!item.link){
-  showToast("ডাউনলোড লিংক সঠিক নয়!");
-  return;
- }
-
- window.open(item.link,"_blank","noopener,noreferrer");
-});
-
-/* Start */
+// প্রথমে ক্যাশ দেখাবে, তারপর GitHub API থেকে নতুন তথ্য আনবে।
 loadCache();
-fetchData();
+autoVerifyAndLoad(true);
 
-/* Auto update */
-setInterval(()=>{
- if(navigator.onLine){
-  fetchData();
- }
-},UPDATE_INTERVAL);
-
-window.addEventListener("online",()=>{
- showToast("ইন্টারনেট সংযুক্ত হয়েছে");
- fetchData();
-});
-
-window.addEventListener("offline",()=>{
- setStatus("Offline","offline");
-});
+// নির্দিষ্ট বিরতিতে নতুন তথ্য যাচাই করবে।
+setInterval(() => {
+    autoVerifyAndLoad();
+}, CHECK_INTERVAL_MS);
 
 </script>
+
 </body>
 </html>
